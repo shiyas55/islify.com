@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Products - Islify</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&family=Outfit:wght@800&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css?v=73">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Mobile Header (matching index.html) -->
+        <header class="mobile-app-view m-header" style="padding: 12px 16px;">
+            <div class="m-header-top" style="display: flex; align-items: center; justify-content: space-between;">
+                <!-- Hamburger Menu -->
+                <button class="m-menu-btn" style="background:none; border:none; font-size:20px; color:var(--text-main); cursor:pointer;" onclick="alert('Menu drawer opening...')"><i class="fa-solid fa-bars"></i></button>
+                
+                <!-- Logo -->
+                <a href="index.html" class="m-logo" style="margin: 0 auto; display:block;">
+                    <img src="assets/logos/islify-logo.svg" alt="Islify Logo" style="height:32px;">
+                </a>
+                
+                <!-- Right Actions -->
+                <div class="m-actions" style="display: flex; align-items: center; gap: 14px;">
+                    <a href="account.html" class="action-item" style="color:var(--text-main); font-size:18px;"><i class="fa-regular fa-user"></i></a>
+                    <a href="account.html#wishlists" class="action-item" style="color:var(--text-main); font-size:18px; position:relative;">
+                        <i class="fa-regular fa-heart"></i>
+                        <span class="m-wishlist-badge" style="position:absolute; top:-6px; right:-8px; background:#38a169; color:#fff; font-size:9px; font-weight:700; width:15px; height:15px; border-radius:50%; display:flex; align-items:center; justify-content:center;">2</span>
+                    </a>
+                    <a href="cart.html" class="action-item" style="color:var(--text-main); font-size:18px; position:relative;">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span class="m-cart-badge" id="mobile-cart-badge" style="position:absolute; top:-6px; right:-8px; background:#38a169; color:#fff; font-size:9px; font-weight:700; width:15px; height:15px; border-radius:50%; display:flex; align-items:center; justify-content:center;">1</span>
+                    </a>
+                </div>
+            </div>
+            <!-- Search bar -->
+            <div class="m-search" style="margin-top:12px;">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" placeholder="Search products, brands or US stores" id="m-search-input" oninput="handleMobileSearch(this.value)">
+            </div>
+        </header>
+
+        <!-- Desktop Header -->
+        <header class="desktop-header">
+            <div class="header-top">
+                <div class="top-left">
+                    <span><i class="fa-solid fa-truck" style="margin-right:6px;"></i> Free shipping on orders over $50</span>
+                    <span style="margin: 0 12px; opacity:0.5;">|</span>
+                    <span><i class="fa-regular fa-clock" style="margin-right:6px;"></i> 30-day easy returns</span>
+                </div>
+                <div class="top-right">
+                    <a href="account.html">Track Order</a>
+                    <span style="margin: 0 4px; opacity:0.3;">|</span>
+                    <a href="#">Help Center</a>
+                    <span style="margin: 0 4px; opacity:0.3;">|</span>
+                    <a href="#">EN <i class="fas fa-chevron-down"></i></a>
+                </div>
+            </div>
+
+            <div class="header-main">
+                <a href="index.html" class="logo">
+                    <img src="assets/logos/islify-logo.svg" alt="Islify Logo">
+                </a>
+
+                <div class="search-box">
+                    <input type="text" placeholder="Search products, brands, stores..." id="d-search-input" oninput="handleDesktopSearch(this.value)">
+                    <button class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </div>
+
+                <div class="header-actions">
+                    <a href="account.html" class="action-item"><i class="fas fa-user"></i> Account</a>
+                    <a href="account.html#wishlists" class="action-item"><i class="fas fa-heart"></i> Wishlist <span class="d-wishlist-badge" style="background:#38a169; color:#fff; font-size:10px; padding:2px 6px; border-radius:10px; margin-left:4px; font-weight:700;">2</span></a>
+                    <a href="cart.html" class="action-item cart-icon-wrapper">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-badge" id="desktop-cart-badge" style="background:#38a169;">1</span>
+                        Cart
+                    </a>
+                </div>
+            </div>
+
+            <nav class="header-categories">
+                <a href="products.html" class="cat-dropdown-btn"><i class="fa-solid fa-border-all"></i> All Categories</a>
+                <a href="products.html?category=Phone">Phone</a>
+                <a href="products.html?category=Laptop">Laptop</a>
+                <a href="products.html?category=Dress">Dress</a>
+                <a href="products.html?category=Other">Other</a>
+                <a href="#" class="sale" style="display: flex; align-items: center; gap: 4px;"><i class="fa-solid fa-bolt"></i> Flash Deals</a>
+            </nav>
+        </header>
+
+        <!-- Scrolling Trust Messages -->
+        <div class="scrolling-trust-bar">
+            <div class="scrolling-track">
+                <div class="scrolling-content">
+                    <span><i class="fas fa-rocket"></i> 7–12 day delivery to all 47 counties</span>
+                    <span><i class="fas fa-gem"></i> Bidhaa ya Kweli — 100% authentic US goods</span>
+                    <span><i class="fas fa-credit-card"></i> Pay with M-PESA via PayBill or your local bank — zero Visa needed</span>
+                    <span><i class="fas fa-smile"></i> Hakuna Wasiwasi — Zero worries at checkout</span>
+                    <span><i class="fas fa-box-open"></i> 15 US retailers · 500M+ products</span>
+                </div>
+                <div class="scrolling-content" aria-hidden="true">
+                    <span><i class="fas fa-rocket"></i> 7–12 day delivery to all 47 counties</span>
+                    <span><i class="fas fa-gem"></i> Bidhaa ya Kweli — 100% authentic US goods</span>
+                    <span><i class="fas fa-credit-card"></i> Pay with M-PESA via PayBill or your local bank — zero Visa needed</span>
+                    <span><i class="fas fa-smile"></i> Hakuna Wasiwasi — Zero worries at checkout</span>
+                    <span><i class="fas fa-box-open"></i> 15 US retailers · 500M+ products</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Product Catalog Content -->
+        <div class="catalog-page-container">
+            <!-- Breadcrumbs -->
+            <div class="breadcrumbs-row">
+                <a href="index.html">Home</a>
+                <i class="fa-solid fa-chevron-right"></i>
+                <span>Shop</span>
+            </div>
+
+            <!-- Page Title -->
+            <div class="catalog-title-row">
+                <div>
+                    <h1 class="catalog-page-title">Browse Products</h1>
+                    <p class="catalog-results-count" id="results-count-text">Showing all items</p>
+                </div>
+                <div class="catalog-sort-box desktop-only">
+                    <label for="desktop-sort">Sort By:</label>
+                    <select id="desktop-sort" onchange="handleSort(this.value)">
+                        <option value="featured">Featured</option>
+                        <option value="low-high">Price: Low to High</option>
+                        <option value="high-low">Price: High to Low</option>
+                        <option value="reviews">Best Reviews</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Mobile Quick Pills & Filters Bar -->
+            <div class="mobile-only mobile-catalog-controls">
+                <div class="category-pills-row">
+                    <button class="pill-btn active" data-category="all" onclick="filterByPill('all', this)">All</button>
+                    <button class="pill-btn" data-category="Phone" onclick="filterByPill('Phone', this)">Phones</button>
+                    <button class="pill-btn" data-category="Laptop" onclick="filterByPill('Laptop', this)">Laptops</button>
+                    <button class="pill-btn" data-category="Dress" onclick="filterByPill('Dress', this)">Dresses</button>
+                    <button class="pill-btn" data-category="Other" onclick="filterByPill('Other', this)">Other</button>
+                </div>
+                <div class="mobile-actions-bar">
+                    <button class="m-filter-trigger" onclick="toggleMobileFilterDrawer(true)">
+                        <i class="fa-solid fa-sliders"></i> Filter & Sort
+                    </button>
+                    <span class="m-count-indicator" id="mobile-count-text">0 items found</span>
+                </div>
+            </div>
+
+            <!-- Catalog Layout Grid (Sidebar + Main Column) -->
+            <div class="catalog-grid-layout">
+                <!-- Sidebar Filters (Desktop Only) -->
+                <aside class="catalog-sidebar-col desktop-only">
+                    <div class="sidebar-filter-widget">
+                        <h4>Categories</h4>
+                        <div class="filter-options-group">
+                            <label class="filter-checkbox-label">
+                                <input type="radio" name="sidebar-cat" value="all" checked onclick="filterByCategory('all')">
+                                <span>All Categories</span>
+                            </label>
+                            <label class="filter-checkbox-label">
+                                <input type="radio" name="sidebar-cat" value="Phone" onclick="filterByCategory('Phone')">
+                                <span>Phones</span>
+                            </label>
+                            <label class="filter-checkbox-label">
+                                <input type="radio" name="sidebar-cat" value="Laptop" onclick="filterByCategory('Laptop')">
+                                <span>Laptops</span>
+                            </label>
+                            <label class="filter-checkbox-label">
+                                <input type="radio" name="sidebar-cat" value="Dress" onclick="filterByCategory('Dress')">
+                                <span>Dresses</span>
+                            </label>
+                            <label class="filter-checkbox-label">
+                                <input type="radio" name="sidebar-cat" value="Other" onclick="filterByCategory('Other')">
+                                <span>Other / Accessories</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-filter-widget">
+                        <h4>US Retailer Stores</h4>
+                        <div class="filter-options-group" id="store-filters-container">
+                            <!-- Dynamic Store Checkboxes Injected -->
+                        </div>
+                    </div>
+
+                    <div class="sidebar-filter-widget">
+                        <h4>Trust Shield Verified</h4>
+                        <div class="filter-options-group">
+                            <label class="filter-checkbox-label">
+                                <input type="checkbox" id="filter-verified" onchange="handleVerifiedToggle(this.checked)">
+                                <span>Verified Retailers Only</span>
+                            </label>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Products Grid -->
+                <div class="catalog-products-col">
+                    <div class="product-grid" id="catalog-products-grid">
+                        <!-- Products loaded dynamically via JS -->
+                    </div>
+                    <!-- Empty Catalog State -->
+                    <div class="empty-catalog-state" id="empty-catalog-state" style="display: none;">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <h3>No products found</h3>
+                        <p>Try checking your spelling or adjusting your category/store filters.</p>
+                        <button class="btn-clear-filters" onclick="clearFilters()">Reset All Filters</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Filter Drawer (Modal Sheet) -->
+        <div class="mobile-filter-drawer-backdrop" id="m-filter-drawer" style="display: none;">
+            <div class="mobile-filter-drawer-content">
+                <div class="drawer-header">
+                    <h3>Filter & Sort</h3>
+                    <button class="btn-close-drawer" onclick="toggleMobileFilterDrawer(false)"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="drawer-body">
+                    <div class="drawer-section">
+                        <h4>Sort By</h4>
+                        <div class="drawer-radio-group">
+                            <label class="drawer-radio-label">
+                                <input type="radio" name="m-sort" value="featured" checked onclick="handleSort('featured')">
+                                <span>Featured</span>
+                            </label>
+                            <label class="drawer-radio-label">
+                                <input type="radio" name="m-sort" value="low-high" onclick="handleSort('low-high')">
+                                <span>Price: Low to High</span>
+                            </label>
+                            <label class="drawer-radio-label">
+                                <input type="radio" name="m-sort" value="high-low" onclick="handleSort('high-low')">
+                                <span>Price: High to Low</span>
+                            </label>
+                            <label class="drawer-radio-label">
+                                <input type="radio" name="m-sort" value="reviews" onclick="handleSort('reviews')">
+                                <span>Best Reviews</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="drawer-section">
+                        <h4>Categories</h4>
+                        <div class="drawer-radio-group">
+                            <label class="drawer-radio-label">
+                                <input type="radio" name="m-cat" value="all" checked onclick="filterByCategory('all')">
+                                <span>All Categories</span>
+                            </label>
+                            <label class="drawer-radio-label">
+                                <input type="radio" name="m-cat" value="Phone" onclick="filterByCategory('Phone')">
+                                <span>Phones</span>
+                            </label>
+                            <label class="drawer-radio-label">
+                                <input type="radio" name="m-cat" value="Laptop" onclick="filterByCategory('Laptop')">
+                                <span>Laptops</span>
+                            </label>
+                            <label class="drawer-radio-label">
+                                <input type="radio" name="m-cat" value="Dress" onclick="filterByCategory('Dress')">
+                                <span>Dresses</span>
+                            </label>
+                            <label class="drawer-radio-label">
+                                <input type="radio" name="m-cat" value="Other" onclick="filterByCategory('Other')">
+                                <span>Other</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="drawer-section">
+                        <h4>US Retailers</h4>
+                        <div class="drawer-checkbox-group" id="m-store-filters-container">
+                            <!-- Injected dynamically -->
+                        </div>
+                    </div>
+                </div>
+                <div class="drawer-footer">
+                    <button class="btn-apply-filters" onclick="toggleMobileFilterDrawer(false)">Apply Filters</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Section -->
+        <footer class="app-footer">
+            <div class="footer-grid">
+                <div class="footer-col brand-col">
+                    <div class="footer-accordion-header">
+                        <div class="brand-title">
+                            <img src="assets/logos/islify-logo.svg" alt="Islify Logo" class="footer-logo-img">
+                        </div>
+                    </div>
+                    <div class="footer-accordion-content brand-content">
+                        <p class="brand-desc">Bringing the best of US shopping to your doorstep in Kenya.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="copyright">© 2026 islify. All rights reserved.</p>
+            </div>
+        </footer>
+
+        <!-- Mobile Bottom Navigation (matching index.html) -->
+        <div class="mobile-app-view">
+            <div class="m-bottom-nav-container">
+                <a href="index.html" class="m-nav-item">
+                    <i class="fa-solid fa-house"></i>
+                    <span>HOME</span>
+                </a>
+                <a href="products.html" class="m-nav-item active">
+                    <i class="fa-solid fa-border-all"></i>
+                    <span>SHOP</span>
+                </a>
+                <a href="cart.html" class="m-nav-item">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="cart-badge m-cart-badge">1</span>
+                    <span>CART</span>
+                </a>
+                <a href="account.html" class="m-nav-item">
+                    <i class="fa-regular fa-user"></i>
+                    <span>ACCOUNT</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripting Logic -->
+    <script>
+        // Shared dynamic store items list
+        const storeProducts = [
+          {
+            id: 1,
+            title: "Apple iPhone 15 Pro Max (256GB)",
+            category: "Phone",
+            store: "Best Buy U.S.",
+            price: 1199.21,
+            oldPrice: 1299.21,
+            rating: 4.8,
+            reviews: 326,
+            badge: "Best Seller",
+            image: "https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?auto=format&fit=crop&q=80&w=400"
+          },
+          {
+            id: 2,
+            title: "Samsung Galaxy S24 Ultra (512GB)",
+            category: "Phone",
+            store: "Best Buy U.S.",
+            price: 1299.00,
+            oldPrice: 1399.00,
+            rating: 4.7,
+            reviews: 184,
+            badge: "New",
+            image: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&q=80&w=400"
+          },
+          {
+            id: 3,
+            title: "Apple MacBook Pro 14\" M3 Max",
+            category: "Laptop",
+            store: "Best Buy U.S.",
+            price: 1999.00,
+            oldPrice: 2199.00,
+            rating: 4.9,
+            reviews: 241,
+            badge: "Popular",
+            image: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&q=80&w=400"
+          },
+          {
+            id: 4,
+            title: "ASUS ProArt PX13 3K OLED Laptop",
+            category: "Laptop",
+            store: "Best Buy U.S.",
+            price: 1619.99,
+            oldPrice: 1799.99,
+            rating: 4.8,
+            reviews: 438,
+            badge: "Creator Edition",
+            image: "assets/images/asus_laptop.png"
+          },
+          {
+            id: 5,
+            title: "Zara Floral Print Maxi Dress",
+            category: "Dress",
+            store: "Zara U.S.",
+            price: 70.47,
+            oldPrice: 80.31,
+            rating: 4.6,
+            reviews: 219,
+            badge: "Trending",
+            image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&q=80&w=400"
+          },
+          {
+            id: 6,
+            title: "ASOS Design Satin Slip Dress",
+            category: "Dress",
+            store: "Nordstrom",
+            price: 50.00,
+            oldPrice: 60.00,
+            rating: 4.5,
+            reviews: 147,
+            badge: "Elegant",
+            image: "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&q=80&w=400"
+          },
+          {
+            id: 7,
+            title: "Apple AirPods Pro 2",
+            category: "Other",
+            store: "Best Buy U.S.",
+            price: 248.82,
+            oldPrice: 290.55,
+            rating: 4.8,
+            reviews: 382,
+            badge: "Best Seller",
+            image: "https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?auto=format&fit=crop&q=80&w=400"
+          },
+          {
+            id: 8,
+            title: "Stanley Quencher H2.0 FlowState 40oz",
+            category: "Other",
+            store: "Target",
+            price: 44.88,
+            oldPrice: 54.33,
+            rating: 4.7,
+            reviews: 194,
+            badge: "Deal",
+            image: "assets/images/stanley_quencher.png"
+          },
+          {
+            id: 9,
+            title: "CeraVe Hydrating Facial Cleanser",
+            category: "Other",
+            store: "Target",
+            price: 18.11,
+            oldPrice: 22.83,
+            rating: 4.6,
+            reviews: 121,
+            badge: "Value Pick",
+            image: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&q=80&w=400"
+          },
+          {
+            id: 10,
+            title: "LEGO Classic Creative Box",
+            category: "Other",
+            store: "Target",
+            price: 34.99,
+            oldPrice: 40.15,
+            rating: 4.9,
+            reviews: 276,
+            badge: "Family Favourite",
+            image: "assets/images/lego_classic.png"
+          }
+        ];
+
+        // Active filter/sort state configurations
+        let filters = {
+            search: '',
+            category: 'all',
+            stores: [],
+            verifiedOnly: false,
+            sortBy: 'featured'
+        };
+
+        // Initialize state, load query string, render lists
+        window.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const categoryParam = params.get('category');
+            const searchParam = params.get('search');
+            
+            if (categoryParam) {
+                filters.category = categoryParam;
+                // Update sidebars & mobile pills active class to match param
+                const desktopRadios = document.querySelectorAll('input[name="sidebar-cat"], input[name="m-cat"]');
+                desktopRadios.forEach(radio => {
+                    if (radio.value.toLowerCase() === categoryParam.toLowerCase()) {
+                        radio.checked = true;
+                    }
+                });
+                
+                const pills = document.querySelectorAll('.pill-btn');
+                pills.forEach(pill => {
+                    const matches = pill.getAttribute('data-category').toLowerCase() === categoryParam.toLowerCase();
+                    pill.classList.toggle('active', matches);
+                });
+            }
+
+            if (searchParam) {
+                filters.search = searchParam;
+                const dSearch = document.getElementById('d-search-input');
+                const mSearch = document.getElementById('m-search-input');
+                if (dSearch) dSearch.value = searchParam;
+                if (mSearch) mSearch.value = searchParam;
+            }
+
+            // Sync cart details
+            const totalQty = parseInt(localStorage.getItem('cart_qty') || '4');
+            updateCartBadges(totalQty);
+
+            // Populate unique stores list in sidebar & drawer
+            populateStoreFilters();
+            
+            // Run rendering
+            applyFiltersAndRender();
+        });
+
+        function populateStoreFilters() {
+            const stores = [...new Set(storeProducts.map(p => p.store))];
+            const dContainer = document.getElementById('store-filters-container');
+            const mContainer = document.getElementById('m-store-filters-container');
+            
+            if (dContainer) dContainer.innerHTML = '';
+            if (mContainer) mContainer.innerHTML = '';
+            
+            stores.forEach(store => {
+                const checked = filters.stores.includes(store) ? 'checked' : '';
+                
+                const dOption = `
+                    <label class="filter-checkbox-label">
+                        <input type="checkbox" value="${store}" ${checked} onchange="toggleStoreFilter('${store}', this.checked)">
+                        <span>${store}</span>
+                    </label>
+                `;
+                const mOption = `
+                    <label class="drawer-checkbox-label">
+                        <input type="checkbox" value="${store}" ${checked} onchange="toggleStoreFilter('${store}', this.checked)">
+                        <span>${store}</span>
+                    </label>
+                `;
+                
+                if (dContainer) dContainer.innerHTML += dOption;
+                if (mContainer) mContainer.innerHTML += mOption;
+            });
+        }
+
+        function toggleStoreFilter(storeName, isChecked) {
+            if (isChecked) {
+                if (!filters.stores.includes(storeName)) {
+                    filters.stores.push(storeName);
+                }
+            } else {
+                filters.stores = filters.stores.filter(s => s !== storeName);
+            }
+            applyFiltersAndRender();
+        }
+
+        function filterByCategory(category) {
+            filters.category = category;
+            
+            // Sync mobile pill active classes
+            const pills = document.querySelectorAll('.pill-btn');
+            pills.forEach(p => {
+                p.classList.toggle('active', p.getAttribute('data-category') === category);
+            });
+            
+            // Sync radio button checks
+            const radios = document.querySelectorAll('input[name="sidebar-cat"], input[name="m-cat"]');
+            radios.forEach(r => {
+                if (r.value === category) r.checked = true;
+            });
+
+            applyFiltersAndRender();
+        }
+
+        function filterByPill(category, element) {
+            // Remove active from other pills
+            document.querySelectorAll('.pill-btn').forEach(p => p.classList.remove('active'));
+            element.classList.add('active');
+            filterByCategory(category);
+        }
+
+        function handleDesktopSearch(val) {
+            filters.search = val.trim();
+            const mobSearch = document.getElementById('m-search-input');
+            if (mobSearch) mobSearch.value = val;
+            applyFiltersAndRender();
+        }
+
+        function handleMobileSearch(val) {
+            filters.search = val.trim();
+            const deskSearch = document.getElementById('d-search-input');
+            if (deskSearch) deskSearch.value = val;
+            applyFiltersAndRender();
+        }
+
+        function handleSort(val) {
+            filters.sortBy = val;
+            
+            // Sync sort dropdowns
+            const dSort = document.getElementById('desktop-sort');
+            const mRadios = document.querySelectorAll('input[name="m-sort"]');
+            
+            if (dSort) dSort.value = val;
+            mRadios.forEach(r => {
+                if (r.value === val) r.checked = true;
+            });
+
+            applyFiltersAndRender();
+        }
+
+        function handleVerifiedToggle(checked) {
+            filters.verifiedOnly = checked;
+            applyFiltersAndRender();
+        }
+
+        function toggleMobileFilterDrawer(show) {
+            const drawer = document.getElementById('m-filter-drawer');
+            if (drawer) {
+                drawer.style.display = show ? 'flex' : 'none';
+            }
+        }
+
+        function clearFilters() {
+            filters = {
+                search: '',
+                category: 'all',
+                stores: [],
+                verifiedOnly: false,
+                sortBy: 'featured'
+            };
+            
+            // Reset inputs
+            const dSearch = document.getElementById('d-search-input');
+            const mSearch = document.getElementById('m-search-input');
+            if (dSearch) dSearch.value = '';
+            if (mSearch) mSearch.value = '';
+            
+            const verifiedCheck = document.getElementById('filter-verified');
+            if (verifiedCheck) verifiedCheck.checked = false;
+
+            // Reset dropdowns / selectors
+            filterByCategory('all');
+            handleSort('featured');
+            populateStoreFilters();
+            applyFiltersAndRender();
+        }
+
+        function applyFiltersAndRender() {
+            let items = [...storeProducts];
+
+            // 1. Category filter
+            if (filters.category !== 'all') {
+                items = items.filter(p => p.category.toLowerCase() === filters.category.toLowerCase());
+            }
+
+            // 2. Search term filter
+            if (filters.search) {
+                const query = filters.search.toLowerCase();
+                items = items.filter(p => 
+                    p.title.toLowerCase().includes(query) || 
+                    p.category.toLowerCase().includes(query) || 
+                    p.store.toLowerCase().includes(query)
+                );
+            }
+
+            // 3. Store filter
+            if (filters.stores.length > 0) {
+                items = items.filter(p => filters.stores.includes(p.store));
+            }
+
+            // 4. Verified Only filter (Simulated)
+            if (filters.verifiedOnly) {
+                items = items.filter(p => p.store === "Best Buy U.S." || p.store === "Target" || p.store === "Zara U.S.");
+            }
+
+            // 5. Sorting
+            if (filters.sortBy === 'low-high') {
+                items.sort((a, b) => a.price - b.price);
+            } else if (filters.sortBy === 'high-low') {
+                items.sort((a, b) => b.price - a.price);
+            } else if (filters.sortBy === 'reviews') {
+                items.sort((a, b) => b.rating - a.rating);
+            }
+
+            renderCatalog(items);
+        }
+
+        function renderCatalog(items) {
+            const grid = document.getElementById('catalog-products-grid');
+            const emptyState = document.getElementById('empty-catalog-state');
+            
+            // Update item counts
+            const text = items.length + (items.length === 1 ? ' product' : ' products') + ' found';
+            const countDesk = document.getElementById('results-count-text');
+            const countMob = document.getElementById('mobile-count-text');
+            if (countDesk) countDesk.innerText = text;
+            if (countMob) countMob.innerText = text;
+
+            if (items.length === 0) {
+                if (grid) grid.style.display = 'none';
+                if (emptyState) emptyState.style.display = 'block';
+                return;
+            }
+
+            if (grid) {
+                grid.style.display = 'grid';
+                grid.innerHTML = '';
+            }
+            if (emptyState) emptyState.style.display = 'none';
+
+            items.forEach(prod => {
+                const discount = Math.round(((prod.oldPrice - prod.price) / prod.oldPrice) * 100);
+                
+                const card = `
+                    <div class="prod-card" onclick="alert('Viewing detail description page for ${prod.title}')">
+                        <div class="prod-img-box">
+                            ${prod.badge ? `<span class="prod-badge">${prod.badge}</span>` : ''}
+                            <button class="wishlist-btn" onclick="event.stopPropagation(); toggleWishlist(this);"><i class="fa-regular fa-heart"></i></button>
+                            <img src="${prod.image}" alt="${prod.title}" onerror="this.src='https://via.placeholder.com/400?text=No+Image';">
+                        </div>
+                        
+                        <div class="prod-meta">
+                            <span class="prod-store">${prod.store} <i class="fa-solid fa-circle-check" style="color:#38a169; font-size:10px;"></i></span>
+                            <span class="prod-cat">${prod.category}</span>
+                        </div>
+                        
+                        <h4 class="prod-title">${prod.title}</h4>
+                        
+                        <div class="prod-rating">
+                            <i class="fa-solid fa-star"></i>
+                            <span><strong>${prod.rating}</strong> (${prod.reviews})</span>
+                        </div>
+                        
+                        <div class="prod-price-row">
+                            <span class="price-now">USD ${prod.price.toFixed(2)}</span>
+                            <span class="price-old">USD ${prod.oldPrice.toFixed(2)}</span>
+                            <span class="price-discount">-${discount}%</span>
+                        </div>
+
+                        <div class="prod-delivery">
+                            <i class="fa-solid fa-truck"></i> Est: 7–12 days
+                        </div>
+                        
+                        <div class="prod-actions">
+                            <button class="btn-add-cart" onclick="event.stopPropagation(); addToCartSimulated();">
+                                <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                `;
+                if (grid) grid.innerHTML += card;
+            });
+        }
+
+        function toggleWishlist(button) {
+            button.classList.toggle('active');
+            const icon = button.querySelector('i');
+            if (button.classList.contains('active')) {
+                icon.className = 'fa-solid fa-heart';
+                if (window.showSuccessToast) window.showSuccessToast('Added to Wishlist!');
+            } else {
+                icon.className = 'fa-regular fa-heart';
+                if (window.showSuccessToast) window.showSuccessToast('Removed from Wishlist.');
+            }
+        }
+
+        // Simulating the Add to Cart badge update
+        function addToCartSimulated() {
+            let totalQty = parseInt(localStorage.getItem('cart_qty') || '4');
+            totalQty++;
+            localStorage.setItem('cart_qty', totalQty);
+            updateCartBadges(totalQty);
+            if (window.showSuccessToast) window.showSuccessToast('Item added to shopping cart!');
+            if (window.bounceCartBadges) window.bounceCartBadges();
+        }
+
+        function updateCartBadges(qty) {
+            const deskBadge = document.getElementById('desktop-cart-badge');
+            const mobBadge = document.getElementById('mobile-cart-badge');
+            const mobNavBadge = document.querySelector('.mobile-bottom-nav .m-cart-badge');
+            
+            if (deskBadge) deskBadge.innerText = qty;
+            if (mobBadge) mobBadge.innerText = qty;
+            if (mobNavBadge) mobNavBadge.innerText = qty;
+        }
+    </script>
+    <script src="animations.js"></script>
+</body>
+</html>

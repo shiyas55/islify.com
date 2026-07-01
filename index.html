@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Islify — Shop US Brands, Pay in KES</title>
+    <meta name="description"
+        content="Shop authentic products from leading US retailers, pay securely in Kenyan Shillings and receive your order anywhere in Kenya.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css?v=73">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Mobile Bottom Navigation -->
+    <div class="mobile-app-view">
+        <div class="m-bottom-nav-container">
+            <a href="index.html" class="m-nav-item active">
+                <i class="fa-solid fa-house"></i>
+                <span>HOME</span>
+            </a>
+            <a href="/category/laptop" class="m-nav-item">
+                <i class="fa-solid fa-laptop"></i>
+            </a>
+            <a href="cart.html" class="m-nav-item">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span class="cart-badge" id="mobile-cart-badge">0</span>
+                <span>CART</span>
+            </a>
+            <a href="account.html" class="m-nav-item">
+                <i class="fa-regular fa-user"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Application Container -->
+    <div class="app-container">
+
+        <!-- Mobile Header -->
+        <header class="mobile-app-view m-header" style="padding: 12px 16px;">
+            <div class="m-header-top" style="display: flex; align-items: center; justify-content: space-between;">
+                <!-- Hamburger Menu -->
+                <button class="m-menu-btn" style="background:none; border:none; font-size:20px; color:var(--text-main); cursor:pointer;" onclick="alert('Menu drawer opening...')"><i class="fa-solid fa-bars"></i></button>
+                
+                <!-- Logo -->
+                <a href="index.html" class="m-logo" style="margin: 0 auto; display:block;">
+                    <img src="assets/logos/islify-logo.svg" alt="Islify Logo" style="height:32px;">
+                </a>
+                
+                <!-- Right Actions -->
+                <div class="m-actions" style="display: flex; align-items: center; gap: 14px;">
+                    <a href="account.html" class="action-item" style="color:var(--text-main); font-size:18px;"><i class="fa-regular fa-user"></i></a>
+                    <a href="account.html#wishlists" class="action-item" style="color:var(--text-main); font-size:18px; position:relative;">
+                        <i class="fa-regular fa-heart"></i>
+                        <span style="position:absolute; top:-6px; right:-8px; background:#38a169; color:#fff; font-size:9px; font-weight:700; width:15px; height:15px; border-radius:50%; display:flex; align-items:center; justify-content:center;">2</span>
+                    </a>
+                    <a href="cart.html" class="action-item" style="color:var(--text-main); font-size:18px; position:relative;">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span style="position:absolute; top:-6px; right:-8px; background:#38a169; color:#fff; font-size:9px; font-weight:700; width:15px; height:15px; border-radius:50%; display:flex; align-items:center; justify-content:center;">1</span>
+                    </a>
+                </div>
+            </div>
+            <!-- Search block -->
+            <div class="m-search" style="margin-top:12px;">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" placeholder="Search products, brands or US stores">
+            </div>
+        </header>
+
+        <!-- Desktop Header -->
+        <header class="desktop-header">
+            <!-- Level 1: Top Bar -->
+            <div class="header-top">
+                <div class="top-left">
+                    <span><i class="fa-solid fa-truck" style="margin-right:6px;"></i> Free shipping on orders over $50</span>
+                    <span style="margin: 0 12px; opacity:0.5;">|</span>
+                    <span><i class="fa-regular fa-clock" style="margin-right:6px;"></i> 30-day easy returns</span>
+                </div>
+                <div class="top-right">
+                    <a href="/track-order">Track Order</a>
+                    <span style="margin: 0 4px; opacity:0.3;">|</span>
+                    <a href="/help">Help Center</a>
+                    <span style="margin: 0 4px; opacity:0.3;">|</span>
+                    <a href="#">EN <i class="fas fa-chevron-down"></i></a>
+                </div>
+            </div>
+
+            <!-- Level 2: Main Header -->
+            <div class="header-main">
+                <a href="index.html" class="logo">
+                    <img src="assets/logos/islify-logo.svg" alt="Islify Logo">
+                </a>
+
+                <div class="search-box">
+                    <input type="text" placeholder="Search products, brands, stores...">
+                    <button class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </div>
+
+                <div class="header-actions">
+                    <a href="account.html" class="action-item"><i class="fas fa-user"></i> Account</a>
+                    <a href="account.html#wishlists" class="action-item"><i class="fas fa-heart"></i> Wishlist <span style="background:#38a169; color:#fff; font-size:10px; padding:2px 6px; border-radius:10px; margin-left:4px; font-weight:700;">2</span></a>
+                    <a href="cart.html" class="action-item cart-icon-wrapper">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-badge" id="desktop-cart-badge" style="background:#38a169;">1</span>
+                        Cart
+                    </a>
+                </div>
+            </div>
+
+            <!-- Level 3: Category Nav -->
+            <nav class="header-categories">
+                <a href="products.html" class="cat-dropdown-btn"><i class="fa-solid fa-border-all"></i> All Categories</a>
+                <a href="products.html?category=Phone">Phone</a>
+                <a href="products.html?category=Laptop">Laptop</a>
+                <a href="products.html?category=Dress">Dress</a>
+                <a href="products.html?category=Other">Other</a>
+                <a href="#" class="sale" style="display: flex; align-items: center; gap: 4px;"><i class="fa-solid fa-bolt"></i> Flash Deals</a>
+            </nav>
+        </header>
+
+        <!-- Scrolling Trust Messages -->
+        <div class="scrolling-trust-bar">
+            <div class="scrolling-track">
+                <div class="scrolling-content">
+                    <span><i class="fas fa-rocket"></i> 7–12 day delivery to all 47 counties</span>
+                    <span><i class="fas fa-gem"></i> Bidhaa ya Kweli — 100% authentic US goods</span>
+                    <span><i class="fas fa-credit-card"></i> Pay with M-PESA via PayBill or your local bank — zero Visa
+                        needed</span>
+                    <span><i class="fas fa-smile"></i> Hakuna Wasiwasi — Zero worries at checkout</span>
+                    <span><i class="fas fa-box-open"></i> 15 US retailers · 500M+ products</span>
+                </div>
+                <div class="scrolling-content" aria-hidden="true">
+                    <span><i class="fas fa-rocket"></i> 7–12 day delivery to all 47 counties</span>
+                    <span><i class="fas fa-gem"></i> Bidhaa ya Kweli — 100% authentic US goods</span>
+                    <span><i class="fas fa-credit-card"></i> Pay with M-PESA via PayBill or your local bank — zero Visa
+                        needed</span>
+                    <span><i class="fas fa-smile"></i> Hakuna Wasiwasi — Zero worries at checkout</span>
+                    <span><i class="fas fa-box-open"></i> 15 US retailers · 500M+ products</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hero Section -->
+        <section class="hero-grid">
+            <!-- Card 1: Text Panel (Left) -->
+            <div class="hero-card animate-on-scroll hero-left-green">
+                <img src="assets/images/4.jpeg" alt="Global Shipping Background" class="hero-left-bg" loading="lazy">
+                <div class="hero-left-overlay"></div>
+                <div class="hero-left-content">
+                    <span class="hero-super-badge">SHOP GLOBAL. PAY LOCAL.</span>
+                    <h1>Shop America’s Top Stores. Delivered to Kenya.</h1>
+                    <p class="desktop-only">Discover authentic products from leading US retailers, pay securely in
+                        Kenyan Shillings and receive your order anywhere in Kenya.</p>
+                    <div class="hero-btns">
+                        <a href="/products" class="btn-lime">Shop Now <i class="fas fa-arrow-right"></i></a>
+                        <a href="#how-it-works" class="btn-outline-white desktop-only">How It Works <i
+                                class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="hero-card-footer desktop-only">
+                    <i class="fas fa-shield-alt"></i> Secure payments. Trusted delivery. Real convenience.
+                </div>
+            </div>
+
+            <!-- Card 2: Clinique Image Panel (Middle) -->
+            <div class="hero-card animate-on-scroll hero-middle-image">
+                <div class="hero-badges-floating desktop-only">
+                    <div class="floating-badge">
+                        <i class="fas fa-shield-alt"></i> Authentic US Products
+                    </div>
+                    <div class="floating-badge">
+                        <i class="fas fa-truck"></i> Fast Delivery
+                    </div>
+                </div>
+                <img src="assets/images/1.jpeg" alt="Clinique Cosmetics" loading="lazy">
+                <div class="hero-dots-indicator desktop-only">
+                    <span class="dot active"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+            </div>
+
+            <!-- Card 3: Tech Deals Panel (Right) -->
+            <div class="hero-card animate-on-scroll hero-right-blue">
+                <img src="assets/images/2.jpeg" alt="Samsung Galaxy S25" loading="lazy">
+                <div class="hero-right-overlay"></div>
+                <div class="text-panel">
+                    <h3>Exclusive Tech Deals</h3>
+                    <p>Up to 30% off selected electronics from top US stores.</p>
+                    <a href="/category/electronics" class="btn-outline-white-sm">View Offers <i
+                            class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mobile Slider Dots -->
+        <div class="m-hero-dots mobile-only">
+            <span class="dot active"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+        </div>
+
+        <!-- Top US Stores Section -->
+        <section class="section">
+            <div class="section-header">
+                <div>
+                    <h2>Top 15 Stores</h2>
+                    <p style="color: var(--text-muted); margin-top:6px; font-size:15px;">We have a ton of stores for you
+                    </p>
+                </div>
+                <a href="/stores" style="font-weight:600; font-size:14px; text-decoration:underline;">See All Stores</a>
+            </div>
+            <div class="store-slider-container">
+                <div class="store-grid">
+                <!-- Store Card 1: Lacoste -->
+                <div class="store-card animate-on-scroll" onclick="window.location.href='/store/lacoste'">
+                    <div class="store-img-wrapper">
+                        <img src="assets/images/62a0b5225ce2f83f392ea698.png" alt="Lacoste"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <span style="display:none; font-weight:700;">LA</span>
+                    </div>
+                    <div class="store-info">
+                        <h4>Lacoste</h4>
+                        <p class="store-sub">Official US Retailer</p>
+                        <div class="store-meta-row">
+                            <div class="meta-qty">
+                                <span class="qty-icon-box"><i class="fa-solid fa-cube"></i></span>
+                                <span class="qty-text">Qty: 12</span>
+                            </div>
+                            <span class="meta-divider"></span>
+                            <div class="meta-rating">
+                                <i class="fa-solid fa-star"></i>
+                                <span class="rating-text">4.8</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Store Card 2: Saks Fifth Avenue -->
+                <div class="store-card animate-on-scroll" onclick="window.location.href='/store/saks-fifth-avenue'">
+                    <div class="store-img-wrapper">
+                        <img src="assets/images/62a0bd475ce2f83f393148ca.png" alt="Saks Fifth Avenue"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <span style="display:none; font-weight:700;">SFA</span>
+                    </div>
+                    <div class="store-info">
+                        <h4>Saks Fifth Avenue</h4>
+                        <p class="store-sub">Official US Retailer</p>
+                        <div class="store-meta-row">
+                            <div class="meta-qty">
+                                <span class="qty-icon-box"><i class="fa-solid fa-cube"></i></span>
+                                <span class="qty-text">Qty: 12</span>
+                            </div>
+                            <span class="meta-divider"></span>
+                            <div class="meta-rating">
+                                <i class="fa-solid fa-star"></i>
+                                <span class="rating-text">4.3</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Store Card 3: Sephora -->
+                <div class="store-card animate-on-scroll" onclick="window.location.href='/store/sephora'">
+                    <div class="store-img-wrapper">
+                        <img src="assets/images/62a0bd465ce2f83f39314842.png" alt="Sephora"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <span style="display:none; font-weight:700;">SE</span>
+                    </div>
+                    <div class="store-info">
+                        <h4>Sephora.com, Inc.</h4>
+                        <p class="store-sub">Official US Retailer</p>
+                        <div class="store-meta-row">
+                            <div class="meta-qty">
+                                <span class="qty-icon-box"><i class="fa-solid fa-cube"></i></span>
+                                <span class="qty-text">Qty: 12</span>
+                            </div>
+                            <span class="meta-divider"></span>
+                            <div class="meta-rating">
+                                <i class="fa-solid fa-star"></i>
+                                <span class="rating-text">4.6</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Store Card 4: Target -->
+                <div class="store-card animate-on-scroll" onclick="window.location.href='/store/target'">
+                    <div class="store-img-wrapper">
+                        <img src="assets/images/62a0b5525ce2f83f392ec88a.png" alt="Target"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <span style="display:none; font-weight:700;">TA</span>
+                    </div>
+                    <div class="store-info">
+                        <h4>Target</h4>
+                        <p class="store-sub">Official US Retailer</p>
+                        <div class="store-meta-row">
+                            <div class="meta-qty">
+                                <span class="qty-icon-box"><i class="fa-solid fa-cube"></i></span>
+                                <span class="qty-text">Qty: 12</span>
+                            </div>
+                            <span class="meta-divider"></span>
+                            <div class="meta-rating">
+                                <i class="fa-solid fa-star"></i>
+                                <span class="rating-text">4.6</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Store Card 5: Ulta -->
+                <div class="store-card animate-on-scroll" onclick="window.location.href='/store/ulta'">
+                    <div class="store-img-wrapper">
+                        <img src="assets/images/62a0b5525ce2f83f392ec8b0.png" alt="Ulta"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <span style="display:none; font-weight:700;">UL</span>
+                    </div>
+                    <div class="store-info">
+                        <h4>Ulta</h4>
+                        <p class="store-sub">Official US Retailer</p>
+                        <div class="store-meta-row">
+                            <div class="meta-qty">
+                                <span class="qty-icon-box"><i class="fa-solid fa-cube"></i></span>
+                                <span class="qty-text">Qty: 12</span>
+                            </div>
+                            <span class="meta-divider"></span>
+                            <div class="meta-rating">
+                                <i class="fa-solid fa-star"></i>
+                                <span class="rating-text">4.1</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Store Card 6: Walgreens -->
+                <div class="store-card animate-on-scroll" onclick="window.location.href='/store/walgreens'">
+                    <div class="store-img-wrapper">
+                        <img src="assets/images/62a0b5285ce2f83f392eabb7.png" alt="Walgreens"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <span style="display:none; font-weight:700;">WA</span>
+                    </div>
+                    <div class="store-info">
+                        <h4>Walgreens</h4>
+                        <p class="store-sub">Official US Retailer</p>
+                        <div class="store-meta-row">
+                            <div class="meta-qty">
+                                <span class="qty-icon-box"><i class="fa-solid fa-cube"></i></span>
+                                <span class="qty-text">Qty: 12</span>
+                            </div>
+                            <span class="meta-divider"></span>
+                            <div class="meta-rating">
+                                <i class="fa-solid fa-star"></i>
+                                <span class="rating-text">4.1</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Store Card 7: Walmart -->
+                <div class="store-card animate-on-scroll" onclick="window.location.href='/store/walmart'">
+                    <div class="store-img-wrapper">
+                        <img src="assets/images/62a0b5555ce2f83f392eca85.png" alt="Walmart"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <span style="display:none; font-weight:700;">WM</span>
+                    </div>
+                    <div class="store-info">
+                        <h4>Walmart</h4>
+                        <p class="store-sub">Official US Retailer</p>
+                        <div class="store-meta-row">
+                            <div class="meta-qty">
+                                <span class="qty-icon-box"><i class="fa-solid fa-cube"></i></span>
+                                <span class="qty-text">Qty: 12</span>
+                            </div>
+                            <span class="meta-divider"></span>
+                            <div class="meta-rating">
+                                <i class="fa-solid fa-star"></i>
+                                <span class="rating-text">4.2</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Store Card 8: Banana Republic Factory -->
+                <div class="store-card animate-on-scroll" onclick="window.location.href='/store/banana-republic'">
+                    <div class="store-img-wrapper">
+                        <img src="assets/images/62a0b5565ce2f83f392ecbac.jpg" alt="Banana Republic"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <span style="display:none; font-weight:700;">BR</span>
+                    </div>
+                    <div class="store-info">
+                        <h4>Banana Republic Factory</h4>
+                        <p class="store-sub">Official US Retailer</p>
+                        <div class="store-meta-row">
+                            <div class="meta-qty">
+                                <span class="qty-icon-box"><i class="fa-solid fa-cube"></i></span>
+                                <span class="qty-text">Qty: 12</span>
+                            </div>
+                            <span class="meta-divider"></span>
+                            <div class="meta-rating">
+                                <i class="fa-solid fa-star"></i>
+                                <span class="rating-text">4.1</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Store Card 9: Best Buy U.S. -->
+                <div class="store-card animate-on-scroll" onclick="window.location.href='/store/best-buy'">
+                    <div class="store-img-wrapper">
+                        <img src="assets/images/62a0b5565ce2f83f392ecb76.png" alt="Best Buy U.S."
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <span style="display:none; font-weight:700;">BB</span>
+                    </div>
+                    <div class="store-info">
+                        <h4>Best Buy U.S.</h4>
+                        <p class="store-sub">Official US Retailer</p>
+                        <div class="store-meta-row">
+                            <div class="meta-qty">
+                                <span class="qty-icon-box"><i class="fa-solid fa-cube"></i></span>
+                                <span class="qty-text">Qty: 12</span>
+                            </div>
+                            <span class="meta-divider"></span>
+                            <div class="meta-rating">
+                                <i class="fa-solid fa-star"></i>
+                                <span class="rating-text">4.7</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Store Card 10: Bloomingdales US -->
+                <div class="store-card animate-on-scroll" onclick="window.location.href='/store/bloomingdales'">
+                    <div class="store-img-wrapper">
+                        <img src="assets/images/62a0bd475ce2f83f393148da.png" alt="Bloomingdales"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <span style="display:none; font-weight:700;">BD</span>
+                    </div>
+                    <div class="store-info">
+                        <h4>Bloomingdales US</h4>
+                        <p class="store-sub">Official US Retailer</p>
+                        <div class="store-meta-row">
+                            <div class="meta-qty">
+                                <span class="qty-icon-box"><i class="fa-solid fa-cube"></i></span>
+                                <span class="qty-text">Qty: 12</span>
+                            </div>
+                            <span class="meta-divider"></span>
+                            <div class="meta-rating">
+                                <i class="fa-solid fa-star"></i>
+                                <span class="rating-text">4.2</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Store Card 11: CVS Health -->
+                <div class="store-card animate-on-scroll" onclick="window.location.href='/store/cvs'">
+                    <div class="store-img-wrapper">
+                        <img src="assets/images/677efc8377fe504a5c404532.png" alt="CVS Health"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <span style="display:none; font-weight:700;">CVS</span>
+                    </div>
+                    <div class="store-info">
+                        <h4>CVS Health</h4>
+                        <p class="store-sub">Official US Retailer</p>
+                        <div class="store-meta-row">
+                            <div class="meta-qty">
+                                <span class="qty-icon-box"><i class="fa-solid fa-cube"></i></span>
+                                <span class="qty-text">Qty: 12</span>
+                            </div>
+                            <span class="meta-divider"></span>
+                            <div class="meta-rating">
+                                <i class="fa-solid fa-star"></i>
+                                <span class="rating-text">4.2</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Store Card 12: Calvin Klein, Inc. -->
+                <div class="store-card animate-on-scroll" onclick="window.location.href='/store/calvin-klein'">
+                    <div class="store-img-wrapper">
+                        <img src="assets/images/62a0bd615ce2f83f393157fa.png" alt="Calvin Klein"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <span style="display:none; font-weight:700;">CK</span>
+                    </div>
+                    <div class="store-info">
+                        <h4>Calvin Klein, Inc.</h4>
+                        <p class="store-sub">Official US Retailer</p>
+                        <div class="store-meta-row">
+                            <div class="meta-qty">
+                                <span class="qty-icon-box"><i class="fa-solid fa-cube"></i></span>
+                                <span class="qty-text">Qty: 12</span>
+                            </div>
+                            <span class="meta-divider"></span>
+                            <div class="meta-rating">
+                                <i class="fa-solid fa-star"></i>
+                                <span class="rating-text">4.4</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Store Card 13: Columbia Sportswear -->
+                <div class="store-card animate-on-scroll" onclick="window.location.href='/store/columbia'">
+                    <div class="store-img-wrapper">
+                        <img src="assets/images/62a0b53e5ce2f83f392ebf4f.jpg" alt="Columbia Sportswear"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <span style="display:none; font-weight:700;">CO</span>
+                    </div>
+                    <div class="store-info">
+                        <h4>Columbia Sportswear</h4>
+                        <p class="store-sub">Official US Retailer</p>
+                        <div class="store-meta-row">
+                            <div class="meta-qty">
+                                <span class="qty-icon-box"><i class="fa-solid fa-cube"></i></span>
+                                <span class="qty-text">Qty: 12</span>
+                            </div>
+                            <span class="meta-divider"></span>
+                            <div class="meta-rating">
+                                <i class="fa-solid fa-star"></i>
+                                <span class="rating-text">4.5</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Store Card 14: DSW -->
+                <div class="store-card animate-on-scroll" onclick="window.location.href='/store/dsw'">
+                    <div class="store-img-wrapper">
+                        <img src="assets/images/62a0b5525ce2f83f392ec914.jpg" alt="DSW"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <span style="display:none; font-weight:700;">DSW</span>
+                    </div>
+                    <div class="store-info">
+                        <h4>DSW</h4>
+                        <p class="store-sub">Official US Retailer</p>
+                        <div class="store-meta-row">
+                            <div class="meta-qty">
+                                <span class="qty-icon-box"><i class="fa-solid fa-cube"></i></span>
+                                <span class="qty-text">Qty: 12</span>
+                            </div>
+                            <span class="meta-divider"></span>
+                            <div class="meta-rating">
+                                <i class="fa-solid fa-star"></i>
+                                <span class="rating-text">4.6</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Store Card 15: Jared -->
+                <div class="store-card animate-on-scroll" onclick="window.location.href='/store/jared'">
+                    <div class="store-img-wrapper">
+                        <img src="assets/images/62a0b52c5ce2f83f392eaef6.jpg" alt="Jared"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <span style="display:none; font-weight:700;">JA</span>
+                    </div>
+                    <div class="store-info">
+                        <h4>Jared The Galleria of Jewelry</h4>
+                        <p class="store-sub">Official US Retailer</p>
+                        <div class="store-meta-row">
+                            <div class="meta-qty">
+                                <span class="qty-icon-box"><i class="fa-solid fa-cube"></i></span>
+                                <span class="qty-text">Qty: 12</span>
+                            </div>
+                            <span class="meta-divider"></span>
+                            <div class="meta-rating">
+                                <i class="fa-solid fa-star"></i>
+                                <span class="rating-text">4.5</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </section>
+
+        <!-- Trending Products Section -->
+        <section class="section">
+            <div class="section-header">
+                <h2>Trending Products</h2>
+                <a href="products.html" style="font-weight:600; font-size:14px; text-decoration:underline;">See All Products</a>
+            </div>
+            <!-- Products will be injected here via script.js -->
+            <div class="product-grid" id="product-grid-container">
+                <!-- Dynamic Content Loading -->
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section id="how-it-works" class="section process-section">
+            <div class="section-header">
+                <span>RAHISI SANA — IT'S THAT EASY</span>
+                <h2>How It Works
+                    <span class="text-green-highlight"></span>
+                </h2>
+                <p class="section-subtitle">6 simple steps from your phone to your door.
+                </p>
+            </div>
+            <div class="process-timeline">
+                <!-- Step 1 -->
+                <div class="process-step animate-on-scroll">
+                    <div class="step-icon-wrap">
+                        <div class="icon-stack">
+                            <i class="fa-solid fa-bag-shopping main-icon"></i>
+                            <i class="fa-solid fa-magnifying-glass sub-icon"></i>
+                        </div>
+                    </div>
+                    <div class="step-info-content">
+                        <div class="step-header-row">
+                            <div class="step-num-badge">01</div>
+                            <h4>Browse & Pick</h4>
+                        </div>
+                        <p>Shop top US retailers in one place and securely pay in KES.</p>
+                    </div>
+                </div>
+                <!-- Step 2 -->
+                <div class="process-step animate-on-scroll">
+                    <div class="step-icon-wrap">
+                        <div class="icon-stack">
+                            <i class="fa-solid fa-cart-shopping main-icon"></i>
+                            <i class="fa-solid fa-plus sub-icon-badge text-green"></i>
+                        </div>
+                    </div>
+                    <div class="step-info-content">
+                        <div class="step-header-row">
+                            <div class="step-num-badge">02</div>
+                            <h4>Add to Cart</h4>
+                        </div>
+                        <p>Select your items. No account with any US retailer needed.</p>
+                    </div>
+                </div>
+                <!-- Step 3 -->
+                <div class="process-step animate-on-scroll">
+                    <div class="step-icon-wrap">
+                        <div class="icon-stack">
+                            <i class="fa-solid fa-file-lines main-icon"></i>
+                            <i class="fa-solid fa-dollar-sign sub-icon-badge text-green"></i>
+                        </div>
+                    </div>
+                    <div class="step-info-content">
+                        <div class="step-header-row">
+                            <div class="step-num-badge">03</div>
+                            <h4>See Your Full Cost</h4>
+                        </div>
+                        <p>Complete cost calculated upfront. No hidden charges or surprises.</p>
+                    </div>
+                </div>
+                <!-- Step 4 -->
+                <div class="process-step animate-on-scroll">
+                    <div class="step-icon-wrap">
+                        <div class="icon-stack">
+                            <i class="fa-solid fa-credit-card main-icon"></i>
+                            <i class="fa-solid fa-circle-check sub-icon-badge text-green"></i>
+                        </div>
+                    </div>
+                    <div class="step-info-content">
+                        <div class="step-header-row">
+                            <div class="step-num-badge">04</div>
+                            <h4>Pay Locally in KES</h4>
+                        </div>
+                        <p>Pay easily using PayBill or your local bank. No dollars needed.</p>
+                    </div>
+                </div>
+                <!-- Step 5 -->
+                <div class="process-step animate-on-scroll highlight-step">
+                    <div class="step-tooltip">We're Here</div>
+                    <div class="step-icon-wrap">
+                        <div class="icon-stack">
+                            <i class="fa-solid fa-box main-icon text-amber"></i>
+                            <i class="fa-solid fa-circle-check sub-icon-badge text-green"></i>
+                        </div>
+                    </div>
+                    <div class="step-info-content">
+                        <div class="step-header-row">
+                            <div class="step-num-badge">05</div>
+                            <h4>We Order It for You</h4>
+                        </div>
+                        <p>Islify buys your item and provides tracking information.</p>
+                    </div>
+                </div>
+                <!-- Step 6 -->
+                <div class="process-step animate-on-scroll">
+                    <div class="step-icon-wrap">
+                        <div class="icon-stack">
+                            <i class="fa-solid fa-truck main-icon"></i>
+                            <i class="fa-solid fa-circle-check sub-icon-badge text-green"></i>
+                        </div>
+                    </div>
+                    <div class="step-info-content">
+                        <div class="step-header-row">
+                            <div class="step-num-badge">06</div>
+                            <h4>Delivered in Kenya</h4>
+                        </div>
+                        <p>Ships to our US warehouse, then straight to your door in Kenya.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trust Section -->
+        <section class="section why-section">
+            <div class="section-header why-header">
+                <span class="why-badge">Why Islify</span>
+                <h2>Built for trust. Designed for you.</h2>
+            </div>
+            <div class="why-grid">
+                <!-- Card 1 -->
+                <div class="why-card animate-on-scroll">
+                    <div class="why-icon">
+                        <i class="fa-solid fa-shield"></i>
+                    </div>
+                    <h4>Highest Security</h4>
+                    <p>Every transaction is protected with bank-grade encryption. Shop with total confidence, every
+                        single time.</p>
+                    <div class="why-bar"></div>
+                </div>
+                <!-- Card 2 -->
+                <div class="why-card active-card animate-on-scroll">
+                    <div class="why-icon">
+                        <i class="fa-solid fa-headset"></i>
+                    </div>
+                    <h4>24/7 Support</h4>
+                    <p>Our support team is always on standby — day or night, we have you covered from order to delivery.
+                    </p>
+                    <div class="why-bar active-bar"></div>
+                </div>
+                <!-- Card 3 -->
+                <div class="why-card animate-on-scroll">
+                    <div class="why-icon">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <h4>Premium Quality</h4>
+                    <p>100% authentic US products sourced directly from trusted retailers. No fakes, no compromises.</p>
+                    <div class="why-bar"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="section">
+            <div class="section-header" style="text-align:center; display:block;">
+                <h2>What our customers are saying</h2>
+            </div>
+            <div class="testimonial-grid">
+                <div class="testimonial-card animate-on-scroll">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                            class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="quote">"I tried buying Fenty from Sephora for two years. My card always declined. islify
+                        delivered it in 9 days — sealed, authentic, exactly what I ordered."</p>
+                    <div class="customer-info">
+                        <div class="avatar">A</div>
+                        <div>
+                            <h5>Amina K.</h5>
+                            <span>Nairobi, Westlands</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card animate-on-scroll">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                            class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="quote">"The R-Cash checkout is one button. No card fields, no confusion, nothing in
+                        dollars. My JBL arrived in original Target packaging, fully sealed."</p>
+                    <div class="customer-info">
+                        <div class="avatar">D</div>
+                        <div>
+                            <h5>Dennis O.</h5>
+                            <span>Mombasa</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                            class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="quote">"Vitamins and a Ninja coffee maker. All shipped seamless, zero conversion
+                        headaches. My mum is obsessed with that machine. Already on order three."</p>
+                    <div class="customer-info">
+                        <div class="avatar">G</div>
+                        <div>
+                            <h5>Grace W.</h5>
+                            <span>Kisumu</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQs -->
+        <section class="section faq-section">
+            <div class="section-header" style="text-align:center; display:block;">
+                <h2>Frequently Asked Questions</h2>
+            </div>
+            <div class="faq-list">
+                <details class="faq-item animate-on-scroll">
+                    <summary>How long does delivery take? <i class="fas fa-chevron-down"></i></summary>
+                    <div class="faq-answer">
+                        <p>Orders typically take around 7-12 days to be delivered directly to your door anywhere in
+                            Kenya.</p>
+                    </div>
+                </details>
+                <details class="faq-item animate-on-scroll">
+                    <summary>How do I pay using M-PESA via PayBill? <i class="fas fa-chevron-down"></i></summary>
+                    <div class="faq-answer">
+                        <p>You can top up instantly straight from your mobile device via Ramad Pay using M-Pesa or local
+                            banking systems.</p>
+                    </div>
+                </details>
+                <details class="faq-item animate-on-scroll">
+                    <summary>Are there any hidden international fees? <i class="fas fa-chevron-down"></i></summary>
+                    <div class="faq-answer">
+                        <p>Absolutely no hidden fees! The equivalent checkout price displayed to you is complete,
+                            inclusive of international shipping and standard customs procedures.</p>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <!-- Footer Section -->
+        <footer class="app-footer">
+            <div class="footer-grid">
+                <!-- Column 1: Brand Info -->
+                <div class="footer-col brand-col">
+                    <div class="footer-accordion-header">
+                        <div class="brand-title">
+                            <img src="assets/logos/islify-logo.svg" alt="Islify Logo" class="footer-logo-img">
+                        </div>
+                        <span class="accordion-arrow"><i class="fa-solid fa-chevron-down"></i></span>
+                    </div>
+                    <div class="footer-accordion-content brand-content">
+                        <p class="brand-desc">Bringing the best of US shopping to your doorstep in Kenya.</p>
+                        <div class="social-links">
+                            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Column 2: Quick Links -->
+                <div class="footer-col">
+                    <div class="footer-accordion-header">
+                        <span class="header-title">
+                            <span class="header-icon"><i class="fa-solid fa-link"></i></span>
+                            <span>QUICK LINKS</span>
+                        </span>
+                        <span class="accordion-arrow"><i class="fa-solid fa-chevron-down"></i></span>
+                    </div>
+                    <div class="footer-accordion-content">
+                        <ul>
+                            <li><a href="#">About Us</a></li>
+                            <li><a href="#">Contact</a></li>
+                            <li><a href="#">FAQs</a></li>
+                            <li><a href="#">Shipping Info</a></li>
+                            <li><a href="#">Track Your Order</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Column 3: Categories -->
+                <div class="footer-col">
+                    <div class="footer-accordion-header">
+                        <span class="header-title">
+                            <span class="header-icon"><i class="fa-solid fa-border-all"></i></span>
+                            <span>CATEGORIES</span>
+                        </span>
+                        <span class="accordion-arrow"><i class="fa-solid fa-chevron-down"></i></span>
+                    </div>
+                    <div class="footer-accordion-content">
+                        <ul>
+                            <li><a href="/category/electronics">Electronics</a></li>
+                            <li><a href="/category/beauty">Beauty</a></li>
+                            <li><a href="/category/wellness">Wellness</a></li>
+                            <li><a href="/category/luxury">Luxury</a></li>
+                            <li><a href="/category/home-living">Home & Living</a></li>
+                            <li><a href="/category/fashion">Fashion</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Column 4: Stay Updated -->
+                <div class="footer-col stay-updated-col">
+                    <div class="footer-accordion-header">
+                        <span class="header-title">
+                            <span class="header-icon"><i class="fa-solid fa-envelope"></i></span>
+                            <span>STAY UPDATED</span>
+                        </span>
+                        <span class="accordion-arrow"><i class="fa-solid fa-chevron-down"></i></span>
+                    </div>
+                    <div class="footer-accordion-content stay-updated-content">
+                        <p class="subscribe-text">Subscribe to get special offers and updates</p>
+                        <div class="subscribe-box">
+                            <input type="email" placeholder="Enter your email" aria-label="Email Address">
+                            <button>Subscribe</button>
+                        </div>
+                        
+                        <!-- Trust badges inside stay updated column -->
+                        <div class="footer-badges">
+                            <div class="footer-badge-item">
+                                <span class="badge-icon"><i class="fa-solid fa-shield"></i></span>
+                                <div class="badge-text">
+                                    <strong>Secure Payments</strong>
+                                    <span>Your data is always safe</span>
+                                </div>
+                            </div>
+                            <div class="footer-badge-item">
+                                <span class="badge-icon"><i class="fa-solid fa-headset"></i></span>
+                                <div class="badge-text">
+                                    <strong>24/7 Support</strong>
+                                    <span>We're here to help</span>
+                                </div>
+                            </div>
+                            <div class="footer-badge-item">
+                                <span class="badge-icon"><i class="fa-solid fa-truck"></i></span>
+                                <div class="badge-text">
+                                    <strong>Fast Delivery</strong>
+                                    <span>Across Kenya</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p class="copyright">© 2026 islify. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <span class="legal-divider">|</span>
+                    <a href="#">Terms of Service</a>
+                    <span class="legal-divider">|</span>
+                    <a href="#">Cookie Policy</a>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Quick View Modal Container -->
+    <div id="quick-view-modal" class="modal-overlay">
+        <div class="modal-content">
+            <h2 id="modal-title">Product Name</h2>
+            <p style="margin:16px 0;">Product details will load here...</p>
+            <button class="modal-close" onclick="closeQuickView()">Close</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="animations.js"></script>
+</body>
+
+</html>

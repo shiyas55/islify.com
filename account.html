@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account - Islify</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&family=Outfit:wght@800&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css?v=73">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Mobile Bottom Navigation -->
+    <div class="mobile-app-view">
+        <div class="m-bottom-nav-container">
+            <a href="index.html" class="m-nav-item">
+                <i class="fa-solid fa-house"></i>
+            </a>
+            <a href="/category/laptop" class="m-nav-item">
+                <i class="fa-solid fa-laptop"></i>
+            </a>
+            <a href="cart.html" class="m-nav-item">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span class="cart-badge" id="mobile-cart-badge" style="background:#38a169;">2</span>
+                <span>CART</span>
+            </a>
+            <a href="account.html" class="m-nav-item active">
+                <i class="fa-solid fa-user"></i>
+                <span>ACCOUNT</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Application Container -->
+    <div class="app-container">
+
+        <!-- Mobile Header -->
+        <header class="mobile-app-view m-header" style="padding: 12px 16px;">
+            <div class="m-header-top" style="display: flex; align-items: center; justify-content: space-between;">
+                <!-- Hamburger Menu -->
+                <button class="m-menu-btn" style="background:none; border:none; font-size:20px; color:var(--text-main); cursor:pointer;" onclick="alert('Menu drawer opening...')"><i class="fa-solid fa-bars"></i></button>
+                
+                <!-- Logo -->
+                <a href="index.html" class="m-logo" style="margin: 0 auto; display:block;">
+                    <img src="assets/logos/islify-logo.svg" alt="Islify Logo" style="height:32px;">
+                </a>
+                
+                <!-- Right Actions -->
+                <div class="m-actions" style="display: flex; align-items: center; gap: 14px;">
+                    <a href="account.html" class="action-item" style="color:var(--text-main); font-size:18px;"><i class="fa-regular fa-user"></i></a>
+                    <a href="account.html#wishlists" class="action-item" style="color:var(--text-main); font-size:18px; position:relative;">
+                        <i class="fa-regular fa-heart"></i>
+                        <span style="position:absolute; top:-6px; right:-8px; background:#38a169; color:#fff; font-size:9px; font-weight:700; width:15px; height:15px; border-radius:50%; display:flex; align-items:center; justify-content:center;">2</span>
+                    </a>
+                    <a href="cart.html" class="action-item" style="color:var(--text-main); font-size:18px; position:relative;">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span style="position:absolute; top:-6px; right:-8px; background:#38a169; color:#fff; font-size:9px; font-weight:700; width:15px; height:15px; border-radius:50%; display:flex; align-items:center; justify-content:center;">1</span>
+                    </a>
+                </div>
+            </div>
+            <!-- Search block -->
+            <div class="m-search" style="margin-top:12px;">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" placeholder="Search products, brands or US stores">
+            </div>
+        </header>
+
+        <!-- Desktop Header -->
+        <header class="desktop-header">
+            <!-- Level 1: Top Bar -->
+            <div class="header-top">
+                <div class="top-left">
+                    <span><i class="fa-solid fa-truck" style="margin-right:6px;"></i> Free shipping on orders over $50</span>
+                    <span style="margin: 0 12px; opacity:0.5;">|</span>
+                    <span><i class="fa-regular fa-clock" style="margin-right:6px;"></i> 30-day easy returns</span>
+                </div>
+                <div class="top-right">
+                    <a href="/track-order">Track Order</a>
+                    <span style="margin: 0 4px; opacity:0.3;">|</span>
+                    <a href="/help">Help Center</a>
+                    <span style="margin: 0 4px; opacity:0.3;">|</span>
+                    <a href="#">EN <i class="fas fa-chevron-down"></i></a>
+                </div>
+            </div>
+
+            <!-- Level 2: Main Header -->
+            <div class="header-main">
+                <a href="index.html" class="logo">
+                    <img src="assets/logos/islify-logo.svg" alt="Islify Logo">
+                </a>
+
+                <div class="search-box">
+                    <input type="text" placeholder="Search products, brands, stores...">
+                    <button class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </div>
+
+                <div class="header-actions">
+                    <a href="/account.html" class="action-item active"><i class="fas fa-user"></i> Account</a>
+                    <a href="/account.html" class="action-item"><i class="fas fa-heart"></i> Wishlist <span style="background:#38a169; color:#fff; font-size:10px; padding:2px 6px; border-radius:10px; margin-left:4px; font-weight:700;">2</span></a>
+                    <a href="cart.html" class="action-item cart-icon-wrapper">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-badge" id="desktop-cart-badge" style="background:#38a169;">1</span>
+                        Cart
+                    </a>
+                </div>
+            </div>
+
+            <!-- Level 3: Category Nav -->
+            <nav class="header-categories">
+                <a href="products.html" class="cat-dropdown-btn"><i class="fa-solid fa-border-all"></i> All Categories</a>
+                <a href="products.html?category=Phone">Phone</a>
+                <a href="products.html?category=Laptop">Laptop</a>
+                <a href="products.html?category=Dress">Dress</a>
+                <a href="products.html?category=Other">Other</a>
+                <a href="#" class="sale" style="display: flex; align-items: center; gap: 4px;"><i class="fa-solid fa-bolt"></i> Flash Deals</a>
+            </nav>
+        </header>
+
+        <!-- Scrolling Trust Messages -->
+        <div class="scrolling-trust-bar">
+            <div class="scrolling-track">
+                <div class="scrolling-content">
+                    <span><i class="fas fa-rocket"></i> 7–12 day delivery to all 47 counties</span>
+                    <span><i class="fas fa-gem"></i> Bidhaa ya Kweli — 100% authentic US goods</span>
+                    <span><i class="fas fa-credit-card"></i> Pay with M-PESA via PayBill or your local bank — zero Visa needed</span>
+                    <span><i class="fas fa-smile"></i> Hakuna Wasiwasi — Zero worries at checkout</span>
+                    <span><i class="fas fa-box-open"></i> 15 US retailers · 500M+ products</span>
+                </div>
+                <div class="scrolling-content" aria-hidden="true">
+                    <span><i class="fas fa-rocket"></i> 7–12 day delivery to all 47 counties</span>
+                    <span><i class="fas fa-gem"></i> Bidhaa ya Kweli — 100% authentic US goods</span>
+                    <span><i class="fas fa-credit-card"></i> Pay with M-PESA via PayBill or your local bank — zero Visa needed</span>
+                    <span><i class="fas fa-smile"></i> Hakuna Wasiwasi — Zero worries at checkout</span>
+                    <span><i class="fas fa-box-open"></i> 15 US retailers · 500M+ products</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Layout -->
+        <div class="account-dashboard-layout">
+            <!-- Sidebar -->
+            <aside class="dashboard-sidebar">
+                <div class="user-profile-summary" style="border-bottom: 1px solid var(--border-light); padding-bottom: 16px;">
+                    <div class="avatar-circle" style="font-family: 'Manrope', sans-serif;">AK</div>
+                    <div class="user-meta">
+                        <h4 style="font-family: 'Manrope', sans-serif; font-size: 15px; font-weight: 700;">Anandu Krishnan</h4>
+                        <p style="font-size: 12px; color: var(--text-muted);">Member since May 2024</p>
+                    </div>
+                </div>
+                <nav class="sidebar-nav">
+                    <button class="nav-item active" data-tab="profile">
+                        <i class="fa-regular fa-user"></i>
+                        <span>Profile</span>
+                    </button>
+                    <button class="nav-item" data-tab="orders">
+                        <i class="fa-solid fa-box"></i>
+                        <span>Orders</span>
+                        <span class="badge" style="background:#38a169;">2</span>
+                    </button>
+                    <button class="nav-item" data-tab="wishlists">
+                        <i class="fa-regular fa-heart"></i>
+                        <span>Wishlists</span>
+                        <span class="badge" style="background:#38a169;">3</span>
+                    </button>
+                    <button class="nav-item" data-tab="addresses">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>Addresses</span>
+                    </button>
+                    <div class="nav-divider"></div>
+                    <button class="nav-item sign-out-btn" onclick="window.location.href='/'">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                        <span>Sign Out</span>
+                    </button>
+                </nav>
+
+                <!-- Promo Card (Islify Plus) -->
+                <div class="promo-plus-card">
+                    <div class="plus-header">
+                        <span class="plus-icon-box"><i class="fa-solid fa-shield-halved"></i></span>
+                        <span class="plus-title" style="font-family: 'Manrope', sans-serif;">Islify Plus</span>
+                        <span class="plus-badge">NEW</span>
+                    </div>
+                    <p class="plus-description">Unlock exclusive deals, early access & extra rewards.</p>
+                    <button class="btn-explore-plus" onclick="alert('Exploring Islify Plus benefits...')">Explore Benefits <i class="fa-solid fa-arrow-right" style="font-size: 10px; margin-left: 4px;"></i></button>
+                </div>
+            </aside>
+
+            <!-- Main Content Panels -->
+            <main class="dashboard-content-panel" style="border: 1px solid var(--border-light); background: var(--surface);">
+                <!-- Upper Card: Welcome Panel -->
+                <div class="welcome-card-wrapper">
+                    <div class="welcome-profile-info">
+                        <div class="avatar-large-container">
+                            <div class="avatar-large" style="font-family: 'Manrope', sans-serif;">AK</div>
+                            <button class="btn-change-avatar" onclick="alert('Upload new avatar picture')"><i class="fa-solid fa-camera"></i></button>
+                        </div>
+                        <div class="welcome-meta-details">
+                            <span class="welcome-text">Welcome back,</span>
+                            <h2 class="welcome-user-name" style="font-family: 'Manrope', sans-serif;">Anandu Krishnan</h2>
+                            <span class="verified-badge"><i class="fa-solid fa-circle-check" style="color: #38a169;"></i> Verified Customer</span>
+                            <p class="membership-date">Member since May 2024</p>
+                        </div>
+                    </div>
+                    <div class="welcome-stats-track">
+                        <div class="stat-indicator-box">
+                            <span class="stat-icon"><i class="fa-solid fa-bag-shopping" style="color: #0c4d30;"></i></span>
+                            <h3 class="stat-count" style="font-family: 'Manrope', sans-serif;">12</h3>
+                            <span class="stat-label">Orders</span>
+                            <a href="#" class="stat-action-link" data-stat-tab="orders">View all</a>
+                        </div>
+                        <span class="stat-divider"></span>
+                        <div class="stat-indicator-box">
+                            <span class="stat-icon"><i class="fa-regular fa-heart" style="color: #0c4d30;"></i></span>
+                            <h3 class="stat-count" style="font-family: 'Manrope', sans-serif;">3</h3>
+                            <span class="stat-label">Wishlists</span>
+                            <a href="#" class="stat-action-link" data-stat-tab="wishlists">View all</a>
+                        </div>
+                        <span class="stat-divider"></span>
+                        <div class="stat-indicator-box">
+                            <span class="stat-icon"><i class="fa-solid fa-location-dot" style="color: #0c4d30;"></i></span>
+                            <h3 class="stat-count" style="font-family: 'Manrope', sans-serif;">2</h3>
+                            <span class="stat-label">Addresses</span>
+                            <a href="#" class="stat-action-link" data-stat-tab="addresses">Manage</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobile Horizontal Navigation Bar -->
+                <div class="mobile-tab-nav">
+                    <button class="mobile-tab-item active" data-tab="profile">
+                        <i class="fa-regular fa-user"></i>
+                        <span>Profile</span>
+                    </button>
+                    <button class="mobile-tab-item" data-tab="orders">
+                        <i class="fa-solid fa-box"></i>
+                        <span>Orders</span>
+                    </button>
+                    <button class="mobile-tab-item" data-tab="wishlists">
+                        <i class="fa-regular fa-heart"></i>
+                        <span>Wishlists</span>
+                    </button>
+                    <button class="mobile-tab-item" data-tab="addresses">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>Addresses</span>
+                    </button>
+                </div>
+
+                <!-- Panel 1: Profile Information (Active) -->
+                <div class="tab-panel active" id="panel-profile">
+                    <div class="profile-header">
+                        <h3 class="panel-title" style="font-family: 'Manrope', sans-serif; border: none; margin-bottom: 4px; padding-bottom: 0;">Profile Information</h3>
+                        <p class="panel-subtitle">Manage your personal details and contact information.</p>
+                    </div>
+                    <form onsubmit="event.preventDefault(); alert('Changes saved successfully!');">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="first-name">First Name</label>
+                                <div class="form-group-icon">
+                                    <i class="fa-regular fa-user"></i>
+                                    <input type="text" id="first-name" value="ANANDU" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="last-name">Last Name</label>
+                                <div class="form-group-icon">
+                                    <i class="fa-regular fa-user"></i>
+                                    <input type="text" id="last-name" value="KRISHNAN" required>
+                                </div>
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="email-address">Email Address</label>
+                                <div class="form-group-icon">
+                                    <i class="fa-regular fa-envelope"></i>
+                                    <input type="email" id="email-address" value="tpanandukrishnan@gmail.com" required>
+                                </div>
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="phone-number">Phone Number</label>
+                                <div class="form-group-icon">
+                                    <i class="fa-solid fa-phone"></i>
+                                    <input type="tel" id="phone-number" value="+254" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-bottom-row">
+                            <button type="submit" class="btn-save-changes"><i class="fa-solid fa-circle-check"></i> Save Changes</button>
+                            <div class="secure-indicator">
+                                <i class="fa-solid fa-lock"></i>
+                                <span>Your information is secure and encrypted</span>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Panel 2: My Orders -->
+                <div class="tab-panel" id="panel-orders">
+                    <h3 class="panel-title">My Orders</h3>
+                    <div class="order-list">
+                        <!-- Order 1: #IS-89420 (Placed on June 28, 2026) -->
+                        <div class="order-card">
+                            <!-- Header showing order ID, date, item count, total, status on Desktop -->
+                            <div class="order-header">
+                                <div class="order-meta-info">
+                                    <div class="meta-item">
+                                        <span>Order ID</span>
+                                        <span>#IS-89420</span>
+                                    </div>
+                                    <div class="meta-item">
+                                        <span>Order Placed</span>
+                                        <span>June 28, 2026</span>
+                                    </div>
+                                    <div class="meta-item">
+                                        <span>Item Count</span>
+                                        <span>3 items</span>
+                                    </div>
+                                    <div class="meta-item">
+                                        <span>Total Price</span>
+                                        <span>USD 1,537.79</span>
+                                    </div>
+                                </div>
+                                <div class="order-header-right">
+                                    <span class="order-status transit">In Transit</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Order Items -->
+                            <div class="order-items">
+                                <!-- First 2 Items displayed by default -->
+                                <div class="order-product">
+                                    <img src="https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?auto=format&fit=crop&q=80&w=400" alt="Apple iPhone 15 Pro Max">
+                                    <div class="order-product-info">
+                                        <h5>Apple iPhone 15 Pro Max (256GB)</h5>
+                                        <p>Color: Titanium Black · Size: 256GB</p>
+                                    </div>
+                                    <span class="order-product-qty">Qty: 1</span>
+                                    <span class="order-product-price">USD 1,199.21</span>
+                                </div>
+                                <div class="order-product">
+                                    <img src="https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?auto=format&fit=crop&q=80&w=400" alt="AirPods Pro 2">
+                                    <div class="order-product-info">
+                                        <h5>Apple AirPods Pro 2</h5>
+                                        <p>Model: MagSafe USB-C</p>
+                                    </div>
+                                    <span class="order-product-qty">Qty: 1</span>
+                                    <span class="order-product-price">USD 248.82</span>
+                                </div>
+                                
+                                <!-- Remaining items in Collapsible block -->
+                                <div class="order-extra-items" id="extra-items-89420">
+                                    <div class="order-product">
+                                        <img src="assets/images/stanley_quencher.png" alt="Stanley Quencher">
+                                        <div class="order-product-info">
+                                            <h5>Stanley Quencher H2.0 FlowState 40oz</h5>
+                                            <p>Color: Pastel Sage Green · Size: 40 oz</p>
+                                        </div>
+                                        <span class="order-product-qty">Qty: 2</span>
+                                        <span class="order-product-price">USD 89.76</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- "Show more items" toggle button -->
+                            <button class="btn-order-show-more" data-count="1" onclick="toggleOrderItems(this)">
+                                <i class="fa-solid fa-chevron-down"></i> Show more items (1)
+                            </button>
+
+                            <!-- Footer Actions: View Details & Track Order at the bottom -->
+                            <div class="order-actions-row">
+                                <button class="btn-details" onclick="alert('Opening detailed view for Order #IS-89420...')">View Details</button>
+                                <button class="btn-track" onclick="alert('Tracking ID: TRK89201948 - Dispatched via DHL Express')">
+                                    <i class="fa-solid fa-truck"></i> Track Order
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Order 2: #IS-85310 (Placed on May 12, 2026) -->
+                        <div class="order-card">
+                            <!-- Header showing order ID, date, item count, total, status on Desktop -->
+                            <div class="order-header">
+                                <div class="order-meta-info">
+                                    <div class="meta-item">
+                                        <span>Order ID</span>
+                                        <span>#IS-85310</span>
+                                    </div>
+                                    <div class="meta-item">
+                                        <span>Order Placed</span>
+                                        <span>May 12, 2026</span>
+                                    </div>
+                                    <div class="meta-item">
+                                        <span>Item Count</span>
+                                        <span>2 items</span>
+                                    </div>
+                                    <div class="meta-item">
+                                        <span>Total Price</span>
+                                        <span>USD 183.47</span>
+                                    </div>
+                                </div>
+                                <div class="order-header-right">
+                                    <span class="order-status delivered">Delivered</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Order Items (Show 1-2 product rows by default) -->
+                            <div class="order-items">
+                                <div class="order-product">
+                                    <img src="assets/images/62a0b5225ce2f83f392ea698.png" alt="Lacoste Polo">
+                                    <div class="order-product-info">
+                                        <h5>Lacoste Men's Classic Fit Pique Polo Shirt</h5>
+                                        <p>Color: Marine Navy · Size: Medium</p>
+                                    </div>
+                                    <span class="order-product-qty">Qty: 1</span>
+                                    <span class="order-product-price">USD 116.54</span>
+                                </div>
+                                <div class="order-product">
+                                    <img src="assets/images/62a0b52c5ce2f83f392eaef6.jpg" alt="Necklace">
+                                    <div class="order-product-info">
+                                        <h5>Jared Luxury Sterling Silver Chain Necklace</h5>
+                                        <p>Material: Sterling Silver · Length: 20 in</p>
+                                    </div>
+                                    <span class="order-product-qty">Qty: 1</span>
+                                    <span class="order-product-price">USD 66.93</span>
+                                </div>
+                            </div>
+
+                            <!-- Footer Actions: View Details & Track Order at the bottom -->
+                            <div class="order-actions-row">
+                                <button class="btn-details" onclick="alert('Opening detailed view for Order #IS-85310...')">View Details</button>
+                                <button class="btn-track" onclick="alert('Order delivered on May 18, 2026. Signed by recipient.')">
+                                    <i class="fa-solid fa-circle-check"></i> Track Order
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel 3: Wishlists -->
+                <div class="tab-panel" id="panel-wishlists">
+                    <h3 class="panel-title">My Wishlist</h3>
+                    <div class="wishlist-grid">
+                        <!-- Wishlist Card 1 -->
+                        <div class="wish-card">
+                            <button class="btn-remove-wish" onclick="event.stopPropagation(); this.closest('.wish-card').remove();" title="Remove Item"><i class="fa-solid fa-xmark"></i></button>
+                            <div class="wish-img-wrapper">
+                                <img src="assets/images/62a0b5225ce2f83f392ea698.png" alt="Lacoste">
+                            </div>
+                            <div class="wish-info">
+                                <span class="wish-title">Lacoste Men's Classic Polo</span>
+                                <span class="wish-price">USD 116.54</span>
+                                <button class="btn-add-cart" onclick="alert('Added to Cart!');">Add to Cart</button>
+                            </div>
+                        </div>
+
+                        <!-- Wishlist Card 2 -->
+                        <div class="wish-card">
+                            <button class="btn-remove-wish" onclick="event.stopPropagation(); this.closest('.wish-card').remove();" title="Remove Item"><i class="fa-solid fa-xmark"></i></button>
+                            <div class="wish-img-wrapper">
+                                <img src="assets/images/62a0b52c5ce2f83f392eaef6.jpg" alt="Necklace">
+                            </div>
+                            <div class="wish-info">
+                                <span class="wish-title">Jared Silver Chain Necklace</span>
+                                <span class="wish-price">USD 66.93</span>
+                                <button class="btn-add-cart" onclick="alert('Added to Cart!');">Add to Cart</button>
+                            </div>
+                        </div>
+
+                        <!-- Wishlist Card 3 -->
+                        <div class="wish-card">
+                            <button class="btn-remove-wish" onclick="event.stopPropagation(); this.closest('.wish-card').remove();" title="Remove Item"><i class="fa-solid fa-xmark"></i></button>
+                            <div class="wish-img-wrapper">
+                                <img src="assets/images/lego_classic.png" alt="LEGO Classic">
+                            </div>
+                            <div class="wish-info">
+                                <span class="wish-title">LEGO Classic Creative Brick Box</span>
+                                <span class="wish-price">USD 34.99</span>
+                                <button class="btn-add-cart" onclick="alert('Added to Cart!');">Add to Cart</button>
+                            </div>
+                        </div>
+
+                        <!-- Wishlist Card 4 -->
+                        <div class="wish-card">
+                            <button class="btn-remove-wish" onclick="event.stopPropagation(); this.closest('.wish-card').remove();" title="Remove Item"><i class="fa-solid fa-xmark"></i></button>
+                            <div class="wish-img-wrapper">
+                                <img src="https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?auto=format&fit=crop&q=80&w=400" alt="iPhone 15 Pro Max">
+                            </div>
+                            <div class="wish-info">
+                                <span class="wish-title">Apple iPhone 15 Pro Max (256GB)</span>
+                                <span class="wish-price">USD 1,199.21</span>
+                                <button class="btn-add-cart" onclick="alert('Added to Cart!');">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel 4: Saved Addresses -->
+                <div class="tab-panel" id="panel-addresses">
+                    <h3 class="panel-title">Saved Shipping Addresses</h3>
+                    <div class="addresses-grid">
+                        <!-- Address 1 (Default) -->
+                        <div class="address-card default">
+                            <span class="default-badge">DEFAULT</span>
+                            <h4>Home (Nairobi)</h4>
+                            <p>
+                                Anandu Krishnan<br>
+                                Kilimani Apartment, Block B4, Wood Avenue<br>
+                                Kilimani, Nairobi County, 00100<br>
+                                Kenya<br>
+                                Phone: +254 712 345678
+                            </p>
+                            <div class="address-actions">
+                                <button class="btn-edit-addr" onclick="alert('Edit address modal opening...')">Edit Address</button>
+                                <button class="btn-delete-addr" style="display:none;">Delete</button>
+                            </div>
+                        </div>
+
+                        <!-- Address 2 -->
+                        <div class="address-card">
+                            <h4>Office (Mombasa)</h4>
+                            <p>
+                                Anandu Krishnan<br>
+                                Coast Plaza, Suite 402, Nyali Road<br>
+                                Nyali, Mombasa County, 80100<br>
+                                Kenya<br>
+                                Phone: +254 789 987654
+                            </p>
+                            <div class="address-actions">
+                                <button class="btn-edit-addr" onclick="alert('Edit address modal opening...')">Edit Address</button>
+                                <button class="btn-delete-addr" onclick="this.closest('.address-card').remove();">Delete Address</button>
+                            </div>
+                        </div>
+
+                        <!-- Add Address Card -->
+                        <div class="add-address-card" onclick="alert('Add New Address modal opening...')">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>Add New Address</span>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Footer Section -->
+        <footer class="app-footer">
+            <div class="footer-grid">
+                <!-- Column 1: Brand Info -->
+                <div class="footer-col brand-col">
+                    <div class="footer-accordion-header">
+                        <div class="brand-title">
+                            <img src="assets/logos/islify-logo.svg" alt="Islify Logo" class="footer-logo-img">
+                        </div>
+                        <span class="accordion-arrow"><i class="fa-solid fa-chevron-down"></i></span>
+                    </div>
+                    <div class="footer-accordion-content brand-content">
+                        <p class="brand-desc">Bringing the best of US shopping to your doorstep in Kenya.</p>
+                        <div class="social-links">
+                            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Column 2: Quick Links -->
+                <div class="footer-col">
+                    <div class="footer-accordion-header">
+                        <span class="header-title">
+                            <span class="header-icon"><i class="fa-solid fa-link"></i></span>
+                            <span>QUICK LINKS</span>
+                        </span>
+                        <span class="accordion-arrow"><i class="fa-solid fa-chevron-down"></i></span>
+                    </div>
+                    <div class="footer-accordion-content">
+                        <ul>
+                            <li><a href="#">About Us</a></li>
+                            <li><a href="#">Contact</a></li>
+                            <li><a href="#">FAQs</a></li>
+                            <li><a href="#">Shipping Info</a></li>
+                            <li><a href="#">Track Your Order</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Column 3: Categories -->
+                <div class="footer-col">
+                    <div class="footer-accordion-header">
+                        <span class="header-title">
+                            <span class="header-icon"><i class="fa-solid fa-border-all"></i></span>
+                            <span>CATEGORIES</span>
+                        </span>
+                        <span class="accordion-arrow"><i class="fa-solid fa-chevron-down"></i></span>
+                    </div>
+                    <div class="footer-accordion-content">
+                        <ul>
+                            <li><a href="/category/electronics">Electronics</a></li>
+                            <li><a href="/category/beauty">Beauty</a></li>
+                            <li><a href="/category/wellness">Wellness</a></li>
+                            <li><a href="/category/luxury">Luxury</a></li>
+                            <li><a href="/category/home-living">Home & Living</a></li>
+                            <li><a href="/category/fashion">Fashion</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Column 4: Stay Updated -->
+                <div class="footer-col stay-updated-col">
+                    <div class="footer-accordion-header">
+                        <span class="header-title">
+                            <span class="header-icon"><i class="fa-solid fa-envelope"></i></span>
+                            <span>STAY UPDATED</span>
+                        </span>
+                        <span class="accordion-arrow"><i class="fa-solid fa-chevron-down"></i></span>
+                    </div>
+                    <div class="footer-accordion-content stay-updated-content">
+                        <p class="subscribe-text">Subscribe to get special offers and updates</p>
+                        <div class="subscribe-box">
+                            <input type="email" placeholder="Enter your email" aria-label="Email Address">
+                            <button>Subscribe</button>
+                        </div>
+                        
+                        <!-- Trust badges inside stay updated column -->
+                        <div class="footer-badges">
+                            <div class="footer-badge-item">
+                                <span class="badge-icon"><i class="fa-solid fa-shield"></i></span>
+                                <div class="badge-text">
+                                    <strong>Secure Payments</strong>
+                                    <span>Your data is always safe</span>
+                                </div>
+                            </div>
+                            <div class="footer-badge-item">
+                                <span class="badge-icon"><i class="fa-solid fa-headset"></i></span>
+                                <div class="badge-text">
+                                    <strong>24/7 Support</strong>
+                                    <span>We're here to help</span>
+                                </div>
+                            </div>
+                            <div class="footer-badge-item">
+                                <span class="badge-icon"><i class="fa-solid fa-truck"></i></span>
+                                <div class="badge-text">
+                                    <strong>Fast Delivery</strong>
+                                    <span>Across Kenya</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p class="copyright">© 2026 islify. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <span class="legal-divider">|</span>
+                    <a href="#">Terms of Service</a>
+                    <span class="legal-divider">|</span>
+                    <a href="#">Cookie Policy</a>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Quick View Modal Container -->
+    <div id="quick-view-modal" class="modal-overlay">
+        <div class="modal-content">
+            <h2 id="modal-title">Product Name</h2>
+            <p style="margin:16px 0;">Product details will load here...</p>
+            <button class="modal-close" onclick="closeQuickView()">Close</button>
+        </div>
+    </div>
+
+    <!-- Script triggers -->
+    <script>
+        // SPA Sidebar Dashboard Tab switcher logic
+        const sidebarNavItems = document.querySelectorAll('.sidebar-nav .nav-item[data-tab]');
+        const mobileTabItems = document.querySelectorAll('.mobile-tab-nav .mobile-tab-item[data-tab]');
+        const panels = document.querySelectorAll('.dashboard-content-panel .tab-panel');
+
+        function switchTab(tabName) {
+            if (!tabName) return;
+
+            // Update desktop sidebar items
+            sidebarNavItems.forEach(nav => {
+                if (nav.getAttribute('data-tab') === tabName) {
+                    nav.classList.add('active');
+                } else {
+                    nav.classList.remove('active');
+                }
+            });
+
+            // Update mobile horizontal items
+            mobileTabItems.forEach(nav => {
+                if (nav.getAttribute('data-tab') === tabName) {
+                    nav.classList.add('active');
+                } else {
+                    nav.classList.remove('active');
+                }
+            });
+
+            // Update visible panels
+            panels.forEach(panel => {
+                if (panel.id === `panel-${tabName}`) {
+                    panel.classList.add('active');
+                } else {
+                    panel.classList.remove('active');
+                }
+            });
+            
+            // Sync URL hash without jumping page scroll
+            if (history.pushState) {
+                history.pushState(null, null, `#${tabName}`);
+            } else {
+                window.location.hash = tabName;
+            }
+        }
+
+        // Toggle order items visibility
+        function toggleOrderItems(btn) {
+            const card = btn.closest('.order-card');
+            const container = card.querySelector('.order-extra-items');
+            if (!container) return;
+            const isExpanded = container.classList.toggle('expanded');
+            
+            if (isExpanded) {
+                btn.innerHTML = `<i class="fa-solid fa-chevron-up"></i> Show less items`;
+            } else {
+                const count = btn.getAttribute('data-count');
+                btn.innerHTML = `<i class="fa-solid fa-chevron-down"></i> Show more items (${count})`;
+            }
+        }
+
+        // Attach event listeners to desktop navigation buttons
+        sidebarNavItems.forEach(item => {
+            item.addEventListener('click', () => {
+                switchTab(item.getAttribute('data-tab'));
+            });
+        });
+
+        // Attach event listeners to mobile navigation buttons
+        mobileTabItems.forEach(item => {
+            item.addEventListener('click', () => {
+                switchTab(item.getAttribute('data-tab'));
+            });
+        });
+
+        // Attach event listeners to welcome stats panel action links (View all / Manage)
+        const statsLinks = document.querySelectorAll('.stat-action-link[data-stat-tab]');
+        statsLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                switchTab(link.getAttribute('data-stat-tab'));
+            });
+        });
+
+        // Handle routing based on URL Hash (e.g. on load or hashchange)
+        function handleHashRoute() {
+            const hash = window.location.hash;
+            if (hash) {
+                const tabName = hash.replace('#', '');
+                // Verify tab exists
+                const tabButton = document.querySelector(`.sidebar-nav .nav-item[data-tab="${tabName}"]`);
+                if (tabButton) {
+                    switchTab(tabName);
+                }
+            }
+        }
+
+        // Run on load
+        window.addEventListener('DOMContentLoaded', () => {
+            handleHashRoute();
+        });
+
+        // Run on hashchange (e.g. clicking header wishlist link)
+        window.addEventListener('hashchange', () => {
+            handleHashRoute();
+        });
+
+        // Mobile Footer Accordion Toggles
+        const accordionHeaders = document.querySelectorAll('.footer-accordion-header');
+        accordionHeaders.forEach(header => {
+            header.addEventListener('click', () => {
+                if (window.innerWidth <= 768) {
+                    const parentCol = header.closest('.footer-col');
+                    document.querySelectorAll('.footer-col').forEach(col => {
+                        if (col !== parentCol) col.classList.remove('expanded');
+                    });
+                    parentCol.classList.toggle('expanded');
+                }
+            });
+        });
+    </script>
+    <script src="animations.js"></script>
+</body>
+
+</html>

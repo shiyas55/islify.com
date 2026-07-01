@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - Islify</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&family=Outfit:wght@800&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css?v=73">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Mobile Bottom Navigation -->
+    <div class="mobile-app-view">
+        <div class="m-bottom-nav-container">
+            <a href="index.html" class="m-nav-item">
+                <i class="fa-solid fa-house"></i>
+            </a>
+            <a href="/category/laptop" class="m-nav-item">
+                <i class="fa-solid fa-laptop"></i>
+            </a>
+            <a href="cart.html" class="m-nav-item active">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span class="cart-badge m-cart-badge" style="background:#38a169;">1</span>
+                <span>CART</span>
+            </a>
+            <a href="account.html" class="m-nav-item">
+                <i class="fa-regular fa-user"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Application Container -->
+    <div class="app-container">
+        <!-- Mobile Header -->
+        <header class="mobile-app-view m-header" style="padding: 12px 16px;">
+            <div class="m-header-top" style="display: flex; align-items: center; justify-content: space-between;">
+                <!-- Hamburger Menu -->
+                <button class="m-menu-btn" style="background:none; border:none; font-size:20px; color:var(--text-main); cursor:pointer;" onclick="alert('Menu drawer opening...')"><i class="fa-solid fa-bars"></i></button>
+                
+                <!-- Logo -->
+                <a href="index.html" class="m-logo" style="margin: 0 auto; display:block;">
+                    <img src="assets/logos/islify-logo.svg" alt="Islify Logo" style="height:32px;">
+                </a>
+                
+                <!-- Right Actions -->
+                <div class="m-actions" style="display: flex; align-items: center; gap: 14px;">
+                    <a href="account.html#wishlists" class="action-item" style="color:var(--text-main); font-size:18px; position:relative;">
+                        <i class="fa-regular fa-heart"></i>
+                        <span class="m-wishlist-badge" style="position:absolute; top:-6px; right:-8px; background:#38a169; color:#fff; font-size:9px; font-weight:700; width:15px; height:15px; border-radius:50%; display:flex; align-items:center; justify-content:center;">2</span>
+                    </a>
+                    <a href="cart.html" class="action-item" style="color:var(--text-main); font-size:18px; position:relative;">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span class="m-cart-badge" style="position:absolute; top:-6px; right:-8px; background:#38a169; color:#fff; font-size:9px; font-weight:700; width:15px; height:15px; border-radius:50%; display:flex; align-items:center; justify-content:center;">1</span>
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Desktop Header -->
+        <header class="desktop-header">
+            <!-- Level 1: Top Bar -->
+            <div class="header-top">
+                <div class="top-left">
+                    <span><i class="fa-solid fa-truck" style="margin-right:6px;"></i> Free shipping on orders over $50</span>
+                    <span style="margin: 0 12px; opacity:0.5;">|</span>
+                    <span><i class="fa-regular fa-clock" style="margin-right:6px;"></i> 30-day easy returns</span>
+                </div>
+                <div class="top-right">
+                    <a href="/track-order">Track Order</a>
+                    <span style="margin: 0 4px; opacity:0.3;">|</span>
+                    <a href="/help">Help Center</a>
+                    <span style="margin: 0 4px; opacity:0.3;">|</span>
+                    <a href="#">EN <i class="fas fa-chevron-down"></i></a>
+                </div>
+            </div>
+
+            <!-- Level 2: Main Header -->
+            <div class="header-main">
+                <a href="index.html" class="logo">
+                    <img src="assets/logos/islify-logo.svg" alt="Islify Logo">
+                </a>
+
+                <div class="search-box">
+                    <input type="text" placeholder="Search products, brands, stores...">
+                    <button class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </div>
+
+                <div class="header-actions">
+                    <a href="account.html" class="action-item"><i class="fas fa-user"></i> Account</a>
+                    <a href="account.html#wishlists" class="action-item"><i class="fas fa-heart"></i> Wishlist <span style="background:#38a169; color:#fff; font-size:10px; padding:2px 6px; border-radius:10px; margin-left:4px; font-weight:700;">2</span></a>
+                    <a href="cart.html" class="action-item cart-icon-wrapper active">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-badge" id="desktop-cart-badge" style="background:#38a169;">1</span>
+                        Cart
+                    </a>
+                </div>
+            </div>
+
+            <!-- Level 3: Category Nav -->
+            <nav class="header-categories">
+                <a href="products.html" class="cat-dropdown-btn"><i class="fa-solid fa-border-all"></i> All Categories</a>
+                <a href="products.html?category=Phone">Phone</a>
+                <a href="products.html?category=Laptop">Laptop</a>
+                <a href="products.html?category=Dress">Dress</a>
+                <a href="products.html?category=Other">Other</a>
+                <a href="#" class="sale" style="display: flex; align-items: center; gap: 4px;"><i class="fa-solid fa-bolt"></i> Flash Deals</a>
+            </nav>
+        </header>
+
+        <!-- Main Cart Content -->
+        <div class="cart-content-wrapper">
+            <!-- Cart Header Title Row -->
+            <div class="cart-header-row">
+                <div class="cart-title-group">
+                    <div class="cart-title-icon">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                    </div>
+                    <div class="cart-title-text">
+                        <h1>Shopping Cart</h1>
+                        <p id="cart-item-count-text">1 item in your cart</p>
+                    </div>
+                </div>
+                <a href="#" class="clear-cart-btn" id="clear-cart-action">
+                    <span class="desktop-only">Clear Cart</span>
+                    <span class="mobile-only">Clear</span>
+                </a>
+            </div>
+
+            <!-- Top Continue Shopping button on mobile only -->
+            <div class="mobile-only" style="margin-bottom: 16px;">
+                <a href="index.html" class="continue-shopping-link" style="margin-top: 0; display: inline-flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-arrow-left"></i> Continue Shopping
+                </a>
+            </div>
+
+            <!-- Cart Grid Layout -->
+            <div class="cart-grid-layout">
+                
+                <!-- Left Side: Cart Items & Trust Badges -->
+                <div class="cart-left-col">
+                    <!-- Dynamic Cart Items Container -->
+                    <div id="cart-items-container"></div>
+
+                    <!-- Consolidated Estimated Delivery Status Box -->
+                    <div class="delivery-status-box" id="cart-delivery-status-box" style="margin-top: 24px;">
+                        <div class="delivery-est">
+                            <i class="fa-solid fa-truck"></i>
+                            <span>Est. Delivery <strong>May 20 – May 23</strong></span>
+                        </div>
+                        <div class="delivery-stock">
+                            <span class="stock-dot"></span>
+                            <span>In stock & ready to ship</span>
+                        </div>
+                    </div>
+
+                    <!-- Empty Cart State (hidden by default) -->
+                    <div class="empty-cart-state" id="empty-cart-state" style="display: none;">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <h2>Your cart is empty</h2>
+                        <p>Add items from the store to continue shopping.</p>
+                        <a href="index.html" class="btn-primary">Browse Products</a>
+                    </div>
+
+                    <!-- Trust & Value Proposition Badges -->
+                    <div class="cart-trust-badges">
+                        <div class="trust-badge-item">
+                            <span class="trust-icon"><i class="fa-solid fa-shield-halved"></i></span>
+                            <div class="trust-text">
+                                <strong>Secure Checkout</strong>
+                                <span>Your payments are protected with 256-bit encryption.</span>
+                            </div>
+                        </div>
+                        <div class="trust-badge-item">
+                            <span class="trust-icon"><i class="fa-solid fa-circle-check"></i></span>
+                            <div class="trust-text">
+                                <strong>Authentic Products</strong>
+                                <span>Sourced directly from trusted brands and retailers.</span>
+                            </div>
+                        </div>
+                        <div class="trust-badge-item">
+                            <span class="trust-icon"><i class="fa-solid fa-truck"></i></span>
+                            <div class="trust-text">
+                                <strong>Fast & Reliable Delivery</strong>
+                                <span>Quick dispatch and real-time tracking on every order.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Continue Shopping Link -->
+                    <a href="index.html" class="continue-shopping-link desktop-only">
+                        <i class="fa-solid fa-arrow-left"></i> Continue Shopping
+                    </a>
+                </div>
+
+                <!-- Right Side: Order Summary -->
+                <div class="cart-right-col">
+                    <div class="order-summary-card">
+                        <h2>Order Summary</h2>
+                        
+                        <div class="summary-details">
+                            <div class="summary-row">
+                                <span>Subtotal (<span id="summary-item-count">1 item</span>)</span>
+                                <span id="summary-subtotal">USD 1619.99</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Shipping (Best Buy U.S.)</span>
+                                <span class="green-text text-bold">Free</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Total Weight</span>
+                                <span id="summary-weight">2.800 kg</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Import Duties (≈ $20/kg)</span>
+                                <span id="summary-duties">USD 60.00</span>
+                            </div>
+                        </div>
+
+                        <!-- Coupon input area -->
+                        <div class="coupon-section">
+                            <div class="coupon-input-group">
+                                <input type="text" placeholder="Enter coupon code" id="coupon-code-input">
+                                <button class="btn-coupon-apply" onclick="applyCoupon()">Apply</button>
+                            </div>
+                            <div class="coupon-alert">
+                                <i class="fa-solid fa-tag"></i>
+                                <span>Apply a coupon code to save on your order.</span>
+                            </div>
+                        </div>
+
+                        <!-- Total display -->
+                        <div class="summary-total-row">
+                            <span>Total</span>
+                            <span class="total-price" id="summary-total">USD 1679.99</span>
+                        </div>
+
+                        <!-- Checkout Button -->
+                        <button class="btn-proceed-checkout" onclick="window.location.href='checkout.html'">
+                            <i class="fa-solid fa-lock"></i> Proceed to Checkout <i class="fa-solid fa-arrow-right" style="margin-left: 6px; font-size: 13px;"></i>
+                        </button>
+
+                        <!-- Trust seal -->
+                        <p class="trust-seal-text">
+                            <i class="fa-solid fa-lock"></i> Secure checkout via R-Cash Wallet
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Footer Section -->
+        <footer class="app-footer">
+            <div class="footer-grid">
+                <!-- Column 1: Brand Info -->
+                <div class="footer-col brand-col">
+                    <div class="footer-accordion-header">
+                        <div class="brand-title">
+                            <img src="assets/logos/islify-logo.svg" alt="Islify Logo" class="footer-logo-img">
+                        </div>
+                        <span class="accordion-arrow"><i class="fa-solid fa-chevron-down"></i></span>
+                    </div>
+                    <div class="footer-accordion-content brand-content">
+                        <p class="brand-desc">Bringing the best of US shopping to your doorstep in Kenya.</p>
+                        <div class="social-links">
+                            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Column 2: Quick Links -->
+                <div class="footer-col">
+                    <div class="footer-accordion-header">
+                        <span class="header-title">
+                            <span class="header-icon"><i class="fa-solid fa-link"></i></span>
+                            <span>QUICK LINKS</span>
+                        </span>
+                        <span class="accordion-arrow"><i class="fa-solid fa-chevron-down"></i></span>
+                    </div>
+                    <div class="footer-accordion-content">
+                        <ul>
+                            <li><a href="#">About Us</a></li>
+                            <li><a href="#">Contact</a></li>
+                            <li><a href="#">FAQs</a></li>
+                            <li><a href="#">Shipping Info</a></li>
+                            <li><a href="#">Track Your Order</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Column 3: Categories -->
+                <div class="footer-col">
+                    <div class="footer-accordion-header">
+                        <span class="header-title">
+                            <span class="header-icon"><i class="fa-solid fa-border-all"></i></span>
+                            <span>CATEGORIES</span>
+                        </span>
+                        <span class="accordion-arrow"><i class="fa-solid fa-chevron-down"></i></span>
+                    </div>
+                    <div class="footer-accordion-content">
+                        <ul>
+                            <li><a href="/category/electronics">Electronics</a></li>
+                            <li><a href="/category/beauty">Beauty</a></li>
+                            <li><a href="/category/wellness">Wellness</a></li>
+                            <li><a href="/category/luxury">Luxury</a></li>
+                            <li><a href="/category/home-living">Home & Living</a></li>
+                            <li><a href="/category/fashion">Fashion</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Column 4: Stay Updated -->
+                <div class="footer-col stay-updated-col">
+                    <div class="footer-accordion-header">
+                        <span class="header-title">
+                            <span class="header-icon"><i class="fa-solid fa-envelope"></i></span>
+                            <span>STAY UPDATED</span>
+                        </span>
+                        <span class="accordion-arrow"><i class="fa-solid fa-chevron-down"></i></span>
+                    </div>
+                    <div class="footer-accordion-content stay-updated-content">
+                        <p class="subscribe-text">Subscribe to get special offers and updates</p>
+                        <div class="subscribe-box">
+                            <input type="email" placeholder="Enter your email" aria-label="Email Address">
+                            <button>Subscribe</button>
+                        </div>
+                        
+                        <div class="footer-badges">
+                            <div class="footer-badge-item">
+                                <span class="badge-icon"><i class="fa-solid fa-shield"></i></span>
+                                <div class="badge-text">
+                                    <strong>Secure Payments</strong>
+                                    <span>Your data is always safe</span>
+                                </div>
+                            </div>
+                            <div class="footer-badge-item">
+                                <span class="badge-icon"><i class="fa-solid fa-headset"></i></span>
+                                <div class="badge-text">
+                                    <strong>24/7 Support</strong>
+                                    <span>We're here to help</span>
+                                </div>
+                            </div>
+                            <div class="footer-badge-item">
+                                <span class="badge-icon"><i class="fa-solid fa-truck"></i></span>
+                                <div class="badge-text">
+                                    <strong>Fast Delivery</strong>
+                                    <span>Across Kenya</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p class="copyright">© 2026 islify. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <span class="legal-divider">|</span>
+                    <a href="#">Terms of Service</a>
+                    <span class="legal-divider">|</span>
+                    <a href="#">Cookie Policy</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Mobile Sticky checkout bar -->
+    <div class="mobile-sticky-checkout-bar mobile-only">
+        <div class="sticky-checkout-left">
+            <span class="sticky-checkout-total-label">Total</span>
+            <span class="sticky-checkout-total-price" id="mobile-sticky-total">USD 1679.99</span>
+        </div>
+        <button class="btn-mobile-checkout" onclick="alert('Proceeding to checkout...')">
+            <i class="fa-solid fa-lock"></i> Checkout
+        </button>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Multi-product interactive cart data
+        let cartItems = [
+          {
+            id: 'asus-laptop',
+            title: 'ASUS - ProArt PX13 13" 3K OLED Touch Screen Laptop - Copilot+ PC - AMD Ryzen AI 9 HX 370 - 32GB Memory - RTX 4050 - 1TB SSD - Nano...',
+            store: 'BEST BUY U.S.',
+            price: 1619.99,
+            weight: 2.8,
+            qty: 1,
+            image: 'assets/images/asus_laptop.png',
+            specs: ['32GB RAM', '1TB SSD', 'RTX 4050', '13" OLED'],
+            upc: '0019710561394'
+          },
+          {
+            id: 'iphone-15',
+            title: 'Apple iPhone 15 Pro Max (256GB, Titanium Black)',
+            store: 'BEST BUY U.S.',
+            price: 1199.21,
+            weight: 0.221,
+            qty: 1,
+            image: 'https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?auto=format&fit=crop&q=80&w=400',
+            specs: ['256GB', 'Titanium Black', '5G LTE'],
+            upc: '0019019922221'
+          },
+          {
+            id: 'stanley-quencher',
+            title: 'Stanley Quencher H2.0 FlowState 40oz (Sage Green)',
+            store: 'TARGET',
+            price: 44.88,
+            weight: 0.650,
+            qty: 2,
+            image: 'assets/images/stanley_quencher.png',
+            specs: ['40 oz', 'Sage Green', 'Stainless Steel'],
+            upc: '0012019933332'
+          }
+        ];
+
+        function renderCartItems() {
+            const container = document.getElementById('cart-items-container');
+            const delBox = document.getElementById('cart-delivery-status-box');
+            if (!container) return;
+            
+            if (cartItems.length === 0) {
+                showEmptyCart();
+                return;
+            }
+            
+            if (delBox) delBox.style.display = 'flex';
+            container.innerHTML = '';
+            
+            cartItems.forEach(item => {
+                const itemHtml = `
+                    <div class="cart-item-card" id="cart-item-${item.id}">
+                        <div class="store-verify-row">
+                            <span class="store-badge">${item.store} <i class="fa-solid fa-circle-check"></i></span>
+                            <span class="item-price-top mobile-only">USD ${(item.price * item.qty).toFixed(2)}</span>
+                        </div>
+
+                        <div class="item-details-row">
+                            <div class="item-img-box">
+                                <img src="${item.image}" alt="${item.title}">
+                            </div>
+                            <div class="item-text-box">
+                                <h2 class="item-title">${item.title}</h2>
+                                
+                                <div class="item-specs-list">
+                                    ${item.specs.map(s => `<span class="spec-tag">${s}</span>`).join('')}
+                                </div>
+
+                                <div class="item-extra-info">
+                                    <span class="extra-label desktop-only">UPC: ${item.upc}</span>
+                                    <span class="extra-divider desktop-only">•</span>
+                                    <span class="extra-label">Weight: ${item.weight.toFixed(3)} kg</span>
+                                </div>
+
+                                <div class="item-controls-row desktop-only">
+                                    <div class="quantity-selector">
+                                        <button class="qty-btn minus" onclick="updateItemQty('${item.id}', -1)">-</button>
+                                        <span class="qty-val">${item.qty}</span>
+                                        <button class="qty-btn plus" onclick="updateItemQty('${item.id}', 1)">+</button>
+                                    </div>
+                                    <button class="btn-remove-item" onclick="removeItem('${item.id}')">
+                                        <i class="fa-regular fa-trash-can"></i> Remove
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="item-price-box desktop-only">
+                                <span class="item-price">USD ${(item.price * item.qty).toFixed(2)}</span>
+                            </div>
+                        </div>
+
+                        <div class="item-controls-row mobile-only">
+                            <div class="quantity-selector">
+                                <button class="qty-btn minus" onclick="updateItemQty('${item.id}', -1)">-</button>
+                                <span class="qty-val">${item.qty}</span>
+                                <button class="qty-btn plus" onclick="updateItemQty('${item.id}', 1)">+</button>
+                            </div>
+                            <button class="btn-remove-item-mob" onclick="removeItem('${item.id}')">
+                                <i class="fa-regular fa-trash-can"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += itemHtml;
+            });
+            
+            recalculateCart();
+        }
+
+        function recalculateCart() {
+            let subtotal = 0;
+            let totalQty = 0;
+            let totalWeight = 0;
+            
+            cartItems.forEach(item => {
+                subtotal += item.price * item.qty;
+                totalQty += item.qty;
+                totalWeight += item.weight * item.qty;
+            });
+            
+            localStorage.setItem('cart_qty', totalQty);
+            
+            const countText = document.getElementById('cart-item-count-text');
+            const summaryCount = document.getElementById('summary-item-count');
+            const itemsStr = totalQty + (totalQty === 1 ? ' item' : ' items') + ' in your cart';
+            if (countText) countText.innerText = itemsStr;
+            if (summaryCount) summaryCount.innerText = totalQty + (totalQty === 1 ? ' item' : ' items');
+            
+            const subtotalDisplay = document.getElementById('summary-subtotal');
+            if (subtotalDisplay) subtotalDisplay.innerText = 'USD ' + subtotal.toFixed(2);
+            
+            const weightDisplay = document.getElementById('summary-weight');
+            if (weightDisplay) weightDisplay.innerText = totalWeight.toFixed(3) + ' kg';
+            
+            const computedDuties = (40.00 * totalQty).toFixed(2);
+            const dutiesDisplay = document.getElementById('summary-duties');
+            if (dutiesDisplay) dutiesDisplay.innerText = 'USD ' + computedDuties;
+            
+            const grandTotal = (subtotal + parseFloat(computedDuties)).toFixed(2);
+            const totalDisplay = document.getElementById('summary-total');
+            const stickyTotalDisplay = document.getElementById('mobile-sticky-total');
+            if (totalDisplay) totalDisplay.innerText = 'USD ' + grandTotal;
+            if (stickyTotalDisplay) stickyTotalDisplay.innerText = 'USD ' + grandTotal;
+            
+            const deskBadge = document.getElementById('desktop-cart-badge');
+            const mobBadge = document.querySelector('.m-cart-badge');
+            const mobBadgeNav = document.getElementById('mobile-cart-badge');
+            if (deskBadge) deskBadge.innerText = totalQty;
+            if (mobBadge) mobBadge.innerText = totalQty;
+            if (mobBadgeNav) mobBadgeNav.innerText = totalQty;
+            
+            // Trigger badge bounce
+            if (window.bounceCartBadges) window.bounceCartBadges();
+        }
+
+        function updateItemQty(itemId, val) {
+            const item = cartItems.find(i => i.id === itemId);
+            if (!item) return;
+            if (item.qty + val < 1) return;
+            item.qty += val;
+            renderCartItems();
+            if (window.showSuccessToast) window.showSuccessToast('Quantity updated!');
+        }
+
+        function removeItem(itemId) {
+            if (confirm('Are you sure you want to remove this item?')) {
+                cartItems = cartItems.filter(i => i.id !== itemId);
+                renderCartItems();
+                if (window.showSuccessToast) window.showSuccessToast('Item removed!');
+            }
+        }
+
+        function showEmptyCart() {
+            const badges = document.querySelectorAll('.cart-badge, .m-cart-badge, #mobile-cart-badge');
+            const delBox = document.getElementById('cart-delivery-status-box');
+            badges.forEach(b => b.style.display = 'none');
+            localStorage.setItem('cart_qty', 0);
+            
+            if (delBox) delBox.style.display = 'none';
+
+            document.getElementById('empty-cart-state').style.display = 'flex';
+            document.querySelector('.cart-header-row').style.display = 'none';
+            document.querySelector('.cart-grid-layout').style.display = 'none';
+            
+            const stickyBar = document.querySelector('.mobile-sticky-checkout-bar');
+            if (stickyBar) stickyBar.style.display = 'none';
+        }
+
+        // Initialize dynamic rendering
+        window.addEventListener('DOMContentLoaded', () => {
+            renderCartItems();
+        });
+
+        function clearAllCart() {
+            if (confirm('Are you sure you want to clear your cart?')) {
+                cartItems = [];
+                renderCartItems();
+                if (window.showSuccessToast) window.showSuccessToast('Cart cleared!');
+            }
+        }
+
+        document.getElementById('clear-cart-action').addEventListener('click', function(e) {
+            e.preventDefault();
+            clearAllCart();
+        });
+
+        function applyCoupon() {
+            const code = document.getElementById('coupon-code-input').value.trim();
+            if (code === '') {
+                if (window.showSuccessToast) window.showSuccessToast('Please enter a coupon code.');
+                return;
+            }
+            if (window.showSuccessToast) window.showSuccessToast('Coupon "' + code + '" applied successfully!');
+        }
+    </script>
+    <script src="animations.js"></script>
+</body>
+</html>

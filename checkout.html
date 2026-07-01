@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Islify</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&family=Outfit:wght@800&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css?v=73">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Extra styles specific to the Checkout Page design */
+        .checkout-title-text h1 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin: 0 0 16px 0;
+        }
+
+        .checkout-steps-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+        }
+
+        .step-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .step-item.active {
+            color: var(--text-main);
+        }
+
+        .step-circle {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 700;
+            border: 1px solid var(--border-light);
+            color: var(--text-muted);
+            background: #ffffff;
+            transition: all 0.2s ease;
+        }
+
+        .step-circle.done {
+            background: #0c4d30;
+            border-color: #0c4d30;
+            color: #ffffff;
+        }
+
+        .step-circle.active {
+            background: #0c4d30;
+            border-color: #0c4d30;
+            color: #ffffff;
+        }
+
+        .step-line {
+            width: 40px;
+            height: 1px;
+            background: var(--border-light);
+        }
+
+        /* Delivery Address Box */
+        .delivery-address-container {
+            background: var(--surface);
+            border: 1px solid var(--border-light);
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .delivery-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .delivery-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Manrope', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .delivery-title i {
+            color: #38a169;
+            font-size: 18px;
+        }
+
+        .btn-change-address {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: none;
+            border: none;
+            color: #38a169;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .btn-change-address:hover {
+            text-decoration: underline;
+        }
+
+        .address-card-selected {
+            border: 1.5px solid #38a169;
+            background-color: #fafdfb;
+            border-radius: 16px;
+            padding: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+
+        .address-card-left {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        .address-radio-outer {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid #38a169;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        .address-radio-inner {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #38a169;
+        }
+
+        .address-info-details {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .address-name-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .address-name-row strong {
+            font-family: 'Manrope', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .badge-default {
+            background: rgba(56, 161, 105, 0.1);
+            color: #38a169;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 6px;
+            text-transform: uppercase;
+        }
+
+        .address-text-lines {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.4;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 280px;
+            margin: 0;
+        }
+
+        .address-phone-line {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin: 2px 0 0 0;
+        }
+
+        .address-card-illustration {
+            width: 120px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mobile-caret-arrow {
+            display: none;
+            color: #38a169;
+            font-size: 18px;
+        }
+
+        /* Order Summary Card custom extensions */
+        .summary-item-preview {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border-light);
+            margin-bottom: 16px;
+        }
+
+        .summary-item-img-box {
+            width: 64px;
+            height: 64px;
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 6px;
+            flex-shrink: 0;
+        }
+
+        .summary-item-img-box img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .summary-item-qty-badge {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            background: #4a5568;
+            color: #ffffff;
+            font-size: 10px;
+            font-weight: 700;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .summary-item-details {
+            flex-grow: 1;
+            min-width: 0;
+        }
+
+        .summary-item-title {
+            font-family: 'Manrope', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 4px;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .summary-item-price {
+            font-family: 'Manrope', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .summary-total-kes-box {
+            background: rgba(12, 77, 48, 0.04);
+            border: 1px solid rgba(12, 77, 48, 0.08);
+            border-radius: 12px;
+            padding: 14px 18px;
+            margin: 16px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .summary-total-kes-label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #0c4d30;
+        }
+
+        .summary-total-kes-value {
+            font-family: 'Manrope', sans-serif;
+            font-size: 18px;
+            font-weight: 800;
+            color: #0c4d30;
+        }
+
+        .payment-logos-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 16px;
+            flex-wrap: wrap;
+        }
+
+        .payment-logo-card {
+            border: 1px solid var(--border-light);
+            border-radius: 6px;
+            padding: 4px 10px;
+            font-size: 11px;
+            font-weight: 700;
+            color: #718096;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 24px;
+        }
+
+        .payment-logo-card i {
+            font-size: 16px;
+        }
+
+        @media (max-width: 768px) {
+            .checkout-title-text h1 {
+                font-size: 24px;
+                margin-bottom: 12px;
+            }
+
+            .checkout-steps-row {
+                justify-content: space-between;
+                flex-wrap: nowrap;
+                gap: 0;
+                margin-bottom: 20px;
+                width: 100%;
+            }
+
+            .step-item {
+                gap: 0;
+            }
+
+            .step-item span:not(.step-circle),
+            .step-item strong {
+                display: none !important; /* Hide labels on mobile to prevent wrapping */
+            }
+
+            .step-line {
+                flex-grow: 1;
+                width: auto;
+                margin: 0 8px;
+            }
+
+            .address-card-illustration {
+                display: none;
+            }
+
+            .mobile-caret-arrow {
+                display: block;
+            }
+
+            .address-card-selected {
+                padding: 16px;
+                cursor: pointer;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Mobile Bottom Navigation -->
+    <div class="mobile-app-view">
+        <div class="m-bottom-nav-container">
+            <a href="index.html" class="m-nav-item">
+                <i class="fa-solid fa-house"></i>
+            </a>
+            <a href="/category/laptop" class="m-nav-item">
+                <i class="fa-solid fa-laptop"></i>
+            </a>
+            <a href="cart.html" class="m-nav-item active">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span class="cart-badge m-cart-badge" style="background:#38a169;">1</span>
+                <span>CART</span>
+            </a>
+            <a href="account.html" class="m-nav-item">
+                <i class="fa-regular fa-user"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Application Container -->
+    <div class="app-container">
+        <!-- Mobile Header -->
+        <header class="mobile-app-view m-header" style="padding: 12px 16px;">
+            <div class="m-header-top" style="display: flex; align-items: center; justify-content: space-between;">
+                <!-- Hamburger Menu -->
+                <button class="m-menu-btn" style="background:none; border:none; font-size:20px; color:var(--text-main); cursor:pointer;" onclick="alert('Menu drawer opening...')"><i class="fa-solid fa-bars"></i></button>
+                
+                <!-- Logo -->
+                <a href="index.html" class="m-logo" style="margin: 0 auto; display:block;">
+                    <img src="assets/logos/islify-logo.svg" alt="Islify Logo" style="height:32px;">
+                </a>
+                
+                <!-- Right Actions -->
+                <div class="m-actions" style="display: flex; align-items: center; gap: 14px;">
+                    <a href="account.html#wishlists" class="action-item" style="color:var(--text-main); font-size:18px; position:relative;">
+                        <i class="fa-regular fa-heart"></i>
+                        <span class="m-wishlist-badge" style="position:absolute; top:-6px; right:-8px; background:#38a169; color:#fff; font-size:9px; font-weight:700; width:15px; height:15px; border-radius:50%; display:flex; align-items:center; justify-content:center;">2</span>
+                    </a>
+                    <a href="cart.html" class="action-item" style="color:var(--text-main); font-size:18px; position:relative;">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span class="m-cart-badge" style="position:absolute; top:-6px; right:-8px; background:#38a169; color:#fff; font-size:9px; font-weight:700; width:15px; height:15px; border-radius:50%; display:flex; align-items:center; justify-content:center;">1</span>
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Desktop Header -->
+        <header class="desktop-header">
+            <!-- Level 1: Top Bar -->
+            <div class="header-top">
+                <div class="top-left">
+                    <span><i class="fa-solid fa-truck" style="margin-right:6px;"></i> Free shipping on orders over $50</span>
+                    <span style="margin: 0 12px; opacity:0.5;">|</span>
+                    <span><i class="fa-regular fa-clock" style="margin-right:6px;"></i> 30-day easy returns</span>
+                </div>
+                <div class="top-right">
+                    <a href="/track-order">Track Order</a>
+                    <span style="margin: 0 4px; opacity:0.3;">|</span>
+                    <a href="/help">Help Center</a>
+                    <span style="margin: 0 4px; opacity:0.3;">|</span>
+                    <a href="#">EN <i class="fas fa-chevron-down"></i></a>
+                </div>
+            </div>
+
+            <!-- Level 2: Main Header -->
+            <div class="header-main">
+                <a href="index.html" class="logo">
+                    <img src="assets/logos/islify-logo.svg" alt="Islify Logo">
+                </a>
+
+                <div class="search-box">
+                    <input type="text" placeholder="Search products, brands, stores...">
+                    <button class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </div>
+
+                <div class="header-actions">
+                    <a href="account.html" class="action-item"><i class="fas fa-user"></i> Account</a>
+                    <a href="account.html#wishlists" class="action-item"><i class="fas fa-heart"></i> Wishlist <span style="background:#38a169; color:#fff; font-size:10px; padding:2px 6px; border-radius:10px; margin-left:4px; font-weight:700;">2</span></a>
+                    <a href="cart.html" class="action-item cart-icon-wrapper active">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-badge" id="desktop-cart-badge" style="background:#38a169;">1</span>
+                        Cart
+                    </a>
+                </div>
+            </div>
+
+            <!-- Level 3: Category Nav -->
+            <nav class="header-categories">
+                <a href="products.html" class="cat-dropdown-btn"><i class="fa-solid fa-border-all"></i> All Categories</a>
+                <a href="products.html?category=Phone">Phone</a>
+                <a href="products.html?category=Laptop">Laptop</a>
+                <a href="products.html?category=Dress">Dress</a>
+                <a href="products.html?category=Other">Other</a>
+                <a href="#" class="sale" style="display: flex; align-items: center; gap: 4px;"><i class="fa-solid fa-bolt"></i> Flash Deals</a>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <div class="cart-content-wrapper" style="margin-top: 16px;">
+            <!-- Title -->
+            <div class="checkout-title-text">
+                <h1>Checkout</h1>
+            </div>
+
+            <!-- Steps row -->
+            <div class="checkout-steps-row">
+                <div class="step-item">
+                    <span class="step-circle done"><i class="fa-solid fa-shopping-cart" style="font-size:10px;"></i></span>
+                    <span>Cart</span>
+                </div>
+                <div class="step-line"></div>
+                <div class="step-item active">
+                    <span class="step-circle active">2</span>
+                    <strong>Address</strong>
+                </div>
+                <div class="step-line"></div>
+                <div class="step-item">
+                    <span class="step-circle">3</span>
+                    <span>Review</span>
+                </div>
+                <div class="step-line"></div>
+                <div class="step-item">
+                    <span class="step-circle">4</span>
+                    <span>Payment</span>
+                </div>
+                <div class="step-line"></div>
+                <div class="step-item">
+                    <span class="step-circle">5</span>
+                    <span>Complete</span>
+                </div>
+            </div>
+
+            <!-- Cart Grid Layout -->
+            <div class="cart-grid-layout">
+                <!-- Left Side: Address Details -->
+                <div class="cart-left-col">
+                    <div class="delivery-address-container">
+                        <div class="delivery-header-row">
+                            <h2 class="delivery-title">
+                                <i class="fa-solid fa-location-dot"></i>
+                                <span>Delivery Address</span>
+                            </h2>
+                            <a href="account.html#addresses" class="btn-change-address">
+                                <i class="fa-solid fa-pencil"></i> Change
+                            </a>
+                        </div>
+
+                        <!-- Address display box -->
+                        <div class="address-card-selected" onclick="window.location.href='account.html#addresses'">
+                            <div class="address-card-left">
+                                <div class="address-radio-outer">
+                                    <div class="address-radio-inner"></div>
+                                </div>
+                                <div class="address-info-details">
+                                    <div class="address-name-row">
+                                        <strong>test</strong>
+                                        <span class="badge-default">Default</span>
+                                    </div>
+                                    <p class="address-text-lines">
+                                        g9h, hghgh 45678, Kenya
+                                    </p>
+                                    <p class="address-phone-line">Phone: 987654321</p>
+                                </div>
+                            </div>
+                            
+                            <!-- House illustration (Visible on desktop) -->
+                            <div class="address-card-illustration">
+                                <svg width="100" height="70" viewBox="0 0 100 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <!-- Ground -->
+                                    <line x1="5" y1="62" x2="95" y2="62" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>
+                                    <!-- House Base -->
+                                    <rect x="25" y="32" width="40" height="30" rx="2" fill="#fafafa" stroke="#cbd5e0" stroke-width="1.5"/>
+                                    <!-- Roof -->
+                                    <path d="M22 34L45 16L68 34" stroke="#cbd5e0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+                                    <path d="M22 34L45 16L68 34Z" fill="#f7fafc"/>
+                                    <!-- Door -->
+                                    <rect x="42" y="44" width="10" height="18" fill="#edf2f7" stroke="#cbd5e0" stroke-width="1.5"/>
+                                    <circle cx="45" cy="53" r="1.5" fill="#a0aec0"/>
+                                    <!-- Window -->
+                                    <rect x="30" y="38" width="8" height="8" rx="1" fill="#edf2f7" stroke="#cbd5e0" stroke-width="1.5"/>
+                                    <line x1="34" y1="38" x2="34" y2="46" stroke="#cbd5e0" stroke-width="1"/>
+                                    <line x1="30" y1="42" x2="38" y2="42" stroke="#cbd5e0" stroke-width="1"/>
+                                    <!-- Tree trunk -->
+                                    <rect x="78" y="44" width="4" height="18" fill="#e2e8f0" rx="1"/>
+                                    <!-- Tree Leaves -->
+                                    <circle cx="80" cy="38" r="10" fill="#f0fff4" stroke="#c6f6d5" stroke-width="1.5"/>
+                                    <circle cx="75" cy="34" r="7" fill="#f0fff4" stroke="#c6f6d5" stroke-width="1.5"/>
+                                    <!-- Little plant -->
+                                    <circle cx="15" cy="58" r="4" fill="#f0fff4" stroke="#c6f6d5" stroke-width="1"/>
+                                </svg>
+                            </div>
+
+                            <!-- Mobile Right Arrow (Visible on Mobile) -->
+                            <div class="mobile-caret-arrow">
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side: Order Summary -->
+                <div class="cart-right-col">
+                    <div class="order-summary-card">
+                        <h2>Order Summary</h2>
+                        
+                        <!-- Item Preview Row -->
+                        <div class="summary-item-preview">
+                            <div class="summary-item-img-box">
+                                <img src="assets/images/asus_laptop.png" alt="ASUS ProArt PX13 13'' Laptop">
+                                <span class="summary-item-qty-badge" id="summary-qty-val">1</span>
+                            </div>
+                            <div class="summary-item-details">
+                                <h4 class="summary-item-title">ASUS - ProArt PX13 13" 3K OLED Touch Screen Laptop - Copilot+ PC - AMD Ryzen AI 9 HX 370 - 32GB Memory - RTX 4050 - 1TB SSD - Nano...</h4>
+                                <span class="summary-item-price" id="summary-item-price-val">USD 1619.99</span>
+                            </div>
+                        </div>
+
+                        <div class="summary-details">
+                            <div class="summary-row">
+                                <span>Subtotal (USD)</span>
+                                <span id="checkout-subtotal">USD 1619.99</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Shipping (Best Buy U.S.)</span>
+                                <span class="green-text text-bold">Free</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Import Duties</span>
+                                <span id="checkout-duties">USD 60.00</span>
+                            </div>
+                        </div>
+
+                        <!-- Total display -->
+                        <div class="summary-total-row" style="margin-top: 12px; border-top: 1px dashed var(--border-light); padding-top: 12px;">
+                            <span style="font-weight: 700; color: var(--text-main);">Total (USD)</span>
+                            <span class="total-price" id="checkout-total" style="font-size: 16px; color: var(--text-main);">USD 1679.99</span>
+                        </div>
+
+                        <!-- FX Rate row -->
+                        <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--text-muted); margin-top:8px;">
+                            <span>FX Rate</span>
+                            <span>1 USD = KES 127</span>
+                        </div>
+
+                        <!-- Total KES Box -->
+                        <div class="summary-total-kes-box">
+                            <span class="summary-total-kes-label">Total (KES)</span>
+                            <span class="summary-total-kes-value" id="checkout-total-kes">KES 213,358.73</span>
+                        </div>
+
+                        <!-- Place Order Button -->
+                        <button class="btn-proceed-checkout" style="background:#0c4d30; margin-top:0;" onclick="handlePlaceOrder()">
+                            <i class="fa-solid fa-lock"></i> Place Order — KES 213,358.73
+                        </button>
+
+                        <!-- Trust seal -->
+                        <p class="trust-seal-text" style="margin-top: 12px; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 12px;">
+                            <i class="fa-solid fa-circle-check" style="color: #38a169;"></i>
+                            <span>Secure Checkout</span>
+                        </p>
+                        <p style="font-size: 11px; text-align: center; color: var(--text-muted); margin-top: 4px; line-height: 1.4;">
+                            By placing your order you agree to Islify's <a href="#" style="text-decoration:underline; color:var(--text-muted);">Terms of Service</a>.
+                        </p>
+
+                        <!-- Accepted Payments section -->
+                        <div style="border-top:1px solid var(--border-light); margin-top:16px; padding-top:16px;">
+                            <p style="font-size:11px; font-weight:700; text-align:center; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:8px;">We Accept</p>
+                            <div class="payment-logos-row">
+                                <div class="payment-logo-card" style="padding: 2px 8px; display: flex; align-items: center; background: #ffffff;">
+                                    <svg width="68" height="18" viewBox="0 0 68 18" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: block;">
+                                        <!-- Icon: Red play-like circle & green signal wave -->
+                                        <circle cx="9" cy="9" r="7.5" fill="#e53e3e"/>
+                                        <path d="M7.5 6L11 9L7.5 12V6Z" fill="white"/>
+                                        <path d="M12.5 5.5C12.5 5.5 14 7 14 9C14 11 12.5 12.5 12.5 12.5" stroke="#4faf4e" stroke-width="1.8" stroke-linecap="round"/>
+                                        <!-- Text: m-pesa -->
+                                        <text x="18" y="12.5" font-family="'Inter', sans-serif" font-weight="900" font-size="11" fill="#e53e3e" letter-spacing="-0.02em;">m-</text>
+                                        <text x="29" y="12.5" font-family="'Inter', sans-serif" font-weight="900" font-size="11" fill="#4faf4e" letter-spacing="-0.02em;">pesa</text>
+                                    </svg>
+                                </div>
+                                <div class="payment-logo-card" style="padding: 2px 8px; display: flex; align-items: center; background: #ffffff;">
+                                    <svg width="90" height="18" viewBox="0 0 90 18" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: block;">
+                                        <!-- Icon: Red Airtel Circle & logo curve -->
+                                        <rect x="1" y="1" width="16" height="16" rx="8" fill="#ff0000"/>
+                                        <path d="M5.5 11C5.5 8.5 8.5 7.5 8.5 5.5C8.5 4.5 7.5 4 6.5 4" stroke="white" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+                                        <circle cx="8.5" cy="11.5" r="1.5" fill="white"/>
+                                        <!-- Text: airtel MONEY -->
+                                        <text x="22" y="13" font-family="'Inter', sans-serif" font-weight="800" font-size="11" fill="#1a1a1a" letter-spacing="-0.02em;">airtel</text>
+                                        <text x="56" y="13" font-family="'Inter', sans-serif" font-weight="800" font-size="9" fill="#ff0000" letter-spacing="0.02em;">MONEY</text>
+                                    </svg>
+                                </div>
+                                <div class="payment-logo-card" style="padding: 2px 8px; display: flex; align-items: center; background: #ffffff;">
+                                    <svg width="68" height="18" viewBox="0 0 68 18" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: block;">
+                                        <!-- Icon: Dark Green Rounded Rect & White R logo -->
+                                        <rect x="1" y="1" width="16" height="16" rx="4" fill="#0c4d30"/>
+                                        <path d="M5.5 13V5H8.5C9.7 5 10.5 5.8 10.5 7C10.5 7.8 10 8.5 9.2 8.8L11 13H9.2L7.6 9.8H6.8V13H5.5ZM6.8 8.5H8.3C8.8 8.5 9.2 8.1 9.2 7.6C9.2 7.1 8.8 6.7 8.3 6.7H6.8V8.5Z" fill="white"/>
+                                        <!-- Text: Rcash -->
+                                        <text x="22" y="13" font-family="'Inter', sans-serif" font-weight="800" font-size="11" fill="#0c4d30" letter-spacing="-0.01em;">Rcash</text>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Footer Section -->
+        <footer class="app-footer">
+            <div class="footer-grid">
+                <!-- Column 1: Brand Info -->
+                <div class="footer-col brand-col">
+                    <div class="footer-accordion-header">
+                        <div class="brand-title">
+                            <img src="assets/logos/islify-logo.svg" alt="Islify Logo" class="footer-logo-img">
+                        </div>
+                        <span class="accordion-arrow"><i class="fa-solid fa-chevron-down"></i></span>
+                    </div>
+                    <div class="footer-accordion-content brand-content">
+                        <p class="brand-desc">Bringing the best of US shopping to your doorstep in Kenya.</p>
+                        <div class="social-links">
+                            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Column 2: Quick Links -->
+                <div class="footer-col">
+                    <div class="footer-accordion-header">
+                        <span class="header-title">
+                            <span class="header-icon"><i class="fa-solid fa-link"></i></span>
+                            <span>QUICK LINKS</span>
+                        </span>
+                        <span class="accordion-arrow"><i class="fa-solid fa-chevron-down"></i></span>
+                    </div>
+                    <div class="footer-accordion-content">
+                        <ul>
+                            <li><a href="#">About Us</a></li>
+                            <li><a href="#">Contact</a></li>
+                            <li><a href="#">FAQs</a></li>
+                            <li><a href="#">Shipping Info</a></li>
+                            <li><a href="#">Track Your Order</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Column 3: Categories -->
+                <div class="footer-col">
+                    <div class="footer-accordion-header">
+                        <span class="header-title">
+                            <span class="header-icon"><i class="fa-solid fa-border-all"></i></span>
+                            <span>CATEGORIES</span>
+                        </span>
+                        <span class="accordion-arrow"><i class="fa-solid fa-chevron-down"></i></span>
+                    </div>
+                    <div class="footer-accordion-content">
+                        <ul>
+                            <li><a href="/category/electronics">Electronics</a></li>
+                            <li><a href="/category/beauty">Beauty</a></li>
+                            <li><a href="/category/wellness">Wellness</a></li>
+                            <li><a href="/category/luxury">Luxury</a></li>
+                            <li><a href="/category/home-living">Home & Living</a></li>
+                            <li><a href="/category/fashion">Fashion</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Column 4: Stay Updated -->
+                <div class="footer-col stay-updated-col">
+                    <div class="footer-accordion-header">
+                        <span class="header-title">
+                            <span class="header-icon"><i class="fa-solid fa-envelope"></i></span>
+                            <span>STAY UPDATED</span>
+                        </span>
+                        <span class="accordion-arrow"><i class="fa-solid fa-chevron-down"></i></span>
+                    </div>
+                    <div class="footer-accordion-content stay-updated-content">
+                        <p class="subscribe-text">Subscribe to get special offers and updates</p>
+                        <div class="subscribe-box">
+                            <input type="email" placeholder="Enter your email" aria-label="Email Address">
+                            <button>Subscribe</button>
+                        </div>
+                        
+                        <div class="footer-badges">
+                            <div class="footer-badge-item">
+                                <span class="badge-icon"><i class="fa-solid fa-shield"></i></span>
+                                <div class="badge-text">
+                                    <strong>Secure Payments</strong>
+                                    <span>Your data is always safe</span>
+                                </div>
+                            </div>
+                            <div class="footer-badge-item">
+                                <span class="badge-icon"><i class="fa-solid fa-headset"></i></span>
+                                <div class="badge-text">
+                                    <strong>24/7 Support</strong>
+                                    <span>We're here to help</span>
+                                </div>
+                            </div>
+                            <div class="footer-badge-item">
+                                <span class="badge-icon"><i class="fa-solid fa-truck"></i></span>
+                                <div class="badge-text">
+                                    <strong>Fast Delivery</strong>
+                                    <span>Across Kenya</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p class="copyright">© 2026 islify. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <span class="legal-divider">|</span>
+                    <a href="#">Terms of Service</a>
+                    <span class="legal-divider">|</span>
+                    <a href="#">Cookie Policy</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Load quantities dynamically from localStorage to keep values in sync
+        function loadCheckoutValues() {
+            const qty = parseInt(localStorage.getItem('cart_qty') || '1');
+            
+            // Dom nodes
+            const summaryQtyVal = document.getElementById('summary-qty-val');
+            const checkoutSubtotal = document.getElementById('checkout-subtotal');
+            const checkoutDuties = document.getElementById('checkout-duties');
+            const checkoutTotal = document.getElementById('checkout-total');
+            const checkoutTotalKes = document.getElementById('checkout-total-kes');
+            const btnProceed = document.querySelector('.btn-proceed-checkout');
+            const mBadge = document.querySelector('.m-cart-badge');
+            const dBadge = document.getElementById('desktop-cart-badge');
+            
+            // Set quantities badge in order list
+            if (summaryQtyVal) summaryQtyVal.textContent = qty;
+            if (mBadge) mBadge.textContent = qty;
+            if (dBadge) dBadge.textContent = qty;
+            
+            // Price Math
+            const basePrice = 1619.99;
+            const dutyRate = 60.00; // $20/kg for 3kg approx
+            const usdRate = 127;
+            
+            const subtotalUsd = basePrice * qty;
+            const dutiesUsd = dutyRate * qty;
+            const totalUsd = subtotalUsd + dutiesUsd;
+            const totalKes = totalUsd * usdRate;
+            
+            // Format numbers
+            if (checkoutSubtotal) checkoutSubtotal.textContent = 'USD ' + subtotalUsd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            if (checkoutDuties) checkoutDuties.textContent = 'USD ' + dutiesUsd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            if (checkoutTotal) checkoutTotal.textContent = 'USD ' + totalUsd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            if (checkoutTotalKes) checkoutTotalKes.textContent = 'KES ' + totalKes.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            
+            if (btnProceed) {
+                btnProceed.innerHTML = `<i class="fa-solid fa-lock"></i> Place Order — KES ` + totalKes.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            }
+        }
+
+        function handlePlaceOrder() {
+            alert('Congratulations! Your order has been placed successfully via R-Cash Wallet.');
+            localStorage.setItem('cart_qty', '0');
+            window.location.href = 'index.html';
+        }
+
+        // Initialize values on load
+        window.addEventListener('DOMContentLoaded', loadCheckoutValues);
+    </script>
+    <script src="animations.js"></script>
+</body>
+</html>
