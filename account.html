@@ -22,9 +22,11 @@
         <div class="m-bottom-nav-container">
             <a href="index.html" class="m-nav-item">
                 <i class="fa-solid fa-house"></i>
+                <span>HOME</span>
             </a>
-            <a href="/category/laptop" class="m-nav-item">
+            <a href="products.html?category=Laptop" class="m-nav-item">
                 <i class="fa-solid fa-laptop"></i>
+                <span>LAPTOP</span>
             </a>
             <a href="cart.html" class="m-nav-item">
                 <i class="fa-solid fa-bag-shopping"></i>
@@ -54,7 +56,7 @@
                 
                 <!-- Right Actions -->
                 <div class="m-actions" style="display: flex; align-items: center; gap: 14px;">
-                    <a href="account.html" class="action-item" style="color:var(--text-main); font-size:18px;"><i class="fa-regular fa-user"></i></a>
+                    <a href="account.html#wishlists" class="action-item" style="color:var(--text-main); font-size:18px;"><i class="fa-regular fa-user"></i></a>
                     <a href="account.html#wishlists" class="action-item" style="color:var(--text-main); font-size:18px; position:relative;">
                         <i class="fa-regular fa-heart"></i>
                         <span style="position:absolute; top:-6px; right:-8px; background:#38a169; color:#fff; font-size:9px; font-weight:700; width:15px; height:15px; border-radius:50%; display:flex; align-items:center; justify-content:center;">2</span>
@@ -103,7 +105,7 @@
 
                 <div class="header-actions">
                     <a href="/account.html" class="action-item active"><i class="fas fa-user"></i> Account</a>
-                    <a href="/account.html" class="action-item"><i class="fas fa-heart"></i> Wishlist <span style="background:#38a169; color:#fff; font-size:10px; padding:2px 6px; border-radius:10px; margin-left:4px; font-weight:700;">2</span></a>
+                    <a href="/account.html#wishlists" class="action-item"><i class="fas fa-heart"></i> Wishlist <span style="background:#38a169; color:#fff; font-size:10px; padding:2px 6px; border-radius:10px; margin-left:4px; font-weight:700;">2</span></a>
                     <a href="cart.html" class="action-item cart-icon-wrapper">
                         <i class="fas fa-shopping-cart"></i>
                         <span class="cart-badge" id="desktop-cart-badge" style="background:#38a169;">1</span>
@@ -547,17 +549,91 @@
 
         <!-- Footer Section -->
         <footer class="app-footer">
+            <!-- Decorative Corner Waves -->
+            <div class="footer-wave footer-wave-left">
+                <svg viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M-50,350 Q100,250 350,350" stroke="rgba(16, 185, 129, 0.08)" stroke-width="1.5"/>
+                    <path d="M-50,320 Q120,200 350,320" stroke="rgba(16, 185, 129, 0.08)" stroke-width="1.5"/>
+                    <path d="M-50,290 Q140,150 350,290" stroke="rgba(16, 185, 129, 0.08)" stroke-width="1.5"/>
+                    <path d="M-50,260 Q160,100 350,260" stroke="rgba(16, 185, 129, 0.08)" stroke-width="1.5"/>
+                    <path d="M-50,230 Q180,50 350,230" stroke="rgba(16, 185, 129, 0.08)" stroke-width="1.5"/>
+                    <path d="M-50,200 Q200,0 350,200" stroke="rgba(16, 185, 129, 0.05)" stroke-width="1.5"/>
+                    <path d="M-50,170 Q220,-50 350,170" stroke="rgba(16, 185, 129, 0.03)" stroke-width="1.5"/>
+                </svg>
+            </div>
+            <div class="footer-wave footer-wave-right">
+                <svg viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg" style="transform: scaleX(-1);">
+                    <path d="M-50,350 Q100,250 350,350" stroke="rgba(16, 185, 129, 0.08)" stroke-width="1.5"/>
+                    <path d="M-50,320 Q120,200 350,320" stroke="rgba(16, 185, 129, 0.08)" stroke-width="1.5"/>
+                    <path d="M-50,290 Q140,150 350,290" stroke="rgba(16, 185, 129, 0.08)" stroke-width="1.5"/>
+                    <path d="M-50,260 Q160,100 350,260" stroke="rgba(16, 185, 129, 0.08)" stroke-width="1.5"/>
+                    <path d="M-50,230 Q180,50 350,230" stroke="rgba(16, 185, 129, 0.08)" stroke-width="1.5"/>
+                    <path d="M-50,200 Q200,0 350,200" stroke="rgba(16, 185, 129, 0.05)" stroke-width="1.5"/>
+                    <path d="M-50,170 Q220,-50 350,170" stroke="rgba(16, 185, 129, 0.03)" stroke-width="1.5"/>
+                </svg>
+            </div>
+
             <div class="footer-grid">
                 <!-- Column 1: Brand Info -->
                 <div class="footer-col brand-col">
                     <div class="footer-accordion-header">
                         <div class="brand-title">
-                            <img src="assets/logos/islify-logo.svg" alt="Islify Logo" class="footer-logo-img">
+                            <svg viewBox="0 0 1000 500" class="footer-logo-svg" xmlns="http://www.w3.org/2000/svg">
+                                <g>
+                                    <path class="st0" d="M369.5,159.1l-11.1-11l-64.2,62.7l-59.9-63l-10.8,10.6l69.1,74.4L369.5,159.1z"/>
+                                    <path class="st0" d="M413.7,199.7l-10.8-10.9l-53,55.3l52.5,48.8l10.9-11.1l-41.4-39.3L413.7,199.7z"/>
+                                    <path class="st0" d="M392.1,181.4l-11.3-11.2l-86.6,84.6l-84-88.5l-11,10l93.4,100.5L392.1,181.4z"/>
+                                    <path class="st0" d="M359.9,344.1l10.3-10.5l-54-56.5l-11,10.5L359.9,344.1z"/>
+                                    <path class="st0" d="M380.9,323.1l10.3-10.5l-54-56.5l-11,10.5L380.9,323.1z"/>
+                                    <path class="st0" d="M254.9,127.5l-11.1,10.9l48.8,52.4l55.3-53L337,127l-42.8,41.8L254.9,127.5z"/>
+                                    <path class="st0" d="M240.8,244.1l-53.1-55.3l-10.8,10.9l41.9,42.8l-41.4,39.3l10.9,11.1L240.8,244.1z"/>
+                                    <path class="st0" d="M282.2,285.6l-11-10.5l-54,56.5l10.2,10.5L282.2,285.6z"/>
+                                    <path class="st0" d="M294.2,320.9l42.8,41.9l10.9-10.8l-55.3-53.1l-48.8,52.5l11.1,10.9L294.2,320.9z"/>
+                                    <path class="st0" d="M206.4,321.1l54.8-56.5l-11-10.5l-54,56.5L206.4,321.1z"/>
+                                    <path d="M749.3,209.6h-31.8l37.8,89.5L734,346.3h30.5l58.1-136.7h-30.7l-21.2,58L749.3,209.6z"/>
+                                    <path d="M660.8,209.6v23.6h10.3v69.1h28.4v-69.1h15.2v-23.6h-15.2v-0.8c0-4.8,1-8.2,3.3-10.1c2.2-1.9,6-2.7,11.4-2.4v-24c-0.9-0.1-2.5-0.2-4.6-0.2c-12.6,0-22.2,3-28.7,8.9c-6.5,6-9.8,14.6-9.8,26v2.6H660.8z"/>
+                                    <path d="M633.6,200c4.8,0,8.9-1.5,12.1-4.4c3.1-2.9,4.7-6.5,4.7-10.9c0-4.4-1.6-8.1-4.7-11c-3.2-2.9-7.3-4.4-12.1-4.4c-5,0-9,1.5-12.2,4.4c-3.2,2.9-4.8,6.6-4.8,11c0,4.4,1.6,8,4.8,10.9C624.6,198.5,628.6,200,633.6,200z"/>
+                                    <path d="M647.7,209.6h-28.4v92.7h28.4V209.6z"/>
+                                    <path d="M598.7,179.4h-28.3v122.9h28.3V179.4z"/>
+                                    <path d="M547.8,260c-3.2-3.8-7-6.6-11.3-8.3c-4.4-1.7-9.9-3.4-16.8-5.2c-5.9-1.3-10.4-2.7-13.2-4s-4.2-3.3-4.2-6c0-2.2,0.9-3.9,2.7-5.2c1.7-1.3,4.3-1.8,7.6-1.8c3.9,0,7,0.9,9.4,2.7c2.3,1.9,3.7,4.5,4.2,7.7h26.3c-1.1-9.6-4.9-17.2-11.6-23c-6.7-5.7-15.9-8.6-27.5-8.6c-7.9,0-14.6,1.3-20.4,3.8c-5.6,2.6-9.9,6.1-12.8,10.4c-3,4.4-4.5,9.2-4.5,14.5c0,6.4,1.6,11.4,4.9,15c3.1,3.8,6.9,6.5,11.4,8.2c4.4,1.8,10,3.4,16.6,4.9c6.2,1.5,10.7,2.9,13.5,4.2c2.7,1.3,4.1,3.3,4.1,5.9c0,2.2-1,4-2.9,5.4c-2,1.4-4.7,2.1-8.2,2.1c-3.9,0-7.2-1-9.8-3c-2.7-2-4.1-4.6-4.5-7.8h-28c0.4,6,2.4,11.4,6,16.2c3.7,4.8,8.7,8.6,15,11.3c6.3,2.8,13.5,4.2,21.6,4.2c7.5,0,14.1-1.2,19.9-3.7c5.6-2.4,10-5.8,13-10c3.1-4.2,4.6-9.1,4.6-14.5C552.8,268.9,551.1,263.8,547.8,260z"/>
+                                    <path d="M457.1,209.6h-28.3v92.7h28.3V209.6z"/>
+                                    <path d="M443,200c4.8,0,8.9-1.5,12.1-4.4c3.2-2.9,4.7-6.5,4.7-10.9c0-4.4-1.5-8.1-4.7-11c-3.2-2.9-7.3-4.4-12.1-4.4c-4.9,0-9,1.5-12.1,4.4c-3.2,2.9-4.8,6.6-4.8,11c0,4.4,1.6,8,4.8,10.9C434,198.5,438.1,200,443,200z"/>
+                                    <path d="M629.9,356.9v4h1.9v6.2c0,2,0.5,3.4,1.5,4.2c0.9,0.9,2.3,1.3,4,1.3h2.5v-4.1h-1.7c-0.6,0-0.9-0.1-1.2-0.2c-0.2-0.3-0.3-0.6-0.3-1.1v-6.3h3.1v-4h-3.1v-3.8h-4.8v3.8H629.9z"/>
+                                    <path d="M627.6,360.4c-0.7-1.2-1.6-2.1-2.8-2.7c-1.2-0.7-2.5-1-4-1c-1.6,0-3,0.4-4.2,1c-1.1,0.7-2.1,1.6-2.7,2.8c-0.7,1.2-1,2.6-1,4.3c0,1.6,0.3,3,1,4.2c0.6,1.2,1.6,2.2,2.8,2.8c1.2,0.7,2.5,1,4.1,1c1.2,0,2.4-0.3,3.4-0.7c1-0.5,1.9-1.1,2.6-1.9c0.6-0.9,1.1-1.8,1.4-2.8h-5.1c-0.5,1-1.3,1.5-2.5,1.5c-0.8,0-1.5-0.2-2-0.8c-0.6-0.5-0.9-1.2-1-2.2h10.9c0-0.5,0-0.9,0-1.4C628.5,363,628.2,361.6,627.6,360.4z M618.7,361.3c0.5-0.5,1.2-0.7,2-0.7c0.9,0,1.5,0.2,2.1,0.7c0.5,0.5,0.8,1.1,0.8,2h-5.9C617.8,362.4,618.1,361.7,618.7,361.3z"/>
+                                    <path d="M465.5,352.8c0,0.7,0.3,1.3,0.8,1.8s1.2,0.8,2,0.8c0.9,0,1.5-0.3,2.1-0.8c0.5-0.5,0.8-1.1,0.8-1.8c0-0.8-0.3-1.4-0.8-1.9c-0.6-0.5-1.2-0.7-2.1-0.7c-0.8,0-1.5,0.2-2,0.7S465.5,352,465.5,352.8z"/>
+                                    <path d="M483.7,356.8c-1,0-1.9,0.2-2.7,0.6c-0.9,0.4-1.5,0.9-2,1.6v-2.1h-4.8v15.7h4.8v-8.5c0-1.1,0.3-1.9,0.8-2.4c0.5-0.6,1.3-0.9,2.2-0.9s1.6,0.3,2.2,0.9c0.5,0.5,0.8,1.3,0.8,2.4v8.5h4.8v-9.1c0-2.1-0.6-3.8-1.7-4.9C487,357.4,485.6,356.8,483.7,356.8z"/>
+                                    <path d="M497.8,356.9h-4.7v15.7h4.7V356.9z"/>
+                                    <path d="M495.5,355.4c0.8,0,1.5-0.3,2-0.8s0.8-1.1,0.8-1.8c0-0.8-0.3-1.4-0.8-1.9s-1.2-0.7-2-0.7c-0.9,0-1.5,0.2-2.1,0.7c-0.5,0.5-0.8,1.1-0.8,1.9c0,0.7,0.3,1.3,0.8,1.8C494,355.1,494.6,355.4,495.5,355.4z"/>
+                                    <path d="M500.2,360.9h1.9v6.2c0,2,0.5,3.4,1.4,4.2c1,0.9,2.3,1.3,4.1,1.3h2.4v-4.1h-1.7c-0.5,0-0.9-0.1-1.1-0.2c-0.3-0.3-0.4-0.6-0.4-1.1v-6.3h3.2v-4h-3.2v-3.8h-4.7v3.8h-1.9V360.9z"/>
+                                    <path d="M470.7,356.9H466v15.7h4.7V356.9z"/>
+                                    <path d="M601.3,351.8h-4.8v20.8h4.8V366l4.8,6.6h5.9l-6.6-7.8l6.5-7.9H606l-4.7,6.4V351.8z"/>
+                                    <path d="M594.2,356.8c-1,0-1.9,0.2-2.8,0.7c-0.8,0.5-1.6,1.2-2.1,2.1v-2.7h-4.8v15.7h4.8v-7.3c0-1.3,0.3-2.2,0.9-2.7c0.6-0.5,1.5-0.7,2.7-0.7h1.3V356.8z"/>
+                                    <path d="M526.4,360.4c-0.6-1.2-1.6-2.1-2.8-2.7c-1.1-0.7-2.5-1-4-1s-2.9,0.4-4.1,1c-1.2,0.7-2.1,1.6-2.8,2.8c-0.6,1.2-1,2.6-1,4.3c0,1.6,0.4,3,1,4.2c0.7,1.2,1.6,2.2,2.8,2.8c1.2,0.7,2.6,1,4.1,1c1.3,0,2.4-0.3,3.5-0.7c1-0.5,1.8-1.1,2.5-1.9c0.7-0.9,1.2-1.8,1.4-2.8h-5.1c-0.4,1-1.3,1.5-2.5,1.5c-0.8,0-1.4-0.2-2-0.8c-0.5-0.5-0.9-1.2-0.9-2.2h10.8c0.1-0.5,0.1-0.9,0.1-1.4C527.4,363,527.1,361.6,526.4,360.4z M517.5,361.3c0.6-0.5,1.2-0.7,2.1-0.7c0.8,0,1.5,0.2,2,0.7c0.6,0.5,0.9,1.1,0.9,2h-6C516.6,362.4,517,361.7,517.5,361.3z"/>
+                                    <path d="M548.4,357.5c-1-0.5-2-0.7-3.2-0.7c-1,0-1.9,0.2-2.7,0.6c-0.7,0.3-1.4,0.9-1.9,1.5v-2h-4.7v15.7h4.7v-8.5c0-1,0.3-1.8,0.9-2.4c0.5-0.5,1.2-0.8,2.1-0.8c1,0,1.7,0.3,2.2,0.8c0.6,0.6,0.8,1.4,0.8,2.4v8.5h4.8v-8.5c0-1,0.3-1.8,0.8-2.4c0.5-0.5,1.3-0.8,2.2-0.8c0.9,0,1.7,0.3,2.2,0.8c0.5,0.6,0.8,1.4,0.8,2.4v8.5h4.8v-9.1c0-2.1-0.6-3.8-1.8-5c-1.1-1.1-2.7-1.7-4.6-1.7c-1.1,0-2.1,0.2-3.1,0.8c-0.9,0.5-1.6,1.2-2.2,2.1C550,358.8,549.3,358.1,548.4,357.5z"/>
+                                    <path d="M567.9,357.7c-1,0.7-1.8,1.6-2.4,2.8c-0.6,1.2-0.9,2.6-0.9,4.2s0.3,3,0.9,4.3c0.6,1.2,1.4,2.2,2.4,2.8c1.1,0.7,2.3,1,3.5,1c1.1,0,2.1-0.2,2.9-0.7c0.9-0.4,1.5-1,2-1.7v2.2h4.8v-15.7h-4.8v2.3c-0.5-0.8-1.1-1.4-2-1.8c-0.8-0.5-1.8-0.7-2.9-0.7C570.2,356.7,569,357.1,567.9,357.7z M572.9,360.9c0.9,0,1.7,0.3,2.4,1c0.6,0.7,1,1.7,1,2.9c0,1.2-0.4,2.1-1,2.8c-0.7,0.7-1.5,1-2.4,1c-1,0-1.8-0.3-2.5-1c-0.6-0.7-1-1.7-1-2.9c0-1.2,0.4-2.1,1-2.8C571.1,361.2,571.9,360.9,572.9,360.9z"/>
+                                    <path d="M433.5,352.9h-4.7v19.7h4.7V352.9z"/>
+                                    <path d="M446.5,356.8c-1,0-1.9,0.2-2.7,0.6c-0.9,0.4-1.5,0.9-2,1.6v-2.1H437v15.7h4.8v-8.5c0-1.1,0.3-1.9,0.8-2.4c0.6-0.6,1.2-0.9,2.2-0.9c0.9,0,1.6,0.3,2.2,0.9c0.5,0.5,0.8,1.3,0.8,2.4v8.5h4.8v-9.1c0-2.1-0.6-3.8-1.7-4.9C449.8,357.4,448.3,356.8,446.5,356.8z"/>
+                                    <path d="M458,352.1c-1.2,1-1.7,2.5-1.7,4.4v0.4h-1.7v4h1.7v11.7h4.8v-11.7h2.6v-4h-2.6v-0.1c0-0.8,0.2-1.4,0.6-1.7c0.3-0.3,1-0.4,1.9-0.4v-4.1c-0.1,0-0.4,0-0.8,0C460.7,350.6,459.1,351.1,458,352.1z"/>
+                                    <path d="M615.1,331.1c0-2.1-0.6-3.7-1.7-4.9c-1.2-1.2-2.7-1.8-4.7-1.8c-1.1,0-2.1,0.3-3,0.8c-0.9,0.6-1.7,1.3-2.2,2.1c-0.5-0.9-1.2-1.6-2.2-2.1c-0.9-0.5-2-0.8-3.1-0.8c-1,0-1.9,0.2-2.7,0.6s-1.4,0.9-1.9,1.6v-2h-4.8v15.6h4.8v-8.5c0-1,0.3-1.8,0.8-2.3c0.5-0.6,1.2-0.8,2.2-0.8c0.9,0,1.6,0.2,2.2,0.8c0.5,0.5,0.8,1.3,0.8,2.3v8.5h4.8v-8.5c0-1,0.2-1.8,0.7-2.3c0.6-0.6,1.3-0.8,2.3-0.8c0.9,0,1.6,0.2,2.2,0.8c0.5,0.5,0.7,1.3,0.7,2.3v8.5h4.8V331.1z"/>
+                                    <path d="M623.6,335.8h-4.5l-1.7,8h3.1L623.6,335.8z"/>
+                                    <path d="M543,324.6v-3.8h-4.7v3.8h-1.9v4h1.9v6.2c0,1.9,0.5,3.4,1.4,4.2c1,0.8,2.3,1.2,4.1,1.2h2.4v-4h-1.7c-0.5,0-0.9-0.1-1.1-0.3c-0.3-0.2-0.4-0.6-0.4-1v-6.3h3.2v-4H543z"/>
+                                    <path d="M534.1,324.6h-4.8v2.2c-0.5-0.7-1.1-1.3-2-1.8c-0.8-0.4-1.8-0.6-2.9-0.6c-1.2,0-2.4,0.3-3.5,1c-1,0.6-1.8,1.5-2.4,2.8c-0.6,1.2-0.9,2.6-0.9,4.2c0,1.6,0.3,3,0.9,4.3c0.6,1.2,1.4,2.1,2.4,2.8c1.1,0.7,2.3,0.9,3.5,0.9c1.1,0,2.1-0.2,2.9-0.6c0.9-0.5,1.5-1,2-1.8v2.2h4.8V324.6z M523.4,329.6c0.7-0.7,1.5-1.1,2.5-1.1c0.9,0,1.7,0.4,2.4,1.1c0.6,0.7,1,1.6,1,2.8c0,1.2-0.4,2.2-1,2.8c-0.7,0.7-1.5,1.1-2.4,1.1c-1,0-1.8-0.4-2.5-1.1c-0.6-0.7-1-1.6-1-2.8C522.4,331.2,522.8,330.2,523.4,329.6z"/>
+                                    <path d="M547.6,324.6v4h1.7v11.6h4.8v-11.6h2.6v-4h-2.6v-0.1c0-0.9,0.2-1.4,0.6-1.7c0.3-0.4,1-0.5,1.9-0.4v-4.1c-0.1,0-0.4,0-0.8,0c-2.1,0-3.7,0.5-4.8,1.5s-1.7,2.4-1.7,4.3v0.5H547.6z"/>
+                                    <path d="M586.5,324.4c-1,0-1.9,0.3-2.8,0.8c-0.8,0.5-1.6,1.2-2.1,2v-2.6h-4.8v15.6h4.8V333c0-1.3,0.3-2.2,0.9-2.7s1.5-0.8,2.7-0.8h1.3V324.4z"/>
+                                    <path d="M574.2,332.4c0-1.6-0.3-3-1-4.2c-0.7-1.3-1.7-2.2-2.9-2.8c-1.3-0.7-2.6-1-4.2-1c-1.5,0-2.9,0.3-4.1,1c-1.3,0.6-2.2,1.5-2.9,2.8c-0.7,1.2-1.1,2.6-1.1,4.2c0,1.7,0.4,3.1,1.1,4.3c0.7,1.2,1.6,2.1,2.8,2.8c1.3,0.7,2.6,0.9,4.2,0.9c1.5,0,2.9-0.2,4.1-0.9c1.3-0.7,2.2-1.6,3-2.8C573.9,335.4,574.2,334,574.2,332.4z M568.4,335.3c-0.6,0.7-1.4,1-2.3,1c-0.9,0-1.7-0.3-2.3-1c-0.6-0.6-0.9-1.6-0.9-2.9c0-1.2,0.3-2.2,0.9-2.9c0.6-0.6,1.4-1,2.3-1c1,0,1.7,0.4,2.3,1c0.7,0.7,1,1.7,1,2.9C569.4,333.7,569.1,334.7,568.4,335.3z"/>
+                                    <path d="M455.5,324.6h-4.7v15.6h4.7v-8.5c0-1,0.3-1.8,0.8-2.4c0.6-0.6,1.3-0.9,2.2-0.9c1,0,1.7,0.3,2.2,0.9c0.6,0.6,0.8,1.4,0.8,2.4v8.5h4.8v-9.1c0-2.1-0.5-3.7-1.6-4.9c-1.1-1.2-2.6-1.8-4.4-1.8c-1.1,0-2,0.2-2.8,0.6s-1.5,1-2,1.7V324.6z"/>
+                                    <path d="M443.1,321.6c-1.5-0.9-3.2-1.3-5-1.3c-1.9,0-3.6,0.4-5.1,1.3c-1.6,0.8-2.8,2-3.7,3.6c-0.9,1.5-1.3,3.2-1.3,5.1c0,2,0.4,3.7,1.3,5.2c0.9,1.6,2.1,2.8,3.7,3.7c1.5,0.8,3.2,1.2,5.1,1.2c1.8,0,3.5-0.4,5-1.2c1.6-0.9,2.7-2.1,3.7-3.7c0.9-1.5,1.3-3.2,1.3-5.2c0-1.9-0.4-3.6-1.3-5.1C445.9,323.6,444.7,322.4,443.1,321.6z M432.8,330.3c0-1.7,0.5-3.1,1.5-4.1c0.9-1.1,2.2-1.6,3.8-1.6c1.5,0,2.7,0.5,3.7,1.6c1,1,1.4,2.4,1.4,4.1c0,1.8-0.4,3.1-1.4,4.2c-1,1-2.2,1.6-3.7,1.6c-1.6,0-2.9-0.6-3.8-1.6C433.3,333.5,432.8,332.1,432.8,330.3z"/>
+                                    <path d="M504.5,321.4c-1-0.6-2.4-0.8-3.9-0.8h-7.8v19.6h4.8v-7h3c1.6,0,2.9-0.3,4-0.9c1.1-0.6,1.9-1.3,2.4-2.3c0.5-0.9,0.8-2,0.8-3.1c0-1.3-0.3-2.3-0.8-3.3C506.4,322.7,505.6,321.9,504.5,321.4z M500.2,324.4c0.9,0,1.6,0.2,2,0.7c0.5,0.4,0.7,1,0.7,1.8c0,0.8-0.2,1.4-0.7,1.8c-0.4,0.5-1.1,0.7-2,0.7h-2.6v-5H500.2z"/>
+                                    <path d="M476.6,324.4c-1.6,0-3,0.3-4.2,1c-1.1,0.6-2.1,1.5-2.7,2.8c-0.7,1.2-1,2.6-1,4.2c0,1.7,0.3,3.1,1,4.3c0.6,1.2,1.6,2.1,2.8,2.8c1.2,0.7,2.5,0.9,4.1,0.9c1.2,0,2.4-0.2,3.4-0.7c1-0.4,1.8-1,2.6-1.9c0.6-0.8,1.1-1.7,1.4-2.8h-5.2c-0.4,1.1-1.2,1.6-2.5,1.6c-0.7,0-1.4-0.3-2-0.8c-0.5-0.5-0.8-1.3-0.9-2.2h10.9c0-0.5,0-1,0-1.4c0-1.6-0.3-3-1-4.2c-0.6-1.1-1.5-2-2.7-2.7C479.4,324.7,478.1,324.4,476.6,324.4z M474.5,328.9c0.5-0.4,1.2-0.7,2-0.7s1.5,0.3,2.1,0.7c0.5,0.5,0.8,1.2,0.8,2h-5.9C473.6,330.1,473.9,329.4,474.5,328.9z"/>
+                                    <path d="M515,319.5h-4.7v20.7h4.7V319.5z"/>
+                                </g>
+                            </svg>
                         </div>
                         <span class="accordion-arrow"><i class="fa-solid fa-chevron-down"></i></span>
                     </div>
                     <div class="footer-accordion-content brand-content">
-                        <p class="brand-desc">Bringing the best of US shopping to your doorstep in Kenya.</p>
+                        <p class="brand-sub">Shop US. Delivered in Kenya.</p>
+                        <p class="brand-desc">Bringing the best of US shopping to your doorstep in Kenya. Quality products, trusted service, every time.</p>
                         <div class="social-links">
                             <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
                             <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
@@ -576,12 +652,12 @@
                         <span class="accordion-arrow"><i class="fa-solid fa-chevron-down"></i></span>
                     </div>
                     <div class="footer-accordion-content">
-                        <ul>
-                            <li><a href="#">About Us</a></li>
-                            <li><a href="#">Contact</a></li>
-                            <li><a href="#">FAQs</a></li>
-                            <li><a href="#">Shipping Info</a></li>
-                            <li><a href="#">Track Your Order</a></li>
+                        <ul class="quick-links-list">
+                            <li><a href="#"><i class="fa-solid fa-chevron-right link-chevron"></i>About Us</a></li>
+                            <li><a href="#"><i class="fa-solid fa-chevron-right link-chevron"></i>Contact</a></li>
+                            <li><a href="#"><i class="fa-solid fa-chevron-right link-chevron"></i>FAQs</a></li>
+                            <li><a href="#"><i class="fa-solid fa-chevron-right link-chevron"></i>Shipping Info</a></li>
+                            <li><a href="#"><i class="fa-solid fa-chevron-right link-chevron"></i>Track Your Order</a></li>
                         </ul>
                     </div>
                 </div>
@@ -596,13 +672,13 @@
                         <span class="accordion-arrow"><i class="fa-solid fa-chevron-down"></i></span>
                     </div>
                     <div class="footer-accordion-content">
-                        <ul>
-                            <li><a href="/category/electronics">Electronics</a></li>
-                            <li><a href="/category/beauty">Beauty</a></li>
-                            <li><a href="/category/wellness">Wellness</a></li>
-                            <li><a href="/category/luxury">Luxury</a></li>
-                            <li><a href="/category/home-living">Home & Living</a></li>
-                            <li><a href="/category/fashion">Fashion</a></li>
+                        <ul class="categories-list">
+                            <li><a href="/category/electronics"><i class="fa-solid fa-display category-icon"></i>Electronics</a></li>
+                            <li><a href="/category/beauty"><i class="fa-solid fa-prescription-bottle category-icon"></i>Beauty</a></li>
+                            <li><a href="/category/wellness"><i class="fa-solid fa-leaf category-icon"></i>Wellness</a></li>
+                            <li><a href="/category/luxury"><i class="fa-solid fa-gem category-icon"></i>Luxury</a></li>
+                            <li><a href="/category/home-living"><i class="fa-solid fa-house category-icon"></i>Home & Living</a></li>
+                            <li><a href="/category/fashion"><i class="fa-solid fa-bag-shopping category-icon"></i>Fashion</a></li>
                         </ul>
                     </div>
                 </div>
@@ -617,16 +693,17 @@
                         <span class="accordion-arrow"><i class="fa-solid fa-chevron-down"></i></span>
                     </div>
                     <div class="footer-accordion-content stay-updated-content">
-                        <p class="subscribe-text">Subscribe to get special offers and updates</p>
-                        <div class="subscribe-box">
+                        <p class="subscribe-text">Subscribe to get special offers and updates.</p>
+                        <div class="subscribe-form-wrapper">
+                            <i class="fa-regular fa-envelope envelope-icon"></i>
                             <input type="email" placeholder="Enter your email" aria-label="Email Address">
-                            <button>Subscribe</button>
+                            <button type="submit">Subscribe</button>
                         </div>
                         
                         <!-- Trust badges inside stay updated column -->
                         <div class="footer-badges">
                             <div class="footer-badge-item">
-                                <span class="badge-icon"><i class="fa-solid fa-shield"></i></span>
+                                <span class="badge-icon"><i class="fa-solid fa-shield-halved"></i></span>
                                 <div class="badge-text">
                                     <strong>Secure Payments</strong>
                                     <span>Your data is always safe</span>
@@ -652,7 +729,7 @@
             </div>
             
             <div class="footer-bottom">
-                <p class="copyright">© 2026 islify. All rights reserved.</p>
+                <p class="copyright">© 2026 Islify. All rights reserved.</p>
                 <div class="footer-legal">
                     <a href="#">Privacy Policy</a>
                     <span class="legal-divider">|</span>

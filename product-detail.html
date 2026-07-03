@@ -1,0 +1,1581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - Islify</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&family=Outfit:wght@800&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css?v=100">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Mobile Header -->
+        <header class="mobile-app-view m-header" style="padding: 12px 16px;">
+            <div class="m-header-top" style="display: flex; align-items: center; justify-content: space-between;">
+                <button class="m-menu-btn" style="background:none; border:none; font-size:20px; color:var(--text-main); cursor:pointer;" onclick="alert('Menu drawer opening...')"><i class="fa-solid fa-bars"></i></button>
+                <a href="index.html" class="m-logo" style="margin: 0 auto; display:block;">
+                    <img src="assets/logos/islify-logo.svg" alt="Islify Logo" style="height:32px;">
+                </a>
+                <div class="m-actions" style="display: flex; align-items: center; gap: 14px;">
+                    <a href="account.html" class="action-item" style="color:var(--text-main); font-size:18px;"><i class="fa-regular fa-user"></i></a>
+                    <a href="cart.html" class="action-item" style="color:var(--text-main); font-size:18px; position:relative;">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span class="m-cart-badge" id="mobile-cart-badge" style="position:absolute; top:-6px; right:-8px; background:#38a169; color:#fff; font-size:9px; font-weight:700; width:15px; height:15px; border-radius:50%; display:flex; align-items:center; justify-content:center;">2</span>
+                    </a>
+                </div>
+            </div>
+            <div class="m-search" style="margin-top:12px;">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" placeholder="Search products, brands or US stores" onkeypress="if(event.key==='Enter') window.location.href='products.html?search='+encodeURIComponent(this.value)">
+            </div>
+        </header>
+
+        <!-- Desktop Header -->
+        <header class="desktop-header detail-dark-green-header">
+            <div class="header-top detail-top-bar" style="background: #082c16; color: #ffffff; padding: 10px 24px; border-radius: 12px 12px 0 0; margin: -12px -32px 16px -32px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 600;">
+                <div class="top-left">
+                    <span><i class="fa-solid fa-truck" style="margin-right:6px; color:#c8922a;"></i> Free shipping on orders over $50</span>
+                </div>
+                <div class="top-right" style="display:flex; gap:20px;">
+                    <a href="account.html" style="color:#ffffff;">Track Order</a>
+                    <a href="#" style="color:#ffffff;">Help</a>
+                    <a href="#" style="color:#ffffff;">EN <i class="fas fa-globe" style="margin-left:4px;"></i></a>
+                </div>
+            </div>
+
+            <div class="header-main">
+                <a href="index.html" class="logo">
+                    <img src="assets/logos/islify-logo.svg" alt="Islify Logo">
+                </a>
+
+                <div class="search-box">
+                    <input type="text" placeholder="Search for products, brands, stores..." onkeypress="if(event.key==='Enter') window.location.href='products.html?search='+encodeURIComponent(this.value)">
+                    <button class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </div>
+
+                <div class="header-actions">
+                    <a href="account.html" class="action-item"><i class="fa-regular fa-user"></i></a>
+                    <a href="account.html#wishlists" class="action-item"><i class="fa-regular fa-heart"></i></a>
+                    <a href="cart.html" class="action-item cart-icon-wrapper">
+                        <i class="fas fa-shopping-cart" style="font-size:18px;"></i>
+                        <span class="cart-badge" id="desktop-cart-badge" style="background:#082c16; color:#fff;">2</span>
+                    </a>
+                </div>
+            </div>
+
+            <nav class="header-categories">
+                <a href="products.html" class="cat-dropdown-btn"><i class="fa-solid fa-border-all"></i> All</a>
+                <a href="products.html?category=Beauty">Beauty</a>
+                <a href="products.html?category=Electronics">Electronics</a>
+                <a href="products.html?category=Health">Health & Wellness</a>
+                <a href="products.html?category=Luxury">Luxury & Gifts</a>
+                <a href="products.html?category=Kids">Kids & Baby</a>
+                <a href="products.html?category=Home">Home & Living</a>
+                <a href="products.html?category=Herbal">Herbal & Natural</a>
+                <a href="products.html?category=Sale" class="sale" style="display: flex; align-items: center; gap: 4px; color:#e53e3e;"><i class="fa-solid fa-bolt"></i> Flash Deals</a>
+            </nav>
+        </header>
+
+        <!-- Breadcrumbs -->
+        <div class="detail-breadcrumbs">
+            <a href="index.html">Home</a>
+            <i class="fa-solid fa-chevron-right"></i>
+            <a href="products.html?category=Beauty" id="bc-cat">Beauty</a>
+            <i class="fa-solid fa-chevron-right"></i>
+            <a href="products.html?category=Beauty" id="bc-sub">Hair Care</a>
+            <i class="fa-solid fa-chevron-right"></i>
+            <span id="bc-title">Hair Styling Gel</span>
+        </div>
+
+        <!-- Product Main Section Grid -->
+        <div class="product-detail-grid">
+            <!-- Left Column: Gallery -->
+            <div class="detail-gallery-col">
+                <div class="detail-thumbs desktop-only" id="detail-thumbs">
+                    <div class="thumb-item active" onclick="selectImage(0, this)">
+                        <img id="thumb-img-0" src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&q=80&w=200" alt="Thumb 1">
+                    </div>
+                    <div class="thumb-item" onclick="selectImage(1, this)">
+                        <img id="thumb-img-1" src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&q=80&w=200" alt="Thumb 2">
+                    </div>
+                    <div class="thumb-item" onclick="selectImage(2, this)">
+                        <img id="thumb-img-2" src="https://images.unsplash.com/photo-1526947425960-945c6e72858f?auto=format&fit=crop&q=80&w=200" alt="Thumb 3">
+                    </div>
+                    <div class="thumb-item" onclick="selectImage(3, this)">
+                        <img id="thumb-img-3" src="https://images.unsplash.com/photo-1535585209827-a15fcdbc4c2d?auto=format&fit=crop&q=80&w=200" alt="Thumb 4">
+                    </div>
+                </div>
+
+                <div class="detail-main-img-container">
+                    <button class="detail-wishlist-btn" onclick="toggleDetailWishlist(this)"><i class="fa-regular fa-heart"></i></button>
+                    
+                    <div class="detail-main-img-box" id="mobile-swipe-area">
+                        <img id="detail-main-image" src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&q=80&w=800" alt="Product Main Image">
+                    </div>
+
+                    <!-- Mobile Dots Indicator -->
+                    <div class="detail-mobile-dots mobile-only" id="mobile-dots">
+                        <span class="m-dot active" onclick="selectImage(0)"></span>
+                        <span class="m-dot" onclick="selectImage(1)"></span>
+                        <span class="m-dot" onclick="selectImage(2)"></span>
+                        <span class="m-dot" onclick="selectImage(3)"></span>
+                        <span class="m-dot" onclick="selectImage(4)"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Product Info & Actions -->
+            <div class="detail-info-col">
+                <h1 class="detail-product-title" id="prod-title">Herbal Essences Curl-Scrunching Gel Totally Twisted 6 oz</h1>
+                
+                <div class="detail-rating-row">
+                    <div class="stars">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-regular fa-star"></i>
+                    </div>
+                    <span class="review-count">(0 reviews)</span>
+                </div>
+
+                <div class="detail-price-row">
+                    <span class="price-main" id="prod-price">$11.87</span>
+                    <span class="price-strike" id="prod-old-price">$13.97</span>
+                    <span class="discount-pill" id="prod-discount">15% OFF</span>
+                </div>
+
+                <p class="detail-short-desc" id="prod-desc">
+                    Help your curls keep their shape with Herbal Essences Totally Twisted Curl-Scrunching Hair Gel. With notes of mixed berry essences this pH-balanced color-safe gel defines curls... <a href="#tabs-anchor" class="read-more-link" onclick="switchTab('Description')">Read more</a>
+                </p>
+
+                <!-- Product Specifications Table -->
+                <div class="detail-specs-table">
+                    <div class="spec-row">
+                        <span class="spec-label">Brand:</span>
+                        <span class="spec-value" id="spec-brand">Herbal Essences</span>
+                    </div>
+                    <div class="spec-row">
+                        <span class="spec-label">Sold by:</span>
+                        <span class="spec-value" id="spec-store">Walmart</span>
+                    </div>
+                    <div class="spec-row desktop-only">
+                        <span class="spec-label">Support:</span>
+                        <span class="spec-value"><a href="#" class="green-link">Customer Service</a></span>
+                    </div>
+                    <div class="spec-row desktop-only">
+                        <span class="spec-label">Returns:</span>
+                        <span class="spec-value"><a href="#" class="green-link">Return Policy</a></span>
+                    </div>
+                    <div class="spec-row desktop-only">
+                        <span class="spec-label">Size:</span>
+                        <span class="spec-value" id="spec-size">6 oz</span>
+                    </div>
+                    <div class="spec-row desktop-only">
+                        <span class="spec-label">Color:</span>
+                        <span class="spec-value" id="spec-color">White</span>
+                    </div>
+                    <div class="spec-row desktop-only">
+                        <span class="spec-label">UPC:</span>
+                        <span class="spec-value" id="spec-upc">00381519019654</span>
+                    </div>
+                </div>
+
+                <!-- Mobile View More Accordion Trigger -->
+                <div class="mobile-only mobile-view-more-box">
+                    <button class="btn-view-more" onclick="toggleMobileSpecs()">
+                        <span>View more details</span>
+                        <i class="fa-solid fa-chevron-down" id="m-specs-icon"></i>
+                    </button>
+                    <div class="m-extra-specs" id="m-extra-specs" style="display: none;">
+                        <div class="spec-row">
+                            <span class="spec-label">Support:</span>
+                            <span class="spec-value"><a href="#" class="green-link">Customer Service</a></span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-label">Returns:</span>
+                            <span class="spec-value"><a href="#" class="green-link">Return Policy</a></span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-label">Size:</span>
+                            <span class="spec-value" id="m-spec-size">6 oz</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-label">Color:</span>
+                            <span class="spec-value">White</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-label">UPC:</span>
+                            <span class="spec-value">00381519019654</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stock Indicator -->
+                <div class="detail-stock-status">
+                    <span class="stock-dot"></span>
+                    <span class="stock-text">In Stock</span>
+                </div>
+
+                <!-- Cart Action Row -->
+                <div class="detail-cart-actions">
+                    <div class="qty-selector">
+                        <button class="qty-btn" onclick="updateQty(-1)">-</button>
+                        <span class="qty-val" id="qty-value">1</span>
+                        <button class="qty-btn" onclick="updateQty(1)">+</button>
+                    </div>
+                    <button class="btn-detail-add-cart" onclick="addDetailToCart()">
+                        Add to Cart
+                    </button>
+                </div>
+
+                <button class="btn-detail-wishlist-row" onclick="toggleDetailWishlistRow(this)">
+                    <i class="fa-regular fa-heart"></i> Add to Wishlist
+                </button>
+
+                <!-- Trust Badges Row -->
+                <div class="detail-trust-row">
+                    <div class="trust-badge-item">
+                        <div class="trust-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                        <div class="trust-text">
+                            <strong>100% Original</strong>
+                            <span>Sourced directly from brands</span>
+                        </div>
+                    </div>
+                    <div class="trust-badge-item">
+                        <div class="trust-icon"><i class="fa-solid fa-rotate-left"></i></div>
+                        <div class="trust-text">
+                            <strong>Easy Returns</strong>
+                            <span>30-day return policy</span>
+                        </div>
+                    </div>
+                    <div class="trust-badge-item">
+                        <div class="trust-icon"><i class="fa-solid fa-lock"></i></div>
+                        <div class="trust-text">
+                            <strong>Secure Checkout</strong>
+                            <span>100% secure payments</span>
+                        </div>
+                    </div>
+                    <div class="trust-badge-item">
+                        <div class="trust-icon"><i class="fa-solid fa-truck-fast"></i></div>
+                        <div class="trust-text">
+                            <strong>Fast Delivery</strong>
+                            <span>On orders over $50</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Tabs Section -->
+        <div class="detail-tabs-section" id="tabs-anchor">
+            <div class="detail-tabs-header">
+                <button class="tab-link active" onclick="switchTab('Description', this)">Description</button>
+                <button class="tab-link" onclick="switchTab('Ingredients', this)">Ingredients</button>
+                <button class="tab-link" onclick="switchTab('HowToUse', this)">How to Use</button>
+                <button class="tab-link" onclick="switchTab('Reviews', this)">Reviews (0)</button>
+            </div>
+
+            <div class="detail-tab-content">
+                <div class="tab-pane active" id="tab-Description">
+                    <p id="tab-desc-text">
+                        Help your curls keep their shape with Herbal Essences Totally Twisted Curl-Scrunching Hair Gel. With notes of mixed berry essences this pH-balanced color-safe gel defines curls with a level 3 hold that helps keep frizz at bay with 0% colorants or mineral oil. Just work it into damp hair shape and dry to style.
+                    </p>
+                </div>
+
+                <div class="tab-pane" id="tab-Ingredients">
+                    <p>
+                        <strong>Active & Key Ingredients:</strong> Water/Eau, Laureth-23, Polyquaternium-4, Aloe Barbadensis Leaf Extract, Simmondsia Chinensis (Jojoba) Seed Oil, Ecklonia Radiata Extract, Fragrance/Parfum, Hydroxyethylcellulose, Benzyl Alcohol, Acrylates/Beheneth-25 Methacrylate Copolymer, Aminomethyl Propanol, DMDM Hydantoin, Disodium EDTA.
+                    </p>
+                </div>
+
+                <div class="tab-pane" id="tab-HowToUse">
+                    <p>
+                        <strong>Usage Instructions:</strong> Rub a dollop between your palms and work evenly through clean, damp hair. Scrunche curls gently with fingers or a microfiber towel to enhance natural curl definition. Air dry or diffuse on low heat for bouncy, frizz-free curls that last all day.
+                    </p>
+                </div>
+
+                <div class="tab-pane" id="tab-Reviews">
+                    <div class="reviews-empty">
+                        <i class="fa-regular fa-comment-dots" style="font-size:32px; color:#aaa; margin-bottom:12px;"></i>
+                        <h4>No customer reviews yet</h4>
+                        <p style="color:#666; margin-bottom:16px;">Be the first to share your thoughts on this product!</p>
+                        <button class="btn-add-review" onclick="alert('Review submission form coming soon!')" style="background:#082c16; color:#fff; padding:10px 20px; border-radius:8px; font-weight:600;">Write a Review</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Section -->
+        <footer class="app-footer" style="margin-top: 60px;">
+            <!-- Decorative Corner Waves -->
+            <div class="footer-wave footer-wave-left">
+                <svg viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M-50,350 Q100,250 350,350" stroke="rgba(16, 185, 129, 0.08)" stroke-width="1.5"/>
+                    <path d="M-50,320 Q120,200 350,320" stroke="rgba(16, 185, 129, 0.08)" stroke-width="1.5"/>
+                    <path d="M-50,290 Q140,150 350,290" stroke="rgba(16, 185, 129, 0.08)" stroke-width="1.5"/>
+                    <path d="M-50,260 Q160,100 350,260" stroke="rgba(16, 185, 129, 0.08)" stroke-width="1.5"/>
+                    <path d="M-50,230 Q180,50 350,230" stroke="rgba(16, 185, 129, 0.08)" stroke-width="1.5"/>
+                    <path d="M-50,200 Q200,0 350,200" stroke="rgba(16, 185, 129, 0.05)" stroke-width="1.5"/>
+                    <path d="M-50,170 Q220,-50 350,170" stroke="rgba(16, 185, 129, 0.03)" stroke-width="1.5"/>
+                </svg>
+            </div>
+            <div class="footer-wave footer-wave-right">
+                <svg viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg" style="transform: scaleX(-1);">
+                    <path d="M-50,350 Q100,250 350,350" stroke="rgba(16, 185, 129, 0.08)" stroke-width="1.5"/>
+                    <path d="M-50,320 Q120,200 350,320" stroke="rgba(16, 185, 129, 0.08)" stroke-width="1.5"/>
+                    <path d="M-50,290 Q140,150 350,290" stroke="rgba(16, 185, 129, 0.08)" stroke-width="1.5"/>
+                    <path d="M-50,260 Q160,100 350,260" stroke="rgba(16, 185, 129, 0.08)" stroke-width="1.5"/>
+                    <path d="M-50,230 Q180,50 350,230" stroke="rgba(16, 185, 129, 0.08)" stroke-width="1.5"/>
+                    <path d="M-50,200 Q200,0 350,200" stroke="rgba(16, 185, 129, 0.05)" stroke-width="1.5"/>
+                    <path d="M-50,170 Q220,-50 350,170" stroke="rgba(16, 185, 129, 0.03)" stroke-width="1.5"/>
+                </svg>
+            </div>
+
+            <div class="footer-grid">
+                <!-- Column 1: Brand Info -->
+                <div class="footer-col brand-col">
+                    <div class="footer-accordion-header">
+                        <div class="brand-title">
+                            <svg viewBox="0 0 1000 500" class="footer-logo-svg" xmlns="http://www.w3.org/2000/svg">
+                                <g>
+                                    <path class="st0" d="M369.5,159.1l-11.1-11l-64.2,62.7l-59.9-63l-10.8,10.6l69.1,74.4L369.5,159.1z"/>
+                                    <path class="st0" d="M413.7,199.7l-10.8-10.9l-53,55.3l52.5,48.8l10.9-11.1l-41.4-39.3L413.7,199.7z"/>
+                                    <path class="st0" d="M392.1,181.4l-11.3-11.2l-86.6,84.6l-84-88.5l-11,10l93.4,100.5L392.1,181.4z"/>
+                                    <path class="st0" d="M359.9,344.1l10.3-10.5l-54-56.5l-11,10.5L359.9,344.1z"/>
+                                    <path class="st0" d="M380.9,323.1l10.3-10.5l-54-56.5l-11,10.5L380.9,323.1z"/>
+                                    <path class="st0" d="M254.9,127.5l-11.1,10.9l48.8,52.4l55.3-53L337,127l-42.8,41.8L254.9,127.5z"/>
+                                    <path class="st0" d="M240.8,244.1l-53.1-55.3l-10.8,10.9l41.9,42.8l-41.4,39.3l10.9,11.1L240.8,244.1z"/>
+                                    <path class="st0" d="M282.2,285.6l-11-10.5l-54,56.5l10.2,10.5L282.2,285.6z"/>
+                                    <path class="st0" d="M294.2,320.9l42.8,41.9l10.9-10.8l-55.3-53.1l-48.8,52.5l11.1,10.9L294.2,320.9z"/>
+                                    <path class="st0" d="M206.4,321.1l54.8-56.5l-11-10.5l-54,56.5L206.4,321.1z"/>
+                                    <path d="M749.3,209.6h-31.8l37.8,89.5L734,346.3h30.5l58.1-136.7h-30.7l-21.2,58L749.3,209.6z"/>
+                                    <path d="M660.8,209.6v23.6h10.3v69.1h28.4v-69.1h15.2v-23.6h-15.2v-0.8c0-4.8,1-8.2,3.3-10.1c2.2-1.9,6-2.7,11.4-2.4v-24c-0.9-0.1-2.5-0.2-4.6-0.2c-12.6,0-22.2,3-28.7,8.9c-6.5,6-9.8,14.6-9.8,26v2.6H660.8z"/>
+                                    <path d="M633.6,200c4.8,0,8.9-1.5,12.1-4.4c3.1-2.9,4.7-6.5,4.7-10.9c0-4.4-1.6-8.1-4.7-11c-3.2-2.9-7.3-4.4-12.1-4.4c-5,0-9,1.5-12.2,4.4c-3.2,2.9-4.8,6.6-4.8,11c0,4.4,1.6,8,4.8,10.9C624.6,198.5,628.6,200,633.6,200z"/>
+                                    <path d="M647.7,209.6h-28.4v92.7h28.4V209.6z"/>
+                                    <path d="M598.7,179.4h-28.3v122.9h28.3V179.4z"/>
+                                    <path d="M547.8,260c-3.2-3.8-7-6.6-11.3-8.3c-4.4-1.7-9.9-3.4-16.8-5.2c-5.9-1.3-10.4-2.7-13.2-4s-4.2-3.3-4.2-6c0-2.2,0.9-3.9,2.7-5.2c1.7-1.3,4.3-1.8,7.6-1.8c3.9,0,7,0.9,9.4,2.7c2.3,1.9,3.7,4.5,4.2,7.7h26.3c-1.1-9.6-4.9-17.2-11.6-23c-6.7-5.7-15.9-8.6-27.5-8.6c-7.9,0-14.6,1.3-20.4,3.8c-5.6,2.6-9.9,6.1-12.8,10.4c-3,4.4-4.5,9.2-4.5,14.5c0,6.4,1.6,11.4,4.9,15c3.1,3.8,6.9,6.5,11.4,8.2c4.4,1.8,10,3.4,16.6,4.9c6.2,1.5,10.7,2.9,13.5,4.2c2.7,1.3,4.1,3.3,4.1,5.9c0,2.2-1,4-2.9,5.4c-2,1.4-4.7,2.1-8.2,2.1c-3.9,0-7.2-1-9.8-3c-2.7-2-4.1-4.6-4.5-7.8h-28c0.4,6,2.4,11.4,6,16.2c3.7,4.8,8.7,8.6,15,11.3c6.3,2.8,13.5,4.2,21.6,4.2c7.5,0,14.1-1.2,19.9-3.7c5.6-2.4,10-5.8,13-10c3.1-4.2,4.6-9.1,4.6-14.5C552.8,268.9,551.1,263.8,547.8,260z"/>
+                                    <path d="M457.1,209.6h-28.3v92.7h28.3V209.6z"/>
+                                    <path d="M443,200c4.8,0,8.9-1.5,12.1-4.4c3.2-2.9,4.7-6.5,4.7-10.9c0-4.4-1.5-8.1-4.7-11c-3.2-2.9-7.3-4.4-12.1-4.4c-4.9,0-9,1.5-12.1,4.4c-3.2,2.9-4.8,6.6-4.8,11c0,4.4,1.6,8,4.8,10.9C434,198.5,438.1,200,443,200z"/>
+                                    <path d="M629.9,356.9v4h1.9v6.2c0,2,0.5,3.4,1.5,4.2c0.9,0.9,2.3,1.3,4,1.3h2.5v-4.1h-1.7c-0.6,0-0.9-0.1-1.2-0.2c-0.2-0.3-0.3-0.6-0.3-1.1v-6.3h3.1v-4h-3.1v-3.8h-4.8v3.8H629.9z"/>
+                                    <path d="M627.6,360.4c-0.7-1.2-1.6-2.1-2.8-2.7c-1.2-0.7-2.5-1-4-1c-1.6,0-3,0.4-4.2,1c-1.1,0.7-2.1,1.6-2.7,2.8c-0.7,1.2-1,2.6-1,4.3c0,1.6,0.3,3,1,4.2c0.6,1.2,1.6,2.2,2.8,2.8c1.2,0.7,2.5,1,4.1,1c1.2,0,2.4-0.3,3.4-0.7c1-0.5,1.9-1.1,2.6-1.9c0.6-0.9,1.1-1.8,1.4-2.8h-5.1c-0.5,1-1.3,1.5-2.5,1.5c-0.8,0-1.5-0.2-2-0.8c-0.6-0.5-0.9-1.2-1-2.2h10.9c0-0.5,0-0.9,0-1.4C628.5,363,628.2,361.6,627.6,360.4z M618.7,361.3c0.5-0.5,1.2-0.7,2-0.7c0.9,0,1.5,0.2,2.1,0.7c0.5,0.5,0.8,1.1,0.8,2h-5.9C617.8,362.4,618.1,361.7,618.7,361.3z"/>
+                                    <path d="M465.5,352.8c0,0.7,0.3,1.3,0.8,1.8s1.2,0.8,2,0.8c0.9,0,1.5-0.3,2.1-0.8c0.5-0.5,0.8-1.1,0.8-1.8c0-0.8-0.3-1.4-0.8-1.9c-0.6-0.5-1.2-0.7-2.1-0.7c-0.8,0-1.5,0.2-2,0.7S465.5,352,465.5,352.8z"/>
+                                    <path d="M483.7,356.8c-1,0-1.9,0.2-2.7,0.6c-0.9,0.4-1.5,0.9-2,1.6v-2.1h-4.8v15.7h4.8v-8.5c0-1.1,0.3-1.9,0.8-2.4c0.5-0.6,1.3-0.9,2.2-0.9s1.6,0.3,2.2,0.9c0.5,0.5,0.8,1.3,0.8,2.4v8.5h4.8v-9.1c0-2.1-0.6-3.8-1.7-4.9C487,357.4,485.6,356.8,483.7,356.8z"/>
+                                    <path d="M497.8,356.9h-4.7v15.7h4.7V356.9z"/>
+                                    <path d="M495.5,355.4c0.8,0,1.5-0.3,2-0.8s0.8-1.1,0.8-1.8c0-0.8-0.3-1.4-0.8-1.9s-1.2-0.7-2-0.7c-0.9,0-1.5,0.2-2.1,0.7c-0.5,0.5-0.8,1.1-0.8,1.9c0,0.7,0.3,1.3,0.8,1.8C494,355.1,494.6,355.4,495.5,355.4z"/>
+                                    <path d="M500.2,360.9h1.9v6.2c0,2,0.5,3.4,1.4,4.2c1,0.9,2.3,1.3,4.1,1.3h2.4v-4.1h-1.7c-0.5,0-0.9-0.1-1.1-0.2c-0.3-0.3-0.4-0.6-0.4-1.1v-6.3h3.2v-4h-3.2v-3.8h-4.7v3.8h-1.9V360.9z"/>
+                                    <path d="M470.7,356.9H466v15.7h4.7V356.9z"/>
+                                    <path d="M601.3,351.8h-4.8v20.8h4.8V366l4.8,6.6h5.9l-6.6-7.8l6.5-7.9H606l-4.7,6.4V351.8z"/>
+                                    <path d="M594.2,356.8c-1,0-1.9,0.2-2.8,0.7c-0.8,0.5-1.6,1.2-2.1,2.1v-2.7h-4.8v15.7h4.8v-7.3c0-1.3,0.3-2.2,0.9-2.7c0.6-0.5,1.5-0.7,2.7-0.7h1.3V356.8z"/>
+                                    <path d="M526.4,360.4c-0.6-1.2-1.6-2.1-2.8-2.7c-1.1-0.7-2.5-1-4-1s-2.9,0.4-4.1,1c-1.2,0.7-2.1,1.6-2.8,2.8c-0.6,1.2-1,2.6-1,4.3c0,1.6,0.4,3,1,4.2c0.7,1.2,1.6,2.2,2.8,2.8c1.2,0.7,2.6,1,4.1,1c1.3,0,2.4-0.3,3.5-0.7c1-0.5,1.8-1.1,2.5-1.9c0.7-0.9,1.2-1.8,1.4-2.8h-5.1c-0.4,1-1.3,1.5-2.5,1.5c-0.8,0-1.4-0.2-2-0.8c-0.5-0.5-0.9-1.2-0.9-2.2h10.8c0.1-0.5,0.1-0.9,0.1-1.4C527.4,363,527.1,361.6,526.4,360.4z M517.5,361.3c0.6-0.5,1.2-0.7,2.1-0.7c0.8,0,1.5,0.2,2,0.7c0.6,0.5,0.9,1.1,0.9,2h-6C516.6,362.4,517,361.7,517.5,361.3z"/>
+                                    <path d="M548.4,357.5c-1-0.5-2-0.7-3.2-0.7c-1,0-1.9,0.2-2.7,0.6c-0.7,0.3-1.4,0.9-1.9,1.5v-2h-4.7v15.7h4.7v-8.5c0-1,0.3-1.8,0.9-2.4c0.5-0.5,1.2-0.8,2.1-0.8c1,0,1.7,0.3,2.2,0.8c0.6,0.6,0.8,1.4,0.8,2.4v8.5h4.8v-8.5c0-1,0.3-1.8,0.8-2.4c0.5-0.5,1.3-0.8,2.2-0.8c0.9,0,1.7,0.3,2.2,0.8c0.5,0.6,0.8,1.4,0.8,2.4v8.5h4.8v-9.1c0-2.1-0.6-3.8-1.8-5c-1.1-1.1-2.7-1.7-4.6-1.7c-1.1,0-2.1,0.2-3.1,0.8c-0.9,0.5-1.6,1.2-2.2,2.1C550,358.8,549.3,358.1,548.4,357.5z"/>
+                                    <path d="M567.9,357.7c-1,0.7-1.8,1.6-2.4,2.8c-0.6,1.2-0.9,2.6-0.9,4.2s0.3,3,0.9,4.3c0.6,1.2,1.4,2.2,2.4,2.8c1.1,0.7,2.3,1,3.5,1c1.1,0,2.1-0.2,2.9-0.7c0.9-0.4,1.5-1,2-1.7v2.2h4.8v-15.7h-4.8v2.3c-0.5-0.8-1.1-1.4-2-1.8c-0.8-0.5-1.8-0.7-2.9-0.7C570.2,356.7,569,357.1,567.9,357.7z M572.9,360.9c0.9,0,1.7,0.3,2.4,1c0.6,0.7,1,1.7,1,2.9c0,1.2-0.4,2.1-1,2.8c-0.7,0.7-1.5,1-2.4,1c-1,0-1.8-0.3-2.5-1c-0.6-0.7-1-1.7-1-2.9c0-1.2,0.4-2.1,1-2.8C571.1,361.2,571.9,360.9,572.9,360.9z"/>
+                                    <path d="M433.5,352.9h-4.7v19.7h4.7V352.9z"/>
+                                    <path d="M446.5,356.8c-1,0-1.9,0.2-2.7,0.6c-0.9,0.4-1.5,0.9-2,1.6v-2.1H437v15.7h4.8v-8.5c0-1.1,0.3-1.9,0.8-2.4c0.6-0.6,1.2-0.9,2.2-0.9c0.9,0,1.6,0.3,2.2,0.9c0.5,0.5,0.8,1.3,0.8,2.4v8.5h4.8v-9.1c0-2.1-0.6-3.8-1.7-4.9C449.8,357.4,448.3,356.8,446.5,356.8z"/>
+                                    <path d="M458,352.1c-1.2,1-1.7,2.5-1.7,4.4v0.4h-1.7v4h1.7v11.7h4.8v-11.7h2.6v-4h-2.6v-0.1c0-0.8,0.2-1.4,0.6-1.7c0.3-0.3,1-0.4,1.9-0.4v-4.1c-0.1,0-0.4,0-0.8,0C460.7,350.6,459.1,351.1,458,352.1z"/>
+                                    <path d="M615.1,331.1c0-2.1-0.6-3.7-1.7-4.9c-1.2-1.2-2.7-1.8-4.7-1.8c-1.1,0-2.1,0.3-3,0.8c-0.9,0.6-1.7,1.3-2.2,2.1c-0.5-0.9-1.2-1.6-2.2-2.1c-0.9-0.5-2-0.8-3.1-0.8c-1,0-1.9,0.2-2.7,0.6s-1.4,0.9-1.9,1.6v-2h-4.8v15.6h4.8v-8.5c0-1,0.3-1.8,0.8-2.3c0.5-0.6,1.2-0.8,2.2-0.8c0.9,0,1.6,0.2,2.2,0.8c0.5,0.5,0.8,1.3,0.8,2.3v8.5h4.8v-8.5c0-1,0.2-1.8,0.7-2.3c0.6-0.6,1.3-0.8,2.3-0.8c0.9,0,1.6,0.2,2.2,0.8c0.5,0.5,0.7,1.3,0.7,2.3v8.5h4.8V331.1z"/>
+                                    <path d="M623.6,335.8h-4.5l-1.7,8h3.1L623.6,335.8z"/>
+                                    <path d="M543,324.6v-3.8h-4.7v3.8h-1.9v4h1.9v6.2c0,1.9,0.5,3.4,1.4,4.2c1,0.8,2.3,1.2,4.1,1.2h2.4v-4h-1.7c-0.5,0-0.9-0.1-1.1-0.3c-0.3-0.2-0.4-0.6-0.4-1v-6.3h3.2v-4H543z"/>
+                                    <path d="M534.1,324.6h-4.8v2.2c-0.5-0.7-1.1-1.3-2-1.8c-0.8-0.4-1.8-0.6-2.9-0.6c-1.2,0-2.4,0.3-3.5,1c-1,0.6-1.8,1.5-2.4,2.8c-0.6,1.2-0.9,2.6-0.9,4.2c0,1.6,0.3,3,0.9,4.3c0.6,1.2,1.4,2.1,2.4,2.8c1.1,0.7,2.3,0.9,3.5,0.9c1.1,0,2.1-0.2,2.9-0.6c0.9-0.5,1.5-1,2-1.8v2.2h4.8V324.6z M523.4,329.6c0.7-0.7,1.5-1.1,2.5-1.1c0.9,0,1.7,0.4,2.4,1.1c0.6,0.7,1,1.6,1,2.8c0,1.2-0.4,2.2-1,2.8c-0.7,0.7-1.5,1.1-2.4,1.1c-1,0-1.8-0.4-2.5-1.1c-0.6-0.7-1-1.6-1-2.8C522.4,331.2,522.8,330.2,523.4,329.6z"/>
+                                    <path d="M547.6,324.6v4h1.7v11.6h4.8v-11.6h2.6v-4h-2.6v-0.1c0-0.9,0.2-1.4,0.6-1.7c0.3-0.4,1-0.5,1.9-0.4v-4.1c-0.1,0-0.4,0-0.8,0c-2.1,0-3.7,0.5-4.8,1.5s-1.7,2.4-1.7,4.3v0.5H547.6z"/>
+                                    <path d="M586.5,324.4c-1,0-1.9,0.3-2.8,0.8c-0.8,0.5-1.6,1.2-2.1,2v-2.6h-4.8v15.6h4.8V333c0-1.3,0.3-2.2,0.9-2.7s1.5-0.8,2.7-0.8h1.3V324.4z"/>
+                                    <path d="M574.2,332.4c0-1.6-0.3-3-1-4.2c-0.7-1.3-1.7-2.2-2.9-2.8c-1.3-0.7-2.6-1-4.2-1c-1.5,0-2.9,0.3-4.1,1c-1.3,0.6-2.2,1.5-2.9,2.8c-0.7,1.2-1.1,2.6-1.1,4.2c0,1.7,0.4,3.1,1.1,4.3c0.7,1.2,1.6,2.1,2.8,2.8c1.3,0.7,2.6,0.9,4.2,0.9c1.5,0,2.9-0.2,4.1-0.9c1.3-0.7,2.2-1.6,3-2.8C573.9,335.4,574.2,334,574.2,332.4z M568.4,335.3c-0.6,0.7-1.4,1-2.3,1c-0.9,0-1.7-0.3-2.3-1c-0.6-0.6-0.9-1.6-0.9-2.9c0-1.2,0.3-2.2,0.9-2.9c0.6-0.6,1.4-1,2.3-1c1,0,1.7,0.4,2.3,1c0.7,0.7,1,1.7,1,2.9C569.4,333.7,569.1,334.7,568.4,335.3z"/>
+                                    <path d="M455.5,324.6h-4.7v15.6h4.7v-8.5c0-1,0.3-1.8,0.8-2.4c0.6-0.6,1.3-0.9,2.2-0.9c1,0,1.7,0.3,2.2,0.9c0.6,0.6,0.8,1.4,0.8,2.4v8.5h4.8v-9.1c0-2.1-0.5-3.7-1.6-4.9c-1.1-1.2-2.6-1.8-4.4-1.8c-1.1,0-2,0.2-2.8,0.6s-1.5,1-2,1.7V324.6z"/>
+                                    <path d="M443.1,321.6c-1.5-0.9-3.2-1.3-5-1.3c-1.9,0-3.6,0.4-5.1,1.3c-1.6,0.8-2.8,2-3.7,3.6c-0.9,1.5-1.3,3.2-1.3,5.1c0,2,0.4,3.7,1.3,5.2c0.9,1.6,2.1,2.8,3.7,3.7c1.5,0.8,3.2,1.2,5.1,1.2c1.8,0,3.5-0.4,5-1.2c1.6-0.9,2.7-2.1,3.7-3.7c0.9-1.5,1.3-3.2,1.3-5.2c0-1.9-0.4-3.6-1.3-5.1C445.9,323.6,444.7,322.4,443.1,321.6z M432.8,330.3c0-1.7,0.5-3.1,1.5-4.1c0.9-1.1,2.2-1.6,3.8-1.6c1.5,0,2.7,0.5,3.7,1.6c1,1,1.4,2.4,1.4,4.1c0,1.8-0.4,3.1-1.4,4.2c-1,1-2.2,1.6-3.7,1.6c-1.6,0-2.9-0.6-3.8-1.6C433.3,333.5,432.8,332.1,432.8,330.3z"/>
+                                    <path d="M504.5,321.4c-1-0.6-2.4-0.8-3.9-0.8h-7.8v19.6h4.8v-7h3c1.6,0,2.9-0.3,4-0.9c1.1-0.6,1.9-1.3,2.4-2.3c0.5-0.9,0.8-2,0.8-3.1c0-1.3-0.3-2.3-0.8-3.3C506.4,322.7,505.6,321.9,504.5,321.4z M500.2,324.4c0.9,0,1.6,0.2,2,0.7c0.5,0.4,0.7,1,0.7,1.8c0,0.8-0.2,1.4-0.7,1.8c-0.4,0.5-1.1,0.7-2,0.7h-2.6v-5H500.2z"/>
+                                    <path d="M476.6,324.4c-1.6,0-3,0.3-4.2,1c-1.1,0.6-2.1,1.5-2.7,2.8c-0.7,1.2-1,2.6-1,4.2c0,1.7,0.3,3.1,1,4.3c0.6,1.2,1.6,2.1,2.8,2.8c1.2,0.7,2.5,0.9,4.1,0.9c1.2,0,2.4-0.2,3.4-0.7c1-0.4,1.8-1,2.6-1.9c0.6-0.8,1.1-1.7,1.4-2.8h-5.2c-0.4,1.1-1.2,1.6-2.5,1.6c-0.7,0-1.4-0.3-2-0.8c-0.5-0.5-0.8-1.3-0.9-2.2h10.9c0-0.5,0-1,0-1.4c0-1.6-0.3-3-1-4.2c-0.6-1.1-1.5-2-2.7-2.7C479.4,324.7,478.1,324.4,476.6,324.4z M474.5,328.9c0.5-0.4,1.2-0.7,2-0.7s1.5,0.3,2.1,0.7c0.5,0.5,0.8,1.2,0.8,2h-5.9C473.6,330.1,473.9,329.4,474.5,328.9z"/>
+                                    <path d="M515,319.5h-4.7v20.7h4.7V319.5z"/>
+                                </g>
+                            </svg>
+                        </div>
+                        <span class="accordion-arrow"><i class="fa-solid fa-chevron-down"></i></span>
+                    </div>
+                    <div class="footer-accordion-content brand-content">
+                        <p class="brand-sub">Shop US. Delivered in Kenya.</p>
+                        <p class="brand-desc">Bringing the best of US shopping to your doorstep in Kenya. Quality products, trusted service, every time.</p>
+                        <div class="social-links">
+                            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Column 2: Quick Links -->
+                <div class="footer-col">
+                    <div class="footer-accordion-header">
+                        <span class="header-title">
+                            <span class="header-icon"><i class="fa-solid fa-link"></i></span>
+                            <span>QUICK LINKS</span>
+                        </span>
+                        <span class="accordion-arrow"><i class="fa-solid fa-chevron-down"></i></span>
+                    </div>
+                    <div class="footer-accordion-content">
+                        <ul class="quick-links-list">
+                            <li><a href="#"><i class="fa-solid fa-chevron-right link-chevron"></i>About Us</a></li>
+                            <li><a href="#"><i class="fa-solid fa-chevron-right link-chevron"></i>Contact</a></li>
+                            <li><a href="#"><i class="fa-solid fa-chevron-right link-chevron"></i>FAQs</a></li>
+                            <li><a href="#"><i class="fa-solid fa-chevron-right link-chevron"></i>Shipping Info</a></li>
+                            <li><a href="#"><i class="fa-solid fa-chevron-right link-chevron"></i>Track Your Order</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Column 3: Categories -->
+                <div class="footer-col">
+                    <div class="footer-accordion-header">
+                        <span class="header-title">
+                            <span class="header-icon"><i class="fa-solid fa-border-all"></i></span>
+                            <span>CATEGORIES</span>
+                        </span>
+                        <span class="accordion-arrow"><i class="fa-solid fa-chevron-down"></i></span>
+                    </div>
+                    <div class="footer-accordion-content">
+                        <ul class="categories-list">
+                            <li><a href="/category/electronics"><i class="fa-solid fa-display category-icon"></i>Electronics</a></li>
+                            <li><a href="/category/beauty"><i class="fa-solid fa-prescription-bottle category-icon"></i>Beauty</a></li>
+                            <li><a href="/category/wellness"><i class="fa-solid fa-leaf category-icon"></i>Wellness</a></li>
+                            <li><a href="/category/luxury"><i class="fa-solid fa-gem category-icon"></i>Luxury</a></li>
+                            <li><a href="/category/home-living"><i class="fa-solid fa-house category-icon"></i>Home & Living</a></li>
+                            <li><a href="/category/fashion"><i class="fa-solid fa-bag-shopping category-icon"></i>Fashion</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Column 4: Stay Updated -->
+                <div class="footer-col stay-updated-col">
+                    <div class="footer-accordion-header">
+                        <span class="header-title">
+                            <span class="header-icon"><i class="fa-solid fa-envelope"></i></span>
+                            <span>STAY UPDATED</span>
+                        </span>
+                        <span class="accordion-arrow"><i class="fa-solid fa-chevron-down"></i></span>
+                    </div>
+                    <div class="footer-accordion-content stay-updated-content">
+                        <p class="subscribe-text">Subscribe to get special offers and updates.</p>
+                        <div class="subscribe-form-wrapper">
+                            <i class="fa-regular fa-envelope envelope-icon"></i>
+                            <input type="email" placeholder="Enter your email" aria-label="Email Address">
+                            <button type="submit">Subscribe</button>
+                        </div>
+                        
+                        <!-- Trust badges inside stay updated column -->
+                        <div class="footer-badges">
+                            <div class="footer-badge-item">
+                                <span class="badge-icon"><i class="fa-solid fa-shield-halved"></i></span>
+                                <div class="badge-text">
+                                    <strong>Secure Payments</strong>
+                                    <span>Your data is always safe</span>
+                                </div>
+                            </div>
+                            <div class="footer-badge-item">
+                                <span class="badge-icon"><i class="fa-solid fa-headset"></i></span>
+                                <div class="badge-text">
+                                    <strong>24/7 Support</strong>
+                                    <span>We're here to help</span>
+                                </div>
+                            </div>
+                            <div class="footer-badge-item">
+                                <span class="badge-icon"><i class="fa-solid fa-truck"></i></span>
+                                <div class="badge-text">
+                                    <strong>Fast Delivery</strong>
+                                    <span>Across Kenya</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p class="copyright">© 2026 Islify. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <span class="legal-divider">|</span>
+                    <a href="#">Terms of Service</a>
+                    <span class="legal-divider">|</span>
+                    <a href="#">Cookie Policy</a>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Mobile Bottom Navigation -->
+        <div class="mobile-app-view">
+            <div class="m-bottom-nav-container">
+                <a href="index.html" class="m-nav-item">
+                    <i class="fa-solid fa-house"></i>
+                    <span>HOME</span>
+                </a>
+                <a href="products.html" class="m-nav-item active">
+                    <i class="fa-solid fa-border-all"></i>
+                    <span>SHOP</span>
+                </a>
+                <a href="cart.html" class="m-nav-item">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="cart-badge m-cart-badge">2</span>
+                    <span>CART</span>
+                </a>
+                <a href="account.html" class="m-nav-item">
+                    <i class="fa-regular fa-user"></i>
+                    <span>ACCOUNT</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripting -->
+    <script>
+        // Complete Product Database for all 50 items
+        const productsDB = {
+            "default": {
+                title: "Herbal Essences Curl-Scrunching Gel Totally Twisted 6 oz",
+                price: 11.87,
+                oldPrice: 13.97,
+                category: "Beauty",
+                subCategory: "Hair Care",
+                brand: "Herbal Essences",
+                store: "Walmart",
+                size: "6 oz",
+                color: "White",
+                upc: "00381519019654",
+                images: [
+                    "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&q=80&w=800",
+                    "https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&q=80&w=800",
+                    "https://images.unsplash.com/photo-1526947425960-945c6e72858f?auto=format&fit=crop&q=80&w=800",
+                    "https://images.unsplash.com/photo-1535585209827-a15fcdbc4c2d?auto=format&fit=crop&q=80&w=800"
+                ],
+                desc: "Help your curls keep their shape with Herbal Essences Totally Twisted Curl-Scrunching Hair Gel. With notes of mixed berry essences this pH-balanced color-safe gel defines curls with a level 3 hold that helps keep frizz at bay with 0% colorants or mineral oil. Just work it into damp hair shape and dry to style."
+            },
+            // PHONES (1-10)
+            "1": {
+                title: "Apple iPhone 15 Pro Max (256GB)",
+                price: 1199.21,
+                oldPrice: 1299.21,
+                category: "Phone",
+                subCategory: "Smartphones",
+                brand: "Apple",
+                store: "Best Buy U.S.",
+                size: "256 GB",
+                color: "Natural Titanium",
+                upc: "195949038291",
+                images: [
+                    "https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?auto=format&fit=crop&q=80&w=800",
+                    "https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&q=80&w=800",
+                    "https://images.unsplash.com/photo-1591337676887-a217a6970a8a?auto=format&fit=crop&q=80&w=800",
+                    "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&q=80&w=800"
+                ],
+                desc: "Apple iPhone 15 Pro Max features a strong and light titanium design with new contoured edges, a new Action button, powerful camera upgrades, and A17 Pro for next-level gaming performance."
+            },
+            "2": {
+                title: "Samsung Galaxy S24 Ultra (512GB)",
+                price: 1299.00,
+                oldPrice: 1399.00,
+                category: "Phone",
+                subCategory: "Android Phones",
+                brand: "Samsung",
+                store: "Best Buy U.S.",
+                size: "512 GB",
+                color: "Titanium Gray",
+                upc: "887276801942",
+                images: [
+                    "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&q=80&w=800",
+                    "https://images.unsplash.com/photo-1580910051074-3eb694886505?auto=format&fit=crop&q=80&w=800",
+                    "https://images.unsplash.com/photo-1565849904461-04a58ad377e0?auto=format&fit=crop&q=80&w=800"
+                ],
+                desc: "Experience Galaxy AI with the Samsung Galaxy S24 Ultra. Unleash new ways to create, connect and get things done on a stunning 6.8-inch display with S Pen built-in."
+            },
+            "3": {
+                title: "Google Pixel 9 Pro XL (256GB)",
+                price: 1099.00,
+                oldPrice: 1199.00,
+                category: "Phone",
+                subCategory: "Android Phones",
+                brand: "Google",
+                store: "Target",
+                size: "256 GB",
+                color: "Obsidian",
+                upc: "840244709123",
+                images: [
+                    "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&q=80&w=800",
+                    "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&q=80&w=800"
+                ],
+                desc: "Powered by Gemini AI and the custom Tensor G4 processor, the Pixel 9 Pro XL delivers Google's most advanced professional camera system, Super Actua display, and all-day battery life."
+            },
+            "4": {
+                title: "OnePlus 12 5G (512GB - Silky Black)",
+                price: 799.99,
+                oldPrice: 899.99,
+                category: "Phone",
+                subCategory: "Flagship Phones",
+                brand: "OnePlus",
+                store: "Best Buy U.S.",
+                size: "512 GB",
+                color: "Silky Black",
+                upc: "692181562649",
+                images: [
+                    "https://images.unsplash.com/photo-1591337676887-a217a6970a8a?auto=format&fit=crop&q=80&w=800",
+                    "https://images.unsplash.com/photo-1580910051074-3eb694886505?auto=format&fit=crop&q=80&w=800"
+                ],
+                desc: "Smooth beyond belief. The OnePlus 12 features Snapdragon 8 Gen 3, a 4th Gen Hasselblad Camera system, and ultra-fast 80W SUPERVOOC charging."
+            },
+            "5": {
+                title: "Motorola Razr+ 2024 Foldable Phone",
+                price: 899.99,
+                oldPrice: 999.99,
+                category: "Phone",
+                subCategory: "Foldables",
+                brand: "Motorola",
+                store: "Best Buy U.S.",
+                size: "256 GB",
+                color: "Midnight Blue",
+                upc: "840023274910",
+                images: [
+                    "https://images.unsplash.com/photo-1580910051074-3eb694886505?auto=format&fit=crop&q=80&w=800",
+                    "https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?auto=format&fit=crop&q=80&w=800"
+                ],
+                desc: "Flip open the future with the largest, most interactive external display on any flip phone. Capture incredible selfies and enjoy ultra-smooth 165Hz dual displays."
+            },
+            "6": {
+                title: "Sony Xperia 1 VI 5G Smartphone",
+                price: 1299.99,
+                oldPrice: 1399.99,
+                category: "Phone",
+                subCategory: "Creator Phones",
+                brand: "Sony",
+                store: "Best Buy U.S.",
+                size: "256 GB",
+                color: "Black",
+                upc: "027242927491",
+                images: [
+                    "https://images.unsplash.com/photo-1565849904461-04a58ad377e0?auto=format&fit=crop&q=80&w=800",
+                    "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&q=80&w=800"
+                ],
+                desc: "Equipped with true optical zoom lens from 85mm to 170mm and Exmor T sensor technology from Sony Alpha cameras. Designed for photography enthusiasts and cinephiles."
+            },
+            "7": {
+                title: "ASUS ROG Phone 8 Pro Gaming Phone",
+                price: 1199.99,
+                oldPrice: 1299.99,
+                category: "Phone",
+                subCategory: "Gaming Phones",
+                brand: "ASUS",
+                store: "Best Buy U.S.",
+                size: "512 GB",
+                color: "Phantom Black",
+                upc: "197105349102",
+                images: [
+                    "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&q=80&w=800",
+                    "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&q=80&w=800"
+                ],
+                desc: "Redefining gaming smartphones with IP68 water resistance, AniMe Vision LED matrix display, Snapdragon 8 Gen 3, and advanced GameCool 8 thermal management."
+            },
+            "8": {
+                title: "Xiaomi 14 Ultra Photography Edition",
+                price: 1149.00,
+                oldPrice: 1249.00,
+                category: "Phone",
+                subCategory: "Smartphones",
+                brand: "Xiaomi",
+                store: "Target",
+                size: "512 GB",
+                color: "Black Vegan Leather",
+                upc: "693417778901",
+                images: [
+                    "https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?auto=format&fit=crop&q=80&w=800",
+                    "https://images.unsplash.com/photo-1565849904461-04a58ad377e0?auto=format&fit=crop&q=80&w=800"
+                ],
+                desc: "Co-engineered with Leica. Features a 1-inch LYT-900 sensor with stepless variable aperture, quad-camera optical system, and WQHD+ AMOLED display."
+            },
+            "9": {
+                title: "Nothing Phone (2) 256GB Dark Grey",
+                price: 649.00,
+                oldPrice: 699.00,
+                category: "Phone",
+                subCategory: "Smartphones",
+                brand: "Nothing",
+                store: "Target",
+                size: "256 GB",
+                color: "Dark Grey",
+                upc: "506099520031",
+                images: [
+                    "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&q=80&w=800",
+                    "https://images.unsplash.com/photo-1591337676887-a217a6970a8a?auto=format&fit=crop&q=80&w=800"
+                ],
+                desc: "Featuring the iconic Glyph Interface for mindful notifications, Nothing OS 2.0, dual 50MP sensors, and Snapdragon 8+ Gen 1 chipset inside a transparent glass back."
+            },
+            "10": {
+                title: "Samsung Galaxy Z Fold6 512GB AI Phone",
+                price: 1899.99,
+                oldPrice: 2019.99,
+                category: "Phone",
+                subCategory: "Foldables",
+                brand: "Samsung",
+                store: "Best Buy U.S.",
+                size: "512 GB",
+                color: "Silver Shadow",
+                upc: "887276849201",
+                images: [
+                    "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&q=80&w=800",
+                    "https://images.unsplash.com/photo-1580910051074-3eb694886505?auto=format&fit=crop&q=80&w=800"
+                ],
+                desc: "The slim, lightweight Galaxy Z Fold6 brings PC-like multitasking and expansive S Pen productivity to your pocket, enhanced by comprehensive Galaxy AI translation and editing tools."
+            },
+
+            // LAPTOPS (11-20)
+            "11": {
+                title: "Apple MacBook Pro 16\" M3 Max (36GB RAM)",
+                price: 3499.00,
+                oldPrice: 3699.00,
+                category: "Laptop",
+                subCategory: "Pro Laptops",
+                brand: "Apple",
+                store: "Best Buy U.S.",
+                size: "16-inch",
+                color: "Space Black",
+                upc: "195949113016",
+                images: [
+                    "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&q=80&w=800",
+                    "https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?auto=format&fit=crop&q=80&w=800"
+                ],
+                desc: "Mind-blowing performance meets extreme battery life. Equipped with M3 Max (16-core CPU, 40-core GPU), 36GB unified memory, and a Liquid Retina XDR display."
+            },
+            "12": {
+                title: "ASUS ProArt PX13 3K OLED Creator Laptop",
+                price: 1619.99,
+                oldPrice: 1799.99,
+                category: "Laptop",
+                subCategory: "Creator Laptops",
+                brand: "ASUS",
+                store: "Best Buy U.S.",
+                size: "13.3-inch",
+                color: "Tech Black",
+                upc: "197105638201",
+                images: [
+                    "assets/images/asus_laptop.png",
+                    "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&q=80&w=800"
+                ],
+                desc: "Create without boundaries on the ASUS ProArt PX13 featuring a vibrant 3K OLED display, AMD Ryzen AI processor, and NVIDIA GeForce RTX graphics."
+            },
+            "13": {
+                title: "Dell XPS 16 4K OLED Ultra Core Ultra 9",
+                price: 2399.00,
+                oldPrice: 2599.00,
+                category: "Laptop",
+                subCategory: "Ultragear Laptops",
+                brand: "Dell",
+                store: "Best Buy U.S.",
+                size: "16.3-inch",
+                color: "Platinum",
+                upc: "884116492013",
+                images: [
+                    "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&q=80&w=800",
+                    "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&q=80&w=800"
+                ],
+                desc: "A futuristic minimalist marvel featuring a seamless glass touch pad, capacitive function row, Intel Core Ultra 9 processor, and breathtaking 4K+ OLED touchscreen."
+            },
+            "14": {
+                title: "Lenovo ThinkPad X1 Carbon Gen 12 AI Laptop",
+                price: 1749.00,
+                oldPrice: 1949.00,
+                category: "Laptop",
+                subCategory: "Business Laptops",
+                brand: "Lenovo",
+                store: "Target",
+                size: "14-inch",
+                color: "Deep Black Carbon",
+                upc: "195892019482",
+                images: [
+                    "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&q=80&w=800",
+                    "https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&q=80&w=800"
+                ],
+                desc: "The legendary executive ultrabook redesigned with aerospace-grade carbon fiber, dedicated Neural Processing Unit for AI, legendary keyboard, and dual fans for whisper-quiet cooling."
+            },
+            "15": {
+                title: "HP Spectre x360 14\" 2-in-1 2.8K OLED",
+                price: 1499.99,
+                oldPrice: 1649.99,
+                category: "Laptop",
+                subCategory: "2-in-1 Laptops",
+                brand: "HP",
+                store: "Best Buy U.S.",
+                size: "14-inch",
+                color: "Nightfall Black",
+                upc: "196548201931",
+                images: [
+                    "https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&q=80&w=800",
+                    "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&q=80&w=800"
+                ],
+                desc: "Crafted from CNC machined aluminum with 360-degree versatility, 9MP webcam with auto-framing, stylus support, and IMAX Enhanced 120Hz OLED display."
+            },
+            "16": {
+                title: "ASUS ROG Zephyrus G16 OLED Gaming Laptop",
+                price: 1999.99,
+                oldPrice: 2199.99,
+                category: "Laptop",
+                subCategory: "Gaming Laptops",
+                brand: "ASUS ROG",
+                store: "Best Buy U.S.",
+                size: "16-inch",
+                color: "Eclipse Gray",
+                upc: "197105829104",
+                images: [
+                    "https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&q=80&w=800",
+                    "https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?auto=format&fit=crop&q=80&w=800"
+                ],
+                desc: "Ultra-sleek all-metal chassis weighing just 4.08 lbs, housing an NVIDIA RTX 4070, Core Ultra 9, and world's first ROG Nebula 2.5K OLED 240Hz gaming panel with G-SYNC."
+            },
+            "17": {
+                title: "Razer Blade 16 QHD+ Mini-LED RTX 4090",
+                price: 3799.99,
+                oldPrice: 3999.99,
+                category: "Laptop",
+                subCategory: "Gaming Laptops",
+                brand: "Razer",
+                store: "Best Buy U.S.",
+                size: "16-inch",
+                color: "Black Anodized",
+                upc: "810056148201",
+                images: [
+                    "https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?auto=format&fit=crop&q=80&w=800",
+                    "https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&q=80&w=800"
+                ],
+                desc: "No compromise gaming and creation. Features the world's first dual-mode Mini-LED display (UHD+ 120Hz or FHD+ 240Hz), full-powered RTX 4090, and vapor chamber cooling."
+            },
+            "18": {
+                title: "Acer Swift Go 14 OLED AI PC Core Ultra",
+                price: 899.99,
+                oldPrice: 999.99,
+                category: "Laptop",
+                subCategory: "Thin & Light Laptops",
+                brand: "Acer",
+                store: "Target",
+                size: "14-inch",
+                color: "Pure Silver",
+                upc: "195133204918",
+                images: [
+                    "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&q=80&w=800",
+                    "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&q=80&w=800"
+                ],
+                desc: "Incredible value AI notebook packing Intel Core Ultra 7 with Intel Arc Graphics, 16GB LPDDR5X RAM, 1TB SSD, and vivid 100% DCI-P3 2.8K OLED display."
+            },
+            "19": {
+                title: "Microsoft Surface Laptop 6 15\" Touchscreen",
+                price: 1399.00,
+                oldPrice: 1499.00,
+                category: "Laptop",
+                subCategory: "Touchscreen Laptops",
+                brand: "Microsoft",
+                store: "Best Buy U.S.",
+                size: "15-inch",
+                color: "Platinum",
+                upc: "889842910482",
+                images: [
+                    "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&q=80&w=800",
+                    "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&q=80&w=800"
+                ],
+                desc: "Engineered for business and productivity with custom anti-reflective PixelSense touchscreen, studio mics, and all-day performance in an iconic sleek design."
+            },
+            "20": {
+                title: "MSI Prestige 16 AI Evo Studio Laptop",
+                price: 1299.99,
+                oldPrice: 1449.99,
+                category: "Laptop",
+                subCategory: "Creator Laptops",
+                brand: "MSI",
+                store: "Target",
+                size: "16-inch",
+                color: "Stellar Gray",
+                upc: "824142389102",
+                images: [
+                    "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&q=80&w=800",
+                    "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&q=80&w=800"
+                ],
+                desc: "Ultra-light magnesium-aluminum chassis weighing only 3.3 lbs despite a massive 99.9Whr battery and expansive 16-inch UHD+ OLED display."
+            },
+
+            // DRESSES (21-30)
+            "21": {
+                title: "Zara Floral Print Spun Viscose Maxi Dress",
+                price: 70.47,
+                oldPrice: 80.31,
+                category: "Dress",
+                subCategory: "Maxi Dresses",
+                brand: "Zara",
+                store: "Zara U.S.",
+                size: "M",
+                color: "Multicolor Floral",
+                upc: "039482910492",
+                images: [
+                    "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&q=80&w=800",
+                    "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&q=80&w=800"
+                ],
+                desc: "Flowy maxi dress made of spun viscose with a lively floral print. Features a V-neckline, thin straps, and flattering silhouette suitable for evening or summer wear."
+            },
+            "22": {
+                title: "ASOS Design High Shine Satin Slip Dress",
+                price: 50.00,
+                oldPrice: 60.00,
+                category: "Dress",
+                subCategory: "Slip Dresses",
+                brand: "ASOS Design",
+                store: "Nordstrom",
+                size: "S",
+                color: "Champagne",
+                upc: "505982019482",
+                images: [
+                    "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&q=80&w=800",
+                    "https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&q=80&w=800"
+                ],
+                desc: "Lustrous high-shine hammered satin slip dress featuring a cowl neck, adjustable spaghetti straps, and elegant bias cut that drapes effortlessly."
+            },
+            "23": {
+                title: "Reformation Juliette High-Slit Midi Dress",
+                price: 248.00,
+                oldPrice: 278.00,
+                category: "Dress",
+                subCategory: "Midi Dresses",
+                brand: "Reformation",
+                store: "Nordstrom",
+                size: "4",
+                color: "Emerald",
+                upc: "840192839102",
+                images: [
+                    "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&q=80&w=800",
+                    "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&q=80&w=800"
+                ],
+                desc: "Romantic sweetheart neckline midi dress with a fitted bodice, relaxed skirt, and side thigh slit. Sustainably made in Los Angeles using lightweight viscose."
+            },
+            "24": {
+                title: "Lulus Emerald Green Satin Off-Shoulder Gown",
+                price: 88.00,
+                oldPrice: 105.00,
+                category: "Dress",
+                subCategory: "Evening Gowns",
+                brand: "Lulus",
+                store: "Nordstrom",
+                size: "M",
+                color: "Deep Emerald",
+                upc: "849102938102",
+                images: [
+                    "https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&q=80&w=800",
+                    "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&q=80&w=800"
+                ],
+                desc: "Turn heads at any formal event with this sleek stretch satin gown featuring draped off-the-shoulder sleeves, padded cups, and floor-length mermaid hem."
+            },
+            "25": {
+                title: "Mango Pleated Halter Neck Evening Dress",
+                price: 119.99,
+                oldPrice: 139.99,
+                category: "Dress",
+                subCategory: "Evening Dresses",
+                brand: "Mango",
+                store: "Zara U.S.",
+                size: "S",
+                color: "Cobalt Blue",
+                upc: "843920194821",
+                images: [
+                    "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&q=80&w=800",
+                    "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&q=80&w=800"
+                ],
+                desc: "Sunburst accordion pleated fabric that dances with every movement. Features a keyhole halter neckline and open tie back."
+            },
+            "26": {
+                title: "Abercrombie Emerson Plunge Linen Midi Dress",
+                price: 110.00,
+                oldPrice: 130.00,
+                category: "Dress",
+                subCategory: "Summer Dresses",
+                brand: "Abercrombie & Fitch",
+                store: "Nordstrom",
+                size: "M",
+                color: "White / Navy Stripe",
+                upc: "691029384910",
+                images: [
+                    "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&q=80&w=800",
+                    "https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&q=80&w=800"
+                ],
+                desc: "Crafted from breathable linen-blend fabric with a flattering plunging neckline, wide waistband, and functional pockets."
+            },
+            "27": {
+                title: "Free People Oasis Embroidered Boho Dress",
+                price: 168.00,
+                oldPrice: 188.00,
+                category: "Dress",
+                subCategory: "Boho Dresses",
+                brand: "Free People",
+                store: "Nordstrom",
+                size: "S",
+                color: "Ivory Combo",
+                upc: "193849201938",
+                images: [
+                    "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&q=80&w=800",
+                    "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&q=80&w=800"
+                ],
+                desc: "Artisanal bohemian vibes featuring intricate floral embroidery, voluminous balloon sleeves, and a tiered silhouette in 100% cotton gauze."
+            },
+            "28": {
+                title: "Anthropologie Sommer Tiered Chiffon Maxi Dress",
+                price: 180.00,
+                oldPrice: 210.00,
+                category: "Dress",
+                subCategory: "Wedding Guest",
+                brand: "Anthropologie",
+                store: "Nordstrom",
+                size: "6",
+                color: "Rose Garden",
+                upc: "840192834910",
+                images: [
+                    "https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&q=80&w=800",
+                    "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&q=80&w=800"
+                ],
+                desc: "Whisper-light chiffon maxi dress with cascading ruffles, smocked back waist for comfort, and delicate floral botanical prints."
+            },
+            "29": {
+                title: "Calvin Klein Sleeveless Tailored Sheath Dress",
+                price: 99.50,
+                oldPrice: 120.00,
+                category: "Dress",
+                subCategory: "Workwear Dresses",
+                brand: "Calvin Klein",
+                store: "Nordstrom",
+                size: "8",
+                color: "Classic Navy",
+                upc: "039281920391",
+                images: [
+                    "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&q=80&w=800",
+                    "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&q=80&w=800"
+                ],
+                desc: "Timeless office-to-dinner sophistication. Premium stretch crepe material that resists wrinkling, with princess seams and exposed back zipper."
+            },
+            "30": {
+                title: "H&M Puff-Sleeve Organic Cotton Poplin Dress",
+                price: 39.99,
+                oldPrice: 49.99,
+                category: "Dress",
+                subCategory: "Casual Dresses",
+                brand: "H&M",
+                store: "Zara U.S.",
+                size: "L",
+                color: "Sky Blue",
+                upc: "739201948291",
+                images: [
+                    "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&q=80&w=800",
+                    "https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&q=80&w=800"
+                ],
+                desc: "Crisp 100% organic cotton poplin dress featuring voluminous elbow-length puff sleeves, square neckline, and comfortable smocked back."
+            },
+
+            // OTHER / ACCESSORIES (31-40)
+            "31": {
+                title: "Apple AirPods Pro 2 (USB-C MagSafe Case)",
+                price: 248.82,
+                oldPrice: 290.55,
+                category: "Other",
+                subCategory: "Wireless Earbuds",
+                brand: "Apple",
+                store: "Best Buy U.S.",
+                size: "Universal",
+                color: "White",
+                upc: "195949123456",
+                images: [
+                    "https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?auto=format&fit=crop&q=80&w=800",
+                    "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&q=80&w=800"
+                ],
+                desc: "AirPods Pro 2 feature up to 2x more Active Noise Cancellation, Adaptive Audio, Conversation Awareness, Personalized Spatial Audio, and USB-C charging."
+            },
+            "32": {
+                title: "Stanley Quencher H2.0 FlowState 40oz Tumbler",
+                price: 44.88,
+                oldPrice: 54.33,
+                category: "Other",
+                subCategory: "Drinkware",
+                brand: "Stanley",
+                store: "Target",
+                size: "40 oz",
+                color: "Rose Quartz",
+                upc: "024142194829",
+                images: [
+                    "assets/images/stanley_quencher.png",
+                    "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&q=80&w=800"
+                ],
+                desc: "Constructed with 90% recycled 18/8 stainless steel, double-wall vacuum insulation to keep drinks cold for 11 hours or iced for 2 days, and fits car cup holders."
+            },
+            "33": {
+                title: "Dyson Airwrap Multi-Styler Complete Long",
+                price: 599.99,
+                oldPrice: 649.99,
+                category: "Other",
+                subCategory: "Beauty Tech",
+                brand: "Dyson",
+                store: "Best Buy U.S.",
+                size: "Long Barrels",
+                color: "Nickel / Copper",
+                upc: "885609024910",
+                images: [
+                    "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&q=80&w=800",
+                    "https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&q=80&w=800"
+                ],
+                desc: "Curl, shape, smooth, and hide flyaways with no extreme heat. Uses the Coanda air phenomenon to style hair faster and healthier than traditional curling irons."
+            },
+            "34": {
+                title: "Sony WH-1000XM5 Wireless Noise-Canceling Headphones",
+                price: 399.99,
+                oldPrice: 449.99,
+                category: "Other",
+                subCategory: "Over-Ear Headphones",
+                brand: "Sony",
+                store: "Best Buy U.S.",
+                size: "One Size",
+                color: "Silver / White",
+                upc: "027242921948",
+                images: [
+                    "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&q=80&w=800",
+                    "https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?auto=format&fit=crop&q=80&w=800"
+                ],
+                desc: "The industry leader in noise cancellation with two processors and 8 microphones. Crystal clear call quality, 30-hour battery, and lightweight noiseless slider."
+            },
+            "35": {
+                title: "Oura Ring Gen 3 Horizon Heritage Smart Ring",
+                price: 299.00,
+                oldPrice: 349.00,
+                category: "Other",
+                subCategory: "Wearable Tech",
+                brand: "Oura",
+                store: "Best Buy U.S.",
+                size: "Size 10",
+                color: "Stealth Black",
+                upc: "850039201948",
+                images: [
+                    "https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?auto=format&fit=crop&q=80&w=800",
+                    "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&q=80&w=800"
+                ],
+                desc: "Precision health monitoring right on your finger. Track sleep stages, heart rate variability, temperature trends, and workout recovery with 7-day battery life."
+            },
+            "36": {
+                title: "Kindle Paperwhite Signature Edition 32GB",
+                price: 189.99,
+                oldPrice: 209.99,
+                category: "Other",
+                subCategory: "eReaders",
+                brand: "Amazon",
+                store: "Target",
+                size: "32 GB",
+                color: "Agave Green",
+                upc: "840080539102",
+                images: [
+                    "assets/images/lego_classic.png",
+                    "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&q=80&w=800"
+                ],
+                desc: "Features a glare-free 6.8-inch display with 300 ppi, wireless charging, auto-adjusting warm light, and waterproof IPX8 construction for poolside reading."
+            },
+            "37": {
+                title: "Apple Watch Series 9 GPS 45mm Midnight Aluminum",
+                price: 429.00,
+                oldPrice: 479.00,
+                category: "Other",
+                subCategory: "Smartwatches",
+                brand: "Apple",
+                store: "Best Buy U.S.",
+                size: "45 mm",
+                color: "Midnight",
+                upc: "194253910293",
+                images: [
+                    "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&q=80&w=800",
+                    "https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?auto=format&fit=crop&q=80&w=800"
+                ],
+                desc: "S9 SiP chip enables Double Tap gesture without touching the screen, 2000-nit ultra-bright display, ECG, blood oxygen, and crash detection."
+            },
+            "38": {
+                title: "Bose QuietComfort Ultra Headphones Black",
+                price: 429.00,
+                oldPrice: 479.00,
+                category: "Other",
+                subCategory: "Over-Ear Headphones",
+                brand: "Bose",
+                store: "Best Buy U.S.",
+                size: "One Size",
+                color: "Black",
+                upc: "017817849102",
+                images: [
+                    "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&q=80&w=800",
+                    "https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?auto=format&fit=crop&q=80&w=800"
+                ],
+                desc: "Breakthrough Bose Immersive Audio spatializes acoustic sound. World-class quiet with CustomTune audio calibration and plush protein leather ear cushions."
+            },
+            "39": {
+                title: "GoPro HERO12 Black Action Camera 5.3K Video",
+                price: 399.99,
+                oldPrice: 449.99,
+                category: "Other",
+                subCategory: "Action Cameras",
+                brand: "GoPro",
+                store: "Target",
+                size: "Action Cam",
+                color: "Black",
+                upc: "818279029381",
+                images: [
+                    "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&q=80&w=800",
+                    "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&q=80&w=800"
+                ],
+                desc: "Capture HDR video in 5.3K60 and 4K120 with Emmy-winning HyperSmooth 6.0 stabilization, 2x longer runtime, and wireless audio support for Bluetooth mics."
+            },
+            "40": {
+                title: "Nintendo Switch OLED Model White Joy-Con",
+                price: 349.99,
+                oldPrice: 379.99,
+                category: "Other",
+                subCategory: "Gaming Consoles",
+                brand: "Nintendo",
+                store: "Target",
+                size: "64 GB",
+                color: "White / Black",
+                upc: "045496883291",
+                images: [
+                    "assets/images/lego_classic.png",
+                    "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&q=80&w=800"
+                ],
+                desc: "Feast your eyes on vivid colors and crisp contrast with a 7-inch OLED screen, wide adjustable stand, wired LAN port, and enhanced audio."
+            },
+
+            // FLASH DEALS (41-50)
+            "41": {
+                title: "Ninja Foodi 6-in-1 8-Qt DualZone Air Fryer",
+                price: 119.99,
+                oldPrice: 199.99,
+                category: "Flash Deal",
+                subCategory: "Kitchen Appliances",
+                brand: "Ninja",
+                store: "Target",
+                size: "8 Quart",
+                color: "Dark Grey",
+                upc: "622356561928",
+                images: [
+                    "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&q=80&w=800",
+                    "https://images.unsplash.com/photo-1517668808822-914e167935f0?auto=format&fit=crop&q=80&w=800"
+                ],
+                desc: "The first air fryer with 2 independent baskets that let you cook 2 foods, 2 ways, at the same time using Smart Finish technology."
+            },
+            "42": {
+                title: "iRobot Roomba j7+ Self-Emptying Robot Vacuum",
+                price: 499.99,
+                oldPrice: 799.99,
+                category: "Flash Deal",
+                subCategory: "Smart Home",
+                brand: "iRobot",
+                store: "Best Buy U.S.",
+                size: "Standard",
+                color: "Graphite",
+                upc: "885155029381",
+                images: [
+                    "assets/images/stanley_quencher.png",
+                    "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&q=80&w=800"
+                ],
+                desc: "PrecisionVision Navigation identifies and avoids obstacles like pet waste and charging cords. Empties itself into enclosed bags for up to 60 days."
+            },
+            "43": {
+                title: "Keurig K-Elite Single-Serve Iced & Hot Coffee Maker",
+                price: 119.00,
+                oldPrice: 189.00,
+                category: "Flash Deal",
+                subCategory: "Kitchen Appliances",
+                brand: "Keurig",
+                store: "Target",
+                size: "75 oz Reservoir",
+                color: "Brushed Slate",
+                upc: "611247389201",
+                images: [
+                    "https://images.unsplash.com/photo-1517668808822-914e167935f0?auto=format&fit=crop&q=80&w=800",
+                    "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&q=80&w=800"
+                ],
+                desc: "Brew a rich, flavorful cup of coffee or iced coffee in under a minute with Strong Brew setting, 5 cup sizes, and quiet brew technology."
+            },
+            "44": {
+                title: "Samsonite Winfield 3 DLX Hardside 3-Piece Set",
+                price: 249.99,
+                oldPrice: 479.99,
+                category: "Flash Deal",
+                subCategory: "Luggage Sets",
+                brand: "Samsonite",
+                store: "Target",
+                size: "20/25/28 Inch",
+                color: "Silver",
+                upc: "043202938491",
+                images: [
+                    "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&q=80&w=800",
+                    "assets/images/stanley_quencher.png"
+                ],
+                desc: "Durable scratch-resistant 100% polycarbonate spinner luggage set featuring TSA combination locks and 4 multi-directional oversize spinner wheels."
+            },
+            "45": {
+                title: "Beats Studio Pro Wireless Over-Ear Headphones",
+                price: 179.99,
+                oldPrice: 349.99,
+                category: "Flash Deal",
+                subCategory: "Headphones",
+                brand: "Beats by Dr. Dre",
+                store: "Best Buy U.S.",
+                size: "Over-Ear",
+                color: "Sandstone",
+                upc: "195949102938",
+                images: [
+                    "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&q=80&w=800",
+                    "https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?auto=format&fit=crop&q=80&w=800"
+                ],
+                desc: "Custom acoustic platform delivers rich immersive sound with fully adaptive Active Noise Cancelling, Transparency mode, and up to 40 hours of battery life."
+            },
+            "46": {
+                title: "Instant Pot Duo Plus 9-in-1 6-Qt Pressure Cooker",
+                price: 89.99,
+                oldPrice: 149.99,
+                category: "Flash Deal",
+                subCategory: "Kitchen Appliances",
+                brand: "Instant Pot",
+                store: "Target",
+                size: "6 Quart",
+                color: "Stainless Steel",
+                upc: "853084004910",
+                images: [
+                    "assets/images/stanley_quencher.png",
+                    "https://images.unsplash.com/photo-1517668808822-914e167935f0?auto=format&fit=crop&q=80&w=800"
+                ],
+                desc: "Replaces 9 appliances in 1: pressure cooker, slow cooker, rice cooker, yogurt maker, steamer, sauté pan, sterilizer, sous vide, and food warmer."
+            },
+            "47": {
+                title: "Vitamix 5200 Professional-Grade Blender 64oz",
+                price: 379.99,
+                oldPrice: 549.99,
+                category: "Flash Deal",
+                subCategory: "Kitchen Appliances",
+                brand: "Vitamix",
+                store: "Best Buy U.S.",
+                size: "64 oz",
+                color: "Black",
+                upc: "703113001948",
+                images: [
+                    "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&q=80&w=800",
+                    "https://images.unsplash.com/photo-1517668808822-914e167935f0?auto=format&fit=crop&q=80&w=800"
+                ],
+                desc: "Aircraft-grade hardened stainless steel blades handle even the toughest ingredients. Easily make steaming hot soup right in the container in under 6 minutes."
+            },
+            "48": {
+                title: "Crest 3D Whitestrips Professional Effects 22 Treatment",
+                price: 34.99,
+                oldPrice: 49.99,
+                category: "Flash Deal",
+                subCategory: "Personal Care",
+                brand: "Crest",
+                store: "Target",
+                size: "44 Strips",
+                color: "Clear",
+                upc: "037000849102",
+                images: [
+                    "assets/images/lego_classic.png",
+                    "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&q=80&w=800"
+                ],
+                desc: "Removes 14 years of tough teeth stains for a professional-level whitening smile. Advanced Seal Technology anti-slip grip stays put so you can talk and drink water."
+            },
+            "49": {
+                title: "Waterpik Aquarius Water Flosser Professional WP-660",
+                price: 59.99,
+                oldPrice: 99.99,
+                category: "Flash Deal",
+                subCategory: "Personal Care",
+                brand: "Waterpik",
+                store: "Target",
+                size: "22 oz Reservoir",
+                color: "White",
+                upc: "073950293810",
+                images: [
+                    "assets/images/stanley_quencher.png",
+                    "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&q=80&w=800"
+                ],
+                desc: "Clinically proven up to 50% more effective for improving gum health vs string floss. Includes 10 pressure settings, 7 tips, and built-in 1-minute timer."
+            },
+            "50": {
+                title: "Anker 737 Power Bank 24,000mAh 140W Fast Charger",
+                price: 99.99,
+                oldPrice: 149.99,
+                category: "Flash Deal",
+                subCategory: "Mobile Accessories",
+                brand: "Anker",
+                store: "Best Buy U.S.",
+                size: "24,000 mAh",
+                color: "Black / Gray",
+                upc: "848061039201",
+                images: [
+                    "https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?auto=format&fit=crop&q=80&w=800",
+                    "https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?auto=format&fit=crop&q=80&w=800"
+                ],
+                desc: "Equipped with Power Delivery 3.1 and bi-directional technology to quickly recharge power bank or charge a MacBook Pro 16-inch up to 50% in just 40 minutes."
+            }
+        };
+
+        let currentImages = [];
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const prodId = params.get('id');
+            const data = productsDB[prodId] || productsDB["default"];
+            
+            // Populate details
+            document.getElementById('prod-title').innerText = data.title;
+            document.getElementById('bc-title').innerText = data.title;
+            document.getElementById('bc-cat').innerText = data.category;
+            document.getElementById('bc-sub').innerText = data.subCategory || "General";
+            document.getElementById('prod-price').innerText = "$" + data.price.toFixed(2);
+            document.getElementById('prod-old-price').innerText = "$" + data.oldPrice.toFixed(2);
+            
+            const discount = Math.round(((data.oldPrice - data.price) / data.oldPrice) * 100);
+            document.getElementById('prod-discount').innerText = discount + "% OFF";
+            
+            document.getElementById('spec-brand').innerText = data.brand;
+            document.getElementById('spec-store').innerText = data.store;
+            if (document.getElementById('spec-size')) document.getElementById('spec-size').innerText = data.size;
+            if (document.getElementById('spec-color')) document.getElementById('spec-color').innerText = data.color;
+            if (document.getElementById('spec-upc')) document.getElementById('spec-upc').innerText = data.upc;
+            if (document.getElementById('m-spec-size')) document.getElementById('m-spec-size').innerText = data.size;
+            
+            document.getElementById('tab-desc-text').innerText = data.desc;
+
+            // Setup Images
+            currentImages = data.images;
+            document.getElementById('detail-main-image').src = currentImages[0];
+            
+            // Update thumbnails
+            const thumbBoxes = document.querySelectorAll('.detail-thumbs .thumb-item');
+            thumbBoxes.forEach((tb, i) => {
+                if (currentImages[i]) {
+                    tb.style.display = 'block';
+                    tb.querySelector('img').src = currentImages[i];
+                } else {
+                    tb.style.display = 'none';
+                }
+            });
+
+            // Update mobile dots
+            const dotsContainer = document.getElementById('mobile-dots');
+            if (dotsContainer) {
+                dotsContainer.innerHTML = '';
+                currentImages.forEach((img, idx) => {
+                    dotsContainer.innerHTML += `<span class="m-dot ${idx === 0 ? 'active' : ''}" onclick="selectImage(${idx})"></span>`;
+                });
+            }
+
+            // Cart badge sync
+            const qty = localStorage.getItem('cart_qty') || '2';
+            updateCartBadges(qty);
+        });
+
+        function selectImage(idx, element) {
+            if (currentImages[idx]) {
+                document.getElementById('detail-main-image').src = currentImages[idx];
+            }
+            // Update active state on thumbs
+            document.querySelectorAll('.detail-thumbs .thumb-item').forEach(tb => tb.classList.remove('active'));
+            if (element) {
+                element.classList.add('active');
+            } else {
+                const thumbs = document.querySelectorAll('.detail-thumbs .thumb-item');
+                if (thumbs[idx]) thumbs[idx].classList.add('active');
+            }
+
+            // Update active state on mobile dots
+            document.querySelectorAll('.detail-mobile-dots .m-dot').forEach((d, i) => {
+                d.classList.toggle('active', i === idx);
+            });
+        }
+
+        let currentQty = 1;
+        function updateQty(delta) {
+            currentQty = Math.max(1, currentQty + delta);
+            document.getElementById('qty-value').innerText = currentQty;
+        }
+
+        function addDetailToCart() {
+            let totalQty = parseInt(localStorage.getItem('cart_qty') || '2');
+            totalQty += currentQty;
+            localStorage.setItem('cart_qty', totalQty);
+            updateCartBadges(totalQty);
+            if (window.showSuccessToast) {
+                window.showSuccessToast(`Added ${currentQty} item(s) to Cart!`);
+            } else {
+                alert(`Added ${currentQty} item(s) to shopping cart!`);
+            }
+        }
+
+        function updateCartBadges(qty) {
+            const deskBadge = document.getElementById('desktop-cart-badge');
+            const mobBadge = document.getElementById('mobile-cart-badge');
+            const mobNavBadge = document.querySelector('.m-bottom-nav-container .m-cart-badge');
+            if (deskBadge) deskBadge.innerText = qty;
+            if (mobBadge) mobBadge.innerText = qty;
+            if (mobNavBadge) mobNavBadge.innerText = qty;
+        }
+
+        function toggleDetailWishlist(btn) {
+            const icon = btn.querySelector('i');
+            if (icon.classList.contains('fa-regular')) {
+                icon.className = 'fa-solid fa-heart';
+                icon.style.color = '#e53e3e';
+                if (window.showSuccessToast) window.showSuccessToast('Added to Wishlist!');
+            } else {
+                icon.className = 'fa-regular fa-heart';
+                icon.style.color = 'inherit';
+                if (window.showSuccessToast) window.showSuccessToast('Removed from Wishlist.');
+            }
+        }
+
+        function toggleDetailWishlistRow(btn) {
+            const icon = btn.querySelector('i');
+            if (icon.classList.contains('fa-regular')) {
+                icon.className = 'fa-solid fa-heart';
+                icon.style.color = '#e53e3e';
+                btn.style.borderColor = '#e53e3e';
+                btn.style.color = '#e53e3e';
+                if (window.showSuccessToast) window.showSuccessToast('Added to Wishlist!');
+            } else {
+                icon.className = 'fa-regular fa-heart';
+                icon.style.color = 'inherit';
+                btn.style.borderColor = '#d1d5db';
+                btn.style.color = '#374151';
+                if (window.showSuccessToast) window.showSuccessToast('Removed from Wishlist.');
+            }
+        }
+
+        function switchTab(tabId, el) {
+            document.querySelectorAll('.detail-tabs-header .tab-link').forEach(btn => btn.classList.remove('active'));
+            if (el) {
+                el.classList.add('active');
+            } else {
+                document.querySelectorAll('.detail-tabs-header .tab-link').forEach(btn => {
+                    if (btn.innerText.startsWith(tabId)) btn.classList.add('active');
+                });
+            }
+
+            document.querySelectorAll('.detail-tab-content .tab-pane').forEach(pane => pane.classList.remove('active'));
+            const targetPane = document.getElementById('tab-' + tabId);
+            if (targetPane) targetPane.classList.add('active');
+        }
+
+        function toggleMobileSpecs() {
+            const extra = document.getElementById('m-extra-specs');
+            const icon = document.getElementById('m-specs-icon');
+            if (extra.style.display === 'none') {
+                extra.style.display = 'block';
+                icon.className = 'fa-solid fa-chevron-up';
+            } else {
+                extra.style.display = 'none';
+                icon.className = 'fa-solid fa-chevron-down';
+            }
+        }
+    </script>
+    <script src="animations.js"></script>
+</body>
+</html>
